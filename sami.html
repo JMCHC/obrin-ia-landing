@@ -166,7 +166,7 @@
             z-index: 999;
             transform: translate(-50%, -50%) scale(0.4) rotate(-18deg);
             animation: estamparHuella 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-            filter: drop-shadow(0 3px 6px rgba(3, 105, 161, 0.35));
+            filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.3));
         }
 
         @keyframes estamparHuella {
@@ -243,7 +243,7 @@
             paw.style.left = x + 'px';
             paw.style.top = y + 'px';
             paw.innerHTML = `
-                <svg viewBox="0 0 64 64" width="38" height="38" fill="#0369a1" xmlns="http://www.w3.org/2000/svg">
+                <svg viewBox="0 0 64 64" width="38" height="38" fill="#000000" xmlns="http://www.w3.org/2000/svg">
                     <ellipse cx="14" cy="24" rx="5.5" ry="7.5" transform="rotate(-18 14 24)"/>
                     <ellipse cx="26" cy="15" rx="5.5" ry="8" transform="rotate(-6 26 15)"/>
                     <ellipse cx="39" cy="15" rx="5.5" ry="8" transform="rotate(6 39 15)"/>
