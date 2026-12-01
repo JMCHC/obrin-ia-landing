@@ -216,7 +216,7 @@
         
         <div class="buttons">
             <button id="btn-yes" onclick="aceptar(event)">Sí, acepto</button>
-            <button id="btn-no" onmouseover="escapar(this)" ontouchstart="escapar(this)">No</button>
+            <button id="btn-no" onmouseover="escapar(this, event)" ontouchstart="escapar(this, event)" onclick="escapar(this, event)">No</button>
         </div>
 
         <div id="wa-container">
@@ -225,14 +225,18 @@
     </div>
 
     <script>
-        // Función que crea y anima la huella de perro sobre el botón presionado
-        function mostrarHuella(e) {
-            const btn = e.currentTarget;
-            const rect = btn.getBoundingClientRect();
-            
-            // Si fue clic con mouse/dedo usa esa coordenada; si no, el centro del botón
-            const x = e.clientX || (rect.left + rect.width / 2);
-            const y = e.clientY || (rect.top + rect.height / 2);
+        function mostrarHuella(e, targetEl) {
+            const btn = targetEl || (e && e.currentTarget);
+            const rect = btn ? btn.getBoundingClientRect() : null;
+            const touch = e && e.touches && e.touches[0];
+
+            const x = (e && typeof e.clientX === 'number' && e.clientX > 0)
+                ? e.clientX
+                : (touch ? touch.clientX : (rect ? rect.left + rect.width / 2 : window.innerWidth / 2));
+
+            const y = (e && typeof e.clientY === 'number' && e.clientY > 0)
+                ? e.clientY
+                : (touch ? touch.clientY : (rect ? rect.top + rect.height / 2 : window.innerHeight / 2));
 
             const paw = document.createElement('div');
             paw.className = 'paw-print';
@@ -252,25 +256,27 @@
             setTimeout(() => paw.remove(), 750);
         }
 
-        // Función para abrir la carta y reproducir la música
+        // Función para abrir la carta y reproducir la música desde el segundo 16
         function abrirCarta(e) {
             mostrarHuella(e);
 
             const cover = document.getElementById('cover');
             const musica = document.getElementById('musica-fondo');
             
-            musica.currentTime = 16;
+            // Iniciar música en el segundo 16
+            musica.currentTime = 39;
             musica.volume = 0.6;
             musica.play();
             
-            // Pequeña pausa de 250ms para que alcance a verse la huella sobre el botón
+            // Ocultar portada con efecto de desvanecimiento
             setTimeout(() => {
                 cover.style.opacity = '0';
                 cover.style.visibility = 'hidden';
             }, 250);
         }
 
-        function escapar(btn) {
+        function escapar(btn, e) {
+            mostrarHuella(e, btn);
             btn.style.position = 'fixed';
             
             const anchoVentana = window.innerWidth - btn.offsetWidth - 20;
