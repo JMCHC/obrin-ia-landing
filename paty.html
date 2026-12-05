@@ -642,7 +642,7 @@
         <div class="bars" id="eq-bars">
           <span></span><span></span><span></span>
         </div>
-        <span>Begin Again (Taylor's Version) · Taylor Swift</span>
+        <span id="song-title">Begin Again (Taylor's Version) · Taylor Swift</span>
       </div>
 
       <h2 class="headline">Menos vueltas,<br><span>mejor panorama</span></h2>
@@ -699,7 +699,7 @@
       <div class="question">¿Estás lista?</div>
 
       <div class="btn-group">
-        <button class="btn-yes" id="btn-yes">¡Síí, vamos por esos tacos! ✨</button>
+        <button class="btn-yes" id="btn-yes">I'll be enchanted to meet you ✨</button>
         <button class="btn-no" id="btn-no">Déjame pensarlo...</button>
       </div>
     </div>
@@ -709,7 +709,9 @@
     // ==========================================
     // CONFIGURACIÓN
     const AUDIO_FILE = "Taylor Swift - Begin Again (Taylor's Version) (Official Video) Español & English.mp3";
-    const AUDIO_START_TIME = 0; // Segundo 0:54 (Coro de Begin Again TV)
+    const AUDIO_START_TIME = 0; // Segundo inicial de Begin Again TV
+    const ENCHANTED_AUDIO_FILE = "Taylor Swift - Enchanted (Taylor's Version) (Sub. Español + Lyrics).mp3";
+    const ENCHANTED_START_TIME = 0; // Cambia a 55 si quieres que parta directo en el coro
     const WHATSAPP_NUMBER = "56992582669"; // Reemplaza con tu número (569 + 8 dígitos)
     const WHATSAPP_MESSAGE = "Holaa, vi la invitación y... ¡Sí, vamoos!😍";
     // ==========================================
@@ -722,6 +724,7 @@
     const bgMusic = document.getElementById('bg-music');
     const musicToggle = document.getElementById('music-toggle');
     const eqBars = document.getElementById('eq-bars');
+    const songTitle = document.getElementById('song-title');
 
     bgMusic.src = encodeURI(AUDIO_FILE);
 
@@ -747,7 +750,7 @@
       spawnLily(e.clientX, e.clientY);
     });
 
-    // Abrir invitación y arrancar música en el segundo 54
+    // Abrir invitación y arrancar música
     btnStart.addEventListener('click', (e) => {
       spawnLily(e.clientX, e.clientY);
 
@@ -809,8 +812,20 @@
     btnNo.addEventListener('touchstart', moveNoButton, { passive: false });
     btnNo.addEventListener('click', moveNoButton);
 
-    // Botón "¡Sí!" -> Lluvia de lirios + Redirección a WhatsApp
+    // Botón "¡Sí!" -> Cambia a Enchanted (Taylor's Version) + Lluvia de lirios + WhatsApp
     btnYes.addEventListener('click', (e) => {
+      // Cambiar pista de audio a Enchanted (Taylor's Version)
+      bgMusic.pause();
+      bgMusic.src = encodeURI(ENCHANTED_AUDIO_FILE);
+      bgMusic.currentTime = ENCHANTED_START_TIME;
+      bgMusic.volume = 0.8;
+      bgMusic.play().then(() => {
+        eqBars.classList.remove('paused');
+      }).catch(() => {
+        eqBars.classList.add('paused');
+      });
+      songTitle.textContent = "Enchanted (Taylor's Version) · Taylor Swift";
+
       const rect = btnYes.getBoundingClientRect();
       const centerX = rect.left + rect.width / 2;
       const centerY = rect.top + rect.height / 2;
@@ -823,12 +838,12 @@
         }, i * 55);
       }
 
-      btnYes.textContent = "¡Genial! Abriendo WhatsApp... 🌸";
+      btnYes.textContent = "I'll be enchanted to meet you ✨🌸";
 
       setTimeout(() => {
         const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
         window.location.href = url;
-      }, 850);
+      }, 1500);
     });
   </script>
 </body>
