@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Para Paty ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-top: #fff9fb;
+      --bg-mid: #fce7f0;
+      --bg-bot: #f8d7e6;
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --pink-deep: #ad1457;
+      --pink-vibrant: #d81b60;
+      --pink-soft: #f48fb1;
+      --text-main: #3b1d2a;
+      --text-muted: #7a4b60;
+      --border-soft: rgba(216, 27, 96, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100dvh;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(155deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      padding: 20px;
+    }
+
+    /* Lirios ambientales de fondo */
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .ambient-lily {
+      position: absolute;
+      opacity: 0.22;
+      filter: blur(0.4px);
+      animation: sway 9s ease-in-out infinite alternate;
+    }
+
+    .ambient-lily.l1 { top: -35px; left: -35px; width: 190px; transform: rotate(25deg); }
+    .ambient-lily.l2 { bottom: -40px; right: -30px; width: 220px; transform: rotate(-20deg); animation-delay: -3s; }
+    .ambient-lily.l3 { top: 14%; right: -45px; width: 140px; opacity: 0.15; transform: rotate(-45deg); animation-delay: -5s; }
+    .ambient-lily.l4 { bottom: 16%; left: -40px; width: 150px; opacity: 0.16; transform: rotate(40deg); animation-delay: -2s; }
+
+    @keyframes sway {
+      0% { transform: translateY(0px) rotate(var(--rot, 0deg)) scale(1); }
+      100% { transform: translateY(-10px) rotate(calc(var(--rot, 0deg) + 6deg)) scale(1.03); }
+    }
+
+    /* PANTALLA DE PORTADA (Para activar música) */
+    #cover-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: radial-gradient(circle at top, #fffafc 0%, #fbe3ee 65%, #f6cfe0 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px;
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #cover-screen.hidden {
+      opacity: 0;
+      transform: scale(1.05);
+      pointer-events: none;
+    }
+
+    .cover-lily-hero {
+      width: 155px;
+      height: 155px;
+      margin-bottom: 18px;
+      filter: drop-shadow(0 12px 22px rgba(173, 20, 87, 0.18));
+      animation: floatHero 4s ease-in-out infinite;
+    }
+
+    @keyframes floatHero {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-8px) rotate(3deg); }
+    }
+
+    .cover-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--pink-vibrant);
+      margin-bottom: 8px;
+    }
+
+    .cover-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    .cover-sub {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      max-width: 310px;
+      line-height: 1.5;
+      margin-bottom: 28px;
+    }
+
+    .btn-open {
+      background: linear-gradient(135deg, #d81b60 0%, #ad1457 100%);
+      color: #fff;
+      border: none;
+      padding: 15px 34px;
+      border-radius: 999px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(173, 20, 87, 0.32);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-open:active {
+      transform: scale(0.96);
+    }
+
+    /* TARJETA PRINCIPAL */
+    .card-wrapper {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 430px;
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.85s ease 0.2s, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+    }
+
+    .card-wrapper.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Lirios decorativos anclados a las esquinas de la tarjeta */
+    .corner-lily {
+      position: absolute;
+      z-index: 12;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 12px rgba(136, 14, 79, 0.16));
+    }
+
+    .corner-lily.top-right {
+      width: 108px;
+      top: -42px;
+      right: -28px;
+      transform: rotate(16deg);
+    }
+
+    .corner-lily.bottom-left {
+      width: 96px;
+      bottom: -36px;
+      left: -26px;
+      transform: rotate(-22deg);
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      border-radius: 28px;
+      padding: 34px 26px 30px;
+      box-shadow:
+        0 20px 50px rgba(136, 14, 79, 0.12),
+        0 4px 12px rgba(136, 14, 79, 0.05);
+      text-align: center;
+      position: relative;
+    }
+
+    /* Indicador de música */
+    .music-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(252, 228, 236, 0.85);
+      border: 1px solid var(--border-soft);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--pink-deep);
+      margin-bottom: 18px;
+      cursor: pointer;
+    }
+
+    .bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+
+    .bars span {
+      width: 2.5px;
+      background: var(--pink-vibrant);
+      border-radius: 2px;
+      animation: eq 0.9s ease-in-out infinite alternate;
+    }
+
+    .bars span:nth-child(2) { animation-delay: 0.25s; height: 10px; }
+    .bars span:nth-child(3) { animation-delay: 0.5s; height: 6px; }
+    .bars.paused span { animation-play-state: paused; height: 3px !important; }
+
+    @keyframes eq {
+      0% { height: 3px; }
+      100% { height: 12px; }
+    }
+
+    .headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.15rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    .headline span {
+      color: var(--pink-vibrant);
+      font-style: italic;
+    }
+
+    .intro-text {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    /* Itinerario / Hechos concretos */
+    .plan-box {
+      background: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(253,242,247,0.9) 100%);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 16px 18px;
+      margin-bottom: 22px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .plan-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .plan-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: #fce4ec;
+      color: var(--pink-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .plan-info strong {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .plan-info span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .question {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 18px;
+    }
+
+    /* Botones */
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      position: relative;
+      min-height: 108px;
+      align-items: center;
+    }
+
+    .btn-yes {
+      width: 100%;
+      background: linear-gradient(135deg, #d81b60 0%, #ad1457 100%);
+      color: #ffffff;
+      border: none;
+      padding: 15px 22px;
+      border-radius: 16px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(216, 27, 96, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      z-index: 2;
+    }
+
+    .btn-yes:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 26px rgba(216, 27, 96, 0.36);
+    }
+
+    .btn-yes:active {
+      transform: scale(0.97);
+    }
+
+    .btn-no {
+      background: rgba(255, 255, 255, 0.8);
+      color: var(--text-muted);
+      border: 1px solid var(--border-soft);
+      padding: 11px 22px;
+      border-radius: 14px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s;
+      z-index: 3;
+    }
+
+    /* Lirios flotantes al hacer clic */
+    .click-lily {
+      position: fixed;
+      pointer-events: none;
+      z-index: 999;
+      width: 44px;
+      height: 44px;
+      transform: translate(-50%, -50%) scale(0.4);
+      animation: bloomFloat 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes bloomFloat {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.3) rotate(-15deg);
+      }
+      25% {
+        opacity: 1;
+        transform: translate(-50%, -65%) scale(1.05) rotate(8deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -135%) scale(0.85) rotate(22deg);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- DEFINICIÓN REUTILIZABLE DEL LIRIO STARGAZER (SVG) -->
+  <svg width="0" height="0" style="position:absolute;">
+    <defs>
+      <radialGradient id="petaloGrad" cx="50%" cy="85%" r="85%" fx="50%" fy="85%">
+        <stop offset="0%" stop-color="#ad1457" />
+        <stop offset="28%" stop-color="#ec407a" />
+        <stop offset="62%" stop-color="#f8bbd0" />
+        <stop offset="88%" stop-color="#ffffff" />
+        <stop offset="100%" stop-color="#ffffff" />
+      </radialGradient>
+
+      <radialGradient id="centroVerde" cx="50%" cy="90%" r="70%">
+        <stop offset="0%" stop-color="#cddc39" />
+        <stop offset="60%" stop-color="#aed581" stop-opacity="0.8" />
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+      </radialGradient>
+
+      <filter id="sombraPetalo" x="-15%" y="-15%" width="130%" height="130%">
+        <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#880e4f" flood-opacity="0.16"/>
+      </filter>
+
+      <g id="petaloCompleto">
+        <path d="M 0,0 C -26,-28 -36,-72 0,-108 C 36,-72 26,-28 0,0 Z"
+              fill="url(#petaloGrad)"
+              stroke="#f48fb1"
+              stroke-width="0.6"
+              filter="url(#sombraPetalo)"/>
+        <path d="M 0,-4 C -5,-22 -4,-45 0,-62 C 4,-45 5,-22 0,-4 Z" fill="url(#centroVerde)" />
+        <line x1="0" y1="-5" x2="0" y2="-75" stroke="#d81b60" stroke-width="0.8" stroke-opacity="0.35" />
+        <circle cx="-7" cy="-26" r="1.4" fill="#880e4f" />
+        <circle cx="6" cy="-29" r="1.5" fill="#880e4f" />
+        <circle cx="-11" cy="-38" r="1.3" fill="#ad1457" />
+        <circle cx="10" cy="-41" r="1.2" fill="#ad1457" />
+        <circle cx="-5" cy="-46" r="1.6" fill="#880e4f" />
+        <circle cx="4" cy="-50" r="1.4" fill="#880e4f" />
+        <circle cx="-13" cy="-52" r="1.1" fill="#c2185b" />
+        <circle cx="12" cy="-55" r="1.2" fill="#c2185b" />
+        <circle cx="-7" cy="-60" r="1.2" fill="#ad1457" />
+        <circle cx="6" cy="-63" r="1.1" fill="#ad1457" />
+      </g>
+
+      <g id="lirio-stargazer">
+        <g transform="translate(120, 120)">
+          <use href="#petaloCompleto" transform="rotate(60) scale(0.95)" />
+          <use href="#petaloCompleto" transform="rotate(180) scale(0.95)" />
+          <use href="#petaloCompleto" transform="rotate(300) scale(0.95)" />
+          <use href="#petaloCompleto" transform="rotate(0)" />
+          <use href="#petaloCompleto" transform="rotate(120)" />
+          <use href="#petaloCompleto" transform="rotate(240)" />
+          <g stroke="#dce775" stroke-width="1.8" fill="none" stroke-linecap="round">
+            <path d="M 0,0 Q -12,-18 -18,-28" />
+            <path d="M 0,0 Q 14,-16 20,-26" />
+            <path d="M 0,0 Q -16,10 -24,18" />
+            <path d="M 0,0 Q 15,12 22,20" />
+            <path d="M 0,0 Q 0,20 -2,30" />
+          </g>
+          <ellipse cx="-19" cy="-29" rx="4" ry="2" transform="rotate(-35 -19 -29)" fill="#6d4c41" />
+          <ellipse cx="21" cy="-27" rx="4" ry="2" transform="rotate(35 21 -27)" fill="#6d4c41" />
+          <ellipse cx="-25" cy="19" rx="4" ry="2" transform="rotate(25 -25 19)" fill="#6d4c41" />
+          <ellipse cx="23" cy="21" rx="4" ry="2" transform="rotate(-25 23 21)" fill="#6d4c41" />
+          <ellipse cx="-2" cy="31" rx="4" ry="2" transform="rotate(80 -2 31)" fill="#6d4c41" />
+          <circle cx="0" cy="0" r="4.5" fill="#afb42b" />
+        </g>
+      </g>
+    </defs>
+  </svg>
+
+  <!-- AUDIO DE FONDO (Taylor Swift - I Think He Knows) -->
+  <audio id="bg-music" loop preload="auto">
+    <!-- CONFIGURACIÓN 1: Reemplaza con el nombre exacto de tu archivo MP3 -->
+    <source src="I_Think_He_Knows.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- LIRIOS AMBIENTALES DE FONDO -->
+  <div class="ambient-layer">
+    <svg class="ambient-lily l1" style="--rot: 25deg;" viewBox="0 0 240 240"><use href="#lirio-stargazer"/></svg>
+    <svg class="ambient-lily l2" style="--rot: -20deg;" viewBox="0 0 240 240"><use href="#lirio-stargazer"/></svg>
+    <svg class="ambient-lily l3" style="--rot: -45deg;" viewBox="0 0 240 240"><use href="#lirio-stargazer"/></svg>
+    <svg class="ambient-lily l4" style="--rot: 40deg;" viewBox="0 0 240 240"><use href="#lirio-stargazer"/></svg>
+  </div>
+
+  <!-- PANTALLA 1: PORTADA -->
+  <div id="cover-screen">
+    <svg class="cover-lily-hero" viewBox="0 0 240 240">
+      <use href="#lirio-stargazer"/>
+    </svg>
+    <div class="cover-tag">Para Paty</div>
+    <h1 class="cover-title">Un detalle hecho<br>a tu medida</h1>
+    <p class="cover-sub">Dicen que las mejores invitaciones se demuestran con hechos, así que preparé esto para ti. Sube un poco el volumen.</p>
+    <button class="btn-open" id="btn-start">
+      <span>Abrir invitación</span>
+      <span>✨</span>
+    </button>
+  </div>
+
+  <!-- PANTALLA 2: INVITACIÓN -->
+  <div class="card-wrapper" id="main-card">
+    <!-- Lirios en las esquinas de la tarjeta -->
+    <svg class="corner-lily top-right" viewBox="0 0 240 240"><use href="#lirio-stargazer"/></svg>
+    <svg class="corner-lily bottom-left" viewBox="0 0 240 240"><use href="#lirio-stargazer"/></svg>
+
+    <div class="card">
+      <!-- Indicador interactivo de música -->
+      <div class="music-pill" id="music-toggle" title="Pausar o reanudar música">
+        <div class="bars" id="eq-bars">
+          <span></span><span></span><span></span>
+        </div>
+        <span>I Think He Knows · Taylor Swift</span>
+      </div>
+
+      <h2 class="headline">Menos vueltas,<br><span>mejor panorama</span></h2>
+
+      <p class="intro-text">
+        Como sé que te gustan los lirios blancos con rosado y la buena música, quise armarte algo distinto para invitarte como corresponde.
+      </p>
+
+      <!-- El plan en concreto -->
+      <div class="plan-box">
+        <div class="plan-item">
+          <div class="plan-icon">🚗</div>
+          <div class="plan-info">
+            <strong>Paso por ti</strong>
+            <span>Tú solo preocúpate de estar lista y disfrutar el camino.</span>
+          </div>
+        </div>
+        <div class="plan-item">
+          <div class="plan-icon">🌮</div>
+          <div class="plan-info">
+            <strong>Noche de tacos y buena conversa</strong>
+            <span>Comer rico, reírnos un buen rato y pasarlo bien sin apuros.</span>
+          </div>
+        </div>
+        <div class="plan-item">
+          <div class="plan-icon">🎶</div>
+          <div class="plan-info">
+            <strong>Buena playlist incluida</strong>
+            <span>Prometido que solo suenan versiones aprobadas por Taylor.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="question">¿Te tinca el plan?</div>
+
+      <div class="btn-group">
+        <button class="btn-yes" id="btn-yes">¡Sí, vamos por esos tacos! 🌮✨</button>
+        <button class="btn-no" id="btn-no">Déjame pensarlo...</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // CONFIGURACIÓN 2: Tu número de WhatsApp (código país + número, sin + ni espacios)
+    const WHATSAPP_NUMBER = "56912345678";
+    const WHATSAPP_MESSAGE = "¡Hola! Vi la invitación con lirios y Taylor Swift 😍 ¡Sí, vamos por esos tacos! ¿Qué día coordinamos?";
+    const AUDIO_START_TIME = 46; // Segundo 0:46 (Coro de "I Think He Knows")
+    // ==========================================
+
+    const coverScreen = document.getElementById('cover-screen');
+    const mainCard = document.getElementById('main-card');
+    const btnStart = document.getElementById('btn-start');
+    const btnYes = document.getElementById('btn-yes');
+    const btnNo = document.getElementById('btn-no');
+    const bgMusic = document.getElementById('bg-music');
+    const musicToggle = document.getElementById('music-toggle');
+    const eqBars = document.getElementById('eq-bars');
+
+    // Función para hacer brotar un lirio donde se toca
+    function spawnLily(x, y) {
+      const svgNS = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(svgNS, "svg");
+      svg.setAttribute("viewBox", "0 0 240 240");
+      svg.classList.add("click-lily");
+      svg.style.left = `${x}px`;
+      svg.style.top = `${y}px`;
+
+      const use = document.createElementNS(svgNS, "use");
+      use.setAttribute("href", "#lirio-stargazer");
+      svg.appendChild(use);
+
+      document.body.appendChild(svg);
+      setTimeout(() => svg.remove(), 1200);
+    }
+
+    // Brotar lirios con cada toque en la pantalla
+    document.addEventListener('pointerdown', (e) => {
+      spawnLily(e.clientX, e.clientY);
+    });
+
+    // Abrir invitación y arrancar música en el segundo 46
+    btnStart.addEventListener('click', (e) => {
+      spawnLily(e.clientX, e.clientY);
+
+      bgMusic.currentTime = AUDIO_START_TIME;
+      bgMusic.volume = 0.75;
+      bgMusic.play().catch(() => {
+        eqBars.classList.add('paused');
+      });
+
+      coverScreen.classList.add('hidden');
+      setTimeout(() => {
+        mainCard.classList.add('visible');
+      }, 250);
+    });
+
+    // Pausar / reanudar música desde la píldora superior
+    musicToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (bgMusic.paused) {
+        bgMusic.play();
+        eqBars.classList.remove('paused');
+      } else {
+        bgMusic.pause();
+        eqBars.classList.add('paused');
+      }
+    });
+
+    // Botón "No" esquivo dentro de límites seguros
+    const noPhrases = [
+      "¿Segura? Hay tacos en juego 🌮",
+      "Ese botón está en mantenimiento 😅",
+      "Error 404: excusa no encontrada",
+      "Mejor aprieta el de arriba ✨",
+      "Taylor diría que digas que sí 🎶"
+    ];
+    let noCount = 0;
+
+    function moveNoButton(e) {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        const rect = btnNo.getBoundingClientRect();
+        spawnLily(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      }
+
+      noCount++;
+      btnNo.textContent = noPhrases[noCount % noPhrases.length];
+
+      // Movimiento controlado para que nunca se salga de la pantalla del celular
+      const maxX = 95;
+      const maxY = 55;
+      const randomX = (Math.random() * 2 - 1) * maxX;
+      const randomY = (Math.random() * 2 - 1) * maxY;
+
+      btnNo.style.transform = `translate(${randomX}px, ${randomY}px)`;
+    }
+
+    btnNo.addEventListener('mouseover', moveNoButton);
+    btnNo.addEventListener('touchstart', moveNoButton, { passive: false });
+    btnNo.addEventListener('click', moveNoButton);
+
+    // Botón "¡Sí!" -> Lluvia de lirios + Redirección a WhatsApp
+    btnYes.addEventListener('click', (e) => {
+      const rect = btnYes.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+
+      // Ráfaga de lirios celebrando
+      for (let i = 0; i < 12; i++) {
+        setTimeout(() => {
+          const offsetX = centerX + (Math.random() - 0.5) * 240;
+          const offsetY = centerY + (Math.random() - 0.5) * 180;
+          spawnLily(offsetX, offsetY);
+        }, i * 55);
+      }
+
+      btnYes.textContent = "¡Genial! Abriendo WhatsApp... 🌸";
+
+      setTimeout(() => {
+        const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
+        window.location.href = url;
+      }, 850);
+    });
+  </script>
+</body>
+</html>
+    </div>
+
+</body>
+</html>
