@@ -292,16 +292,21 @@
     }
 
     .plan-icon {
-      width: 36px;
-      height: 36px;
+      width: 52px;
+      height: 44px;
       border-radius: 12px;
       background: #fce4ec;
-      color: var(--pink-deep);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.1rem;
       flex-shrink: 0;
+      padding: 3px;
+    }
+
+    .plan-icon svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
     }
 
     .plan-info strong {
@@ -402,7 +407,7 @@
 </head>
 <body>
 
-  <!-- DEFINICIÓN REUTILIZABLE DEL LIRIO STARGAZER Y EL RAMO (SVG) -->
+  <!-- DEFINICIÓN REUTILIZABLE DE LOS LIRIOS Y EL RAMO (SVG) -->
   <svg width="0" height="0" style="position:absolute;">
     <defs>
       <radialGradient id="petaloGrad" cx="50%" cy="85%" r="85%" fx="50%" fy="85%">
@@ -418,6 +423,21 @@
         <stop offset="60%" stop-color="#aed581" stop-opacity="0.8" />
         <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
       </radialGradient>
+
+      <!-- Degradados para el lirio blanco con franja rojo carmesí (pasos 1, 2 y 3) -->
+      <linearGradient id="petaloBlancoCarmesi" x1="0%" y1="100%" x2="0%" y2="0%">
+        <stop offset="0%" stop-color="#f4f7ee" />
+        <stop offset="35%" stop-color="#ffffff" />
+        <stop offset="100%" stop-color="#fdfdfd" />
+      </linearGradient>
+
+      <linearGradient id="franjaCarmesi" x1="0%" y1="100%" x2="0%" y2="0%">
+        <stop offset="0%" stop-color="#b5d147" />
+        <stop offset="18%" stop-color="#9e1116" />
+        <stop offset="62%" stop-color="#75090d" />
+        <stop offset="92%" stop-color="#a8181d" stop-opacity="0.85" />
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+      </linearGradient>
 
       <linearGradient id="talloGrad" x1="0%" y1="0%" x2="100%" y2="0%">
         <stop offset="0%" stop-color="#33691e" />
@@ -445,6 +465,57 @@
       <filter id="sombraPetalo" x="-15%" y="-15%" width="130%" height="130%">
         <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#880e4f" flood-opacity="0.16"/>
       </filter>
+
+      <filter id="sombraLirioCarmesi" x="-18%" y="-18%" width="136%" height="136%">
+        <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#4a0609" flood-opacity="0.22"/>
+      </filter>
+
+      <!-- Pétalo del lirio blanco con franja roja carmesí -->
+      <g id="petaloCarmesi">
+        <!-- Base blanca ondulada -->
+        <path d="M 0,0 C -26,-26 -35,-68 -8,-102 C -3,-108 3,-108 8,-102 C 35,-68 26,-26 0,0 Z"
+              fill="url(#petaloBlancoCarmesi)"
+              stroke="#e6dfe1"
+              stroke-width="0.9"
+              filter="url(#sombraLirioCarmesi)" />
+        <!-- Franja roja intensa en el centro del pétalo -->
+        <path d="M 0,-3 C -13,-24 -16,-56 -4,-84 C -1,-90 1,-90 4,-84 C 16,-56 13,-24 0,-3 Z"
+              fill="url(#franjaCarmesi)" />
+        <!-- Borde plumillado sutil de la franja -->
+        <path d="M 0,-5 C -9,-26 -11,-52 -2,-76 C 0,-80 0,-80 2,-76 C 11,-52 9,-26 0,-5 Z"
+              fill="#5e0508"
+              opacity="0.35" />
+        <!-- Nervadura central verde lima -->
+        <path d="M 0,-2 C -3,-14 -2,-28 0,-36 C 2,-28 3,-14 0,-2 Z" fill="#cddc39" opacity="0.9" />
+      </g>
+
+      <!-- Lirio blanco con franja carmesí (para 1, 2 y 3) -->
+      <g id="lirio-carmesi">
+        <g transform="translate(120, 120)">
+          <!-- 3 pétalos traseros -->
+          <use href="#petaloCarmesi" transform="rotate(60) scale(0.95)" />
+          <use href="#petaloCarmesi" transform="rotate(180) scale(0.95)" />
+          <use href="#petaloCarmesi" transform="rotate(300) scale(0.95)" />
+          <!-- 3 pétalos frontales -->
+          <use href="#petaloCarmesi" transform="rotate(0)" />
+          <use href="#petaloCarmesi" transform="rotate(120)" />
+          <use href="#petaloCarmesi" transform="rotate(240)" />
+          <!-- Estambres verde lima y anteras cobrizas -->
+          <g stroke="#c0ca33" stroke-width="2.2" fill="none" stroke-linecap="round">
+            <path d="M 0,0 Q -14,-18 -20,-30" />
+            <path d="M 0,0 Q 15,-16 22,-28" />
+            <path d="M 0,0 Q -18,10 -26,20" />
+            <path d="M 0,0 Q 16,12 24,22" />
+            <path d="M 0,0 Q 0,22 -2,32" />
+          </g>
+          <ellipse cx="-21" cy="-31" rx="5.5" ry="2.6" transform="rotate(-35 -21 -31)" fill="#8d2b0b" />
+          <ellipse cx="23" cy="-29" rx="5.5" ry="2.6" transform="rotate(35 23 -29)" fill="#8d2b0b" />
+          <ellipse cx="-27" cy="21" rx="5.5" ry="2.6" transform="rotate(25 -27 21)" fill="#8d2b0b" />
+          <ellipse cx="25" cy="23" rx="5.5" ry="2.6" transform="rotate(-25 25 23)" fill="#8d2b0b" />
+          <ellipse cx="-2" cy="33" rx="5.5" ry="2.6" transform="rotate(80 -2 33)" fill="#8d2b0b" />
+          <circle cx="0" cy="0" r="5" fill="#d4e157" />
+        </g>
+      </g>
 
       <g id="petaloCompleto">
         <path d="M 0,0 C -26,-28 -36,-72 0,-108 C 36,-72 26,-28 0,0 Z"
@@ -492,7 +563,6 @@
 
       <!-- RAMO DE LIRIOS STARGAZER PARA LA PORTADA -->
       <g id="ramo-lirios">
-        <!-- Tallos cruzados -->
         <g stroke="url(#talloGrad)" stroke-width="5.5" stroke-linecap="round" fill="none">
           <path d="M 118,165 Q 145,235 195,302" />
           <path d="M 202,165 Q 175,235 125,302" />
@@ -501,7 +571,6 @@
           <path d="M 185,195 Q 162,245 142,305" />
         </g>
 
-        <!-- Hojas alargadas de lirio -->
         <path d="M 142,235 C 95,215 62,182 55,155 C 88,165 122,195 148,230 Z" fill="url(#hojaGrad)" />
         <path d="M 178,235 C 225,215 258,182 265,155 C 232,165 198,195 172,230 Z" fill="url(#hojaGrad)" />
         <path d="M 132,195 C 82,165 55,125 58,95 C 86,115 115,150 138,190 Z" fill="#558b2f" />
@@ -509,7 +578,6 @@
         <path d="M 150,255 C 115,250 85,262 72,278 C 98,278 128,270 152,260 Z" fill="#689f38" />
         <path d="M 170,255 C 205,250 235,262 248,278 C 222,278 192,270 168,260 Z" fill="#689f38" />
 
-        <!-- Capullos / botones cerrados en los costados -->
         <g transform="translate(88, 92) rotate(-32)">
           <path d="M 0,25 C -12,8 -10,-18 0,-34 C 10,-18 12,8 0,25 Z" fill="url(#capulloGrad)" stroke="#ad1457" stroke-width="0.6" />
           <path d="M 0,25 C -5,6 -3,-15 0,-34" stroke="#880e4f" stroke-width="0.7" fill="none" opacity="0.5"/>
@@ -519,29 +587,18 @@
           <path d="M 0,25 C 5,6 3,-15 0,-34" stroke="#880e4f" stroke-width="0.7" fill="none" opacity="0.5"/>
         </g>
 
-        <!-- 5 Lirios Stargazer en composición de ramo -->
-        <!-- Superior central -->
         <use href="#lirio-stargazer" transform="translate(102, 24) scale(0.48)" />
-        <!-- Medio izquierdo -->
         <use href="#lirio-stargazer" transform="translate(46, 78) rotate(-14) scale(0.52)" />
-        <!-- Medio derecho -->
         <use href="#lirio-stargazer" transform="translate(168, 62) rotate(16) scale(0.52)" />
-        <!-- Frontal izquierdo -->
         <use href="#lirio-stargazer" transform="translate(68, 128) rotate(-8) scale(0.54)" />
-        <!-- Frontal derecho -->
         <use href="#lirio-stargazer" transform="translate(142, 122) rotate(12) scale(0.55)" />
 
-        <!-- Cinta y moño satinado atando el ramo -->
         <g transform="translate(160, 256)">
-          <!-- Colas de la cinta -->
           <path d="M -6,4 Q -24,28 -34,48 L -22,44 L -16,52 Q -8,30 -2,6 Z" fill="url(#cintaGrad)" />
           <path d="M 6,4 Q 24,28 34,48 L 22,44 L 16,52 Q 8,30 2,6 Z" fill="url(#cintaGrad)" />
-          <!-- Banda alrededor de los tallos -->
           <rect x="-20" y="-6" width="40" height="12" rx="5" fill="#ad1457" />
-          <!-- Lazos del moño -->
           <path d="M -4,0 C -26,-18 -42,-4 -32,10 C -22,20 -8,8 -4,2 Z" fill="url(#cintaGrad)" />
           <path d="M 4,0 C 26,-18 42,-4 32,10 C 22,20 8,8 4,2 Z" fill="url(#cintaGrad)" />
-          <!-- Nudo central -->
           <rect x="-7" y="-7" width="14" height="14" rx="4" fill="#880e4f" />
         </g>
       </g>
@@ -594,24 +651,44 @@
         Como sé que te gustan los lirios blancos con rosado y la buena música, quise armarte algo distinto para invitarte como corresponde.
       </p>
 
-      <!-- El plan en concreto -->
+      <!-- El plan en concreto con 1, 2 y 3 lirios -->
       <div class="plan-box">
         <div class="plan-item">
-          <div class="plan-icon">🚗</div>
+          <!-- 1 Lirio -->
+          <div class="plan-icon" aria-label="1 lirio">
+            <svg viewBox="0 0 240 240">
+              <use href="#lirio-carmesi" transform="translate(120,120) scale(0.95) translate(-120,-120)" />
+            </svg>
+          </div>
           <div class="plan-info">
             <strong>Paso por ti</strong>
             <span>Tú solo preocúpate de estar lista y disfrutar el camino.</span>
           </div>
         </div>
+
         <div class="plan-item">
-          <div class="plan-icon">🌮</div>
+          <!-- 2 Lirios -->
+          <div class="plan-icon" aria-label="2 lirios">
+            <svg viewBox="0 0 260 220">
+              <use href="#lirio-carmesi" transform="translate(76,122) scale(0.64) rotate(-14) translate(-120,-120)" />
+              <use href="#lirio-carmesi" transform="translate(184,98) scale(0.64) rotate(14) translate(-120,-120)" />
+            </svg>
+          </div>
           <div class="plan-info">
             <strong>Noche de tacos y buena conversa</strong>
             <span>Comer rico, reírnos un buen rato y pasarlo bien sin apuros.</span>
           </div>
         </div>
+
         <div class="plan-item">
-          <div class="plan-icon">🎶</div>
+          <!-- 3 Lirios -->
+          <div class="plan-icon" aria-label="3 lirios">
+            <svg viewBox="0 0 260 230">
+              <use href="#lirio-carmesi" transform="translate(130,68) scale(0.55) translate(-120,-120)" />
+              <use href="#lirio-carmesi" transform="translate(72,158) scale(0.55) rotate(-15) translate(-120,-120)" />
+              <use href="#lirio-carmesi" transform="translate(188,158) scale(0.55) rotate(15) translate(-120,-120)" />
+            </svg>
+          </div>
           <div class="plan-info">
             <strong>Buena playlist incluida</strong>
             <span>Prometido que solo suenan versiones aprobadas por Taylor.</span>
