@@ -28,17 +28,23 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
+    html, body {
       min-height: 100dvh;
+      overflow-x: hidden;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+    }
+
+    body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background: linear-gradient(155deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
       color: var(--text-main);
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
       position: relative;
-      padding: 20px;
+      padding: 54px 20px 60px;
     }
 
     /* Lirios ambientales de fondo */
@@ -79,6 +85,7 @@
       justify-content: center;
       text-align: center;
       padding: 28px;
+      overflow-y: auto;
       transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -94,6 +101,7 @@
       margin-bottom: 18px;
       filter: drop-shadow(0 12px 22px rgba(173, 20, 87, 0.18));
       animation: floatHero 4s ease-in-out infinite;
+      flex-shrink: 0;
     }
 
     @keyframes floatHero {
@@ -143,6 +151,7 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
+      flex-shrink: 0;
     }
 
     .btn-open:active {
@@ -155,6 +164,7 @@
       z-index: 10;
       width: 100%;
       max-width: 430px;
+      margin: auto;
       opacity: 0;
       transform: translateY(22px);
       transition: opacity 0.85s ease 0.2s, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
@@ -176,14 +186,14 @@
     .corner-lily.top-right {
       width: 108px;
       top: -42px;
-      right: -28px;
+      right: -20px;
       transform: rotate(16deg);
     }
 
     .corner-lily.bottom-left {
       width: 96px;
       bottom: -36px;
-      left: -26px;
+      left: -18px;
       transform: rotate(-22deg);
     }
 
@@ -210,7 +220,7 @@
       border: 1px solid var(--border-soft);
       padding: 6px 14px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 600;
       color: var(--pink-deep);
       margin-bottom: 18px;
@@ -222,6 +232,7 @@
       align-items: flex-end;
       gap: 2px;
       height: 12px;
+      flex-shrink: 0;
     }
 
     .bars span {
@@ -458,11 +469,8 @@
     </defs>
   </svg>
 
-  <!-- AUDIO DE FONDO (Taylor Swift - I Think He Knows) -->
-  <audio id="bg-music" loop preload="auto">
-    <!-- CONFIGURACIÓN 1: Reemplaza con el nombre exacto de tu archivo MP3 -->
-    <source src="I_Think_He_Knows.mp3" type="audio/mpeg" />
-  </audio>
+  <!-- AUDIO DE FONDO -->
+  <audio id="bg-music" loop preload="auto"></audio>
 
   <!-- LIRIOS AMBIENTALES DE FONDO -->
   <div class="ambient-layer">
@@ -498,7 +506,7 @@
         <div class="bars" id="eq-bars">
           <span></span><span></span><span></span>
         </div>
-        <span>I Think He Knows · Taylor Swift</span>
+        <span>Begin Again (Taylor's Version) · Taylor Swift</span>
       </div>
 
       <h2 class="headline">Menos vueltas,<br><span>mejor panorama</span></h2>
@@ -543,10 +551,11 @@
 
   <script>
     // ==========================================
-    // CONFIGURACIÓN 2: Tu número de WhatsApp (código país + número, sin + ni espacios)
-    const WHATSAPP_NUMBER = "56912345678";
+    // CONFIGURACIÓN
+    const AUDIO_FILE = "Taylor Swift - Begin Again (Taylor's Version) (Official Video) Español & English.mp3";
+    const AUDIO_START_TIME = 54; // Segundo 0:54 (Coro de Begin Again TV)
+    const WHATSAPP_NUMBER = "56912345678"; // Reemplaza con tu número (569 + 8 dígitos)
     const WHATSAPP_MESSAGE = "¡Hola! Vi la invitación con lirios y Taylor Swift 😍 ¡Sí, vamos por esos tacos! ¿Qué día coordinamos?";
-    const AUDIO_START_TIME = 46; // Segundo 0:46 (Coro de "I Think He Knows")
     // ==========================================
 
     const coverScreen = document.getElementById('cover-screen');
@@ -557,6 +566,9 @@
     const bgMusic = document.getElementById('bg-music');
     const musicToggle = document.getElementById('music-toggle');
     const eqBars = document.getElementById('eq-bars');
+
+    // Codifica correctamente caracteres especiales (&, paréntesis, espacios) en la ruta del audio
+    bgMusic.src = encodeURI(AUDIO_FILE);
 
     // Función para hacer brotar un lirio donde se toca
     function spawnLily(x, y) {
@@ -580,7 +592,7 @@
       spawnLily(e.clientX, e.clientY);
     });
 
-    // Abrir invitación y arrancar música en el segundo 46
+    // Abrir invitación y arrancar música en el segundo 54
     btnStart.addEventListener('click', (e) => {
       spawnLily(e.clientX, e.clientY);
 
@@ -591,6 +603,7 @@
       });
 
       coverScreen.classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'instant' });
       setTimeout(() => {
         mainCard.classList.add('visible');
       }, 250);
@@ -629,7 +642,6 @@
       noCount++;
       btnNo.textContent = noPhrases[noCount % noPhrases.length];
 
-      // Movimiento controlado para que nunca se salga de la pantalla del celular
       const maxX = 95;
       const maxY = 55;
       const randomX = (Math.random() * 2 - 1) * maxX;
@@ -648,7 +660,6 @@
       const centerX = rect.left + rect.width / 2;
       const centerY = rect.top + rect.height / 2;
 
-      // Ráfaga de lirios celebrando
       for (let i = 0; i < 12; i++) {
         setTimeout(() => {
           const offsetX = centerX + (Math.random() - 0.5) * 240;
@@ -665,9 +676,5 @@
       }, 850);
     });
   </script>
-</body>
-</html>
-    </div>
-
 </body>
 </html>
