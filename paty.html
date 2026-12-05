@@ -96,17 +96,17 @@
     }
 
     .cover-lily-hero {
-      width: 155px;
-      height: 155px;
-      margin-bottom: 18px;
-      filter: drop-shadow(0 12px 22px rgba(173, 20, 87, 0.18));
+      width: 215px;
+      height: 225px;
+      margin-bottom: 14px;
+      filter: drop-shadow(0 14px 24px rgba(173, 20, 87, 0.2));
       animation: floatHero 4s ease-in-out infinite;
       flex-shrink: 0;
     }
 
     @keyframes floatHero {
-      0%, 100% { transform: translateY(0) rotate(-2deg); }
-      50% { transform: translateY(-8px) rotate(3deg); }
+      0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+      50% { transform: translateY(-8px) rotate(2deg); }
     }
 
     .cover-tag {
@@ -402,7 +402,7 @@
 </head>
 <body>
 
-  <!-- DEFINICIÓN REUTILIZABLE DEL LIRIO STARGAZER (SVG) -->
+  <!-- DEFINICIÓN REUTILIZABLE DEL LIRIO STARGAZER Y EL RAMO (SVG) -->
   <svg width="0" height="0" style="position:absolute;">
     <defs>
       <radialGradient id="petaloGrad" cx="50%" cy="85%" r="85%" fx="50%" fy="85%">
@@ -418,6 +418,29 @@
         <stop offset="60%" stop-color="#aed581" stop-opacity="0.8" />
         <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
       </radialGradient>
+
+      <linearGradient id="talloGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#33691e" />
+        <stop offset="50%" stop-color="#689f38" />
+        <stop offset="100%" stop-color="#33691e" />
+      </linearGradient>
+
+      <linearGradient id="hojaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#7cb342" />
+        <stop offset="100%" stop-color="#33691e" />
+      </linearGradient>
+
+      <linearGradient id="capulloGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+        <stop offset="0%" stop-color="#c5e1a5" />
+        <stop offset="45%" stop-color="#f48fb1" />
+        <stop offset="100%" stop-color="#ad1457" />
+      </linearGradient>
+
+      <linearGradient id="cintaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f48fb1" />
+        <stop offset="50%" stop-color="#d81b60" />
+        <stop offset="100%" stop-color="#880e4f" />
+      </linearGradient>
 
       <filter id="sombraPetalo" x="-15%" y="-15%" width="130%" height="130%">
         <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#880e4f" flood-opacity="0.16"/>
@@ -466,6 +489,62 @@
           <circle cx="0" cy="0" r="4.5" fill="#afb42b" />
         </g>
       </g>
+
+      <!-- RAMO DE LIRIOS STARGAZER PARA LA PORTADA -->
+      <g id="ramo-lirios">
+        <!-- Tallos cruzados -->
+        <g stroke="url(#talloGrad)" stroke-width="5.5" stroke-linecap="round" fill="none">
+          <path d="M 118,165 Q 145,235 195,302" />
+          <path d="M 202,165 Q 175,235 125,302" />
+          <path d="M 160,130 L 160,308" />
+          <path d="M 135,195 Q 158,245 178,305" />
+          <path d="M 185,195 Q 162,245 142,305" />
+        </g>
+
+        <!-- Hojas alargadas de lirio -->
+        <path d="M 142,235 C 95,215 62,182 55,155 C 88,165 122,195 148,230 Z" fill="url(#hojaGrad)" />
+        <path d="M 178,235 C 225,215 258,182 265,155 C 232,165 198,195 172,230 Z" fill="url(#hojaGrad)" />
+        <path d="M 132,195 C 82,165 55,125 58,95 C 86,115 115,150 138,190 Z" fill="#558b2f" />
+        <path d="M 188,195 C 238,165 265,125 262,95 C 234,115 205,150 182,190 Z" fill="#558b2f" />
+        <path d="M 150,255 C 115,250 85,262 72,278 C 98,278 128,270 152,260 Z" fill="#689f38" />
+        <path d="M 170,255 C 205,250 235,262 248,278 C 222,278 192,270 168,260 Z" fill="#689f38" />
+
+        <!-- Capullos / botones cerrados en los costados -->
+        <g transform="translate(88, 92) rotate(-32)">
+          <path d="M 0,25 C -12,8 -10,-18 0,-34 C 10,-18 12,8 0,25 Z" fill="url(#capulloGrad)" stroke="#ad1457" stroke-width="0.6" />
+          <path d="M 0,25 C -5,6 -3,-15 0,-34" stroke="#880e4f" stroke-width="0.7" fill="none" opacity="0.5"/>
+        </g>
+        <g transform="translate(232, 92) rotate(32)">
+          <path d="M 0,25 C -12,8 -10,-18 0,-34 C 10,-18 12,8 0,25 Z" fill="url(#capulloGrad)" stroke="#ad1457" stroke-width="0.6" />
+          <path d="M 0,25 C 5,6 3,-15 0,-34" stroke="#880e4f" stroke-width="0.7" fill="none" opacity="0.5"/>
+        </g>
+
+        <!-- 5 Lirios Stargazer en composición de ramo -->
+        <!-- Superior central -->
+        <use href="#lirio-stargazer" transform="translate(102, 24) scale(0.48)" />
+        <!-- Medio izquierdo -->
+        <use href="#lirio-stargazer" transform="translate(46, 78) rotate(-14) scale(0.52)" />
+        <!-- Medio derecho -->
+        <use href="#lirio-stargazer" transform="translate(168, 62) rotate(16) scale(0.52)" />
+        <!-- Frontal izquierdo -->
+        <use href="#lirio-stargazer" transform="translate(68, 128) rotate(-8) scale(0.54)" />
+        <!-- Frontal derecho -->
+        <use href="#lirio-stargazer" transform="translate(142, 122) rotate(12) scale(0.55)" />
+
+        <!-- Cinta y moño satinado atando el ramo -->
+        <g transform="translate(160, 256)">
+          <!-- Colas de la cinta -->
+          <path d="M -6,4 Q -24,28 -34,48 L -22,44 L -16,52 Q -8,30 -2,6 Z" fill="url(#cintaGrad)" />
+          <path d="M 6,4 Q 24,28 34,48 L 22,44 L 16,52 Q 8,30 2,6 Z" fill="url(#cintaGrad)" />
+          <!-- Banda alrededor de los tallos -->
+          <rect x="-20" y="-6" width="40" height="12" rx="5" fill="#ad1457" />
+          <!-- Lazos del moño -->
+          <path d="M -4,0 C -26,-18 -42,-4 -32,10 C -22,20 -8,8 -4,2 Z" fill="url(#cintaGrad)" />
+          <path d="M 4,0 C 26,-18 42,-4 32,10 C 22,20 8,8 4,2 Z" fill="url(#cintaGrad)" />
+          <!-- Nudo central -->
+          <rect x="-7" y="-7" width="14" height="14" rx="4" fill="#880e4f" />
+        </g>
+      </g>
     </defs>
   </svg>
 
@@ -482,8 +561,8 @@
 
   <!-- PANTALLA 1: PORTADA -->
   <div id="cover-screen">
-    <svg class="cover-lily-hero" viewBox="0 0 240 240">
-      <use href="#lirio-stargazer"/>
+    <svg class="cover-lily-hero" viewBox="0 0 320 325">
+      <use href="#ramo-lirios"/>
     </svg>
     <div class="cover-tag">Para Paty</div>
     <h1 class="cover-title">Un detalle hecho<br>a tu medida</h1>
@@ -567,7 +646,6 @@
     const musicToggle = document.getElementById('music-toggle');
     const eqBars = document.getElementById('eq-bars');
 
-    // Codifica correctamente caracteres especiales (&, paréntesis, espacios) en la ruta del audio
     bgMusic.src = encodeURI(AUDIO_FILE);
 
     // Función para hacer brotar un lirio donde se toca
