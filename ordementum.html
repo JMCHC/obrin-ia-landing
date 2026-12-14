@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cordillera B2B · Prototipo MVP Pedidos Mayoristas</title>
+  <title>TomaOrden B2B · Chat Exclusivo, Pedidos y Facturación SII</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,13 +20,13 @@
             espresso: '#1E1916',
             roast: '#78350F',
             amberwarm: '#B45309',
+            chatbg: '#EFECE6'
           }
         }
       }
     }
   </script>
   <style>
-    /* Utilidades para scroll suave y ocultar barras de scroll en filtros horizontales */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -35,297 +35,556 @@
       scrollbar-width: none;
     }
     @keyframes slideUp {
-      from { transform: translateY(100%); opacity: 0.5; }
+      from { transform: translateY(100%); opacity: 0.4; }
       to { transform: translateY(0); opacity: 1; }
     }
     .animate-slide-up {
-      animation: slideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    /* Estilo personalizado para checkbox grande de facturación */
+    .invoice-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 22px;
+      height: 22px;
+      border: 2px solid #D6D3D1;
+      border-radius: 6px;
+      background-color: #FFFFFF;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+    .invoice-checkbox:hover {
+      border-color: #059669;
+    }
+    .invoice-checkbox:checked {
+      background-color: #059669;
+      border-color: #059669;
+    }
+    .invoice-checkbox:checked::after {
+      content: "";
+      width: 6px;
+      height: 11px;
+      border: solid white;
+      border-width: 0 2.5px 2.5px 0;
+      transform: rotate(45deg);
+      margin-bottom: 2px;
     }
   </style>
 </head>
-<body class="bg-stone-200/80 text-espresso font-sans antialiased selection:bg-amber-200 selection:text-espresso">
+<body class="bg-stone-200/90 text-espresso font-sans antialiased selection:bg-amber-200 selection:text-espresso">
 
-  <!-- BARRA SUPERIOR DE DEMOSTRACIÓN: Permite alternar al instante entre Buyer (Magic Link) y Supplier -->
-  <div class="sticky top-0 z-50 bg-espresso text-stone-100 border-b border-stone-800 shadow-md">
-    <div class="max-w-5xl mx-auto px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+  <!-- BARRA SUPERIOR FLOTANTE DE CAMBIO INSTANTÁNEO ENTRE VISTAS -->
+  <div class="sticky top-0 z-50 bg-espresso text-stone-100 border-b border-stone-800 shadow-lg">
+    <div class="max-w-6xl mx-auto px-3 py-2 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2">
         <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/30">
-          MVP Demo
+          MVP En Vivo
         </span>
-        <span class="text-xs text-stone-300 hidden sm:inline">Prueba el flujo completo sin base de datos:</span>
+        <span class="text-xs text-stone-300 hidden md:inline">
+          Sincronización inmediata en memoria · Chat + Pedidos + Check Factura SII + Planilla
+        </span>
       </div>
 
-      <div class="flex items-center bg-stone-800/90 p-1 rounded-xl border border-stone-700 w-full sm:w-auto">
+      <div class="flex items-center bg-stone-800/95 p-1 rounded-xl border border-stone-700 w-full sm:w-auto">
         <button
           id="btn-switch-buyer"
           onclick="switchRole('buyer')"
-          class="flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 bg-amber-600 text-white shadow-sm"
+          class="flex-1 sm:flex-initial px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 bg-amber-600 text-white shadow-sm"
         >
-          <span>📱 Vista Cafetería (Magic Link)</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+          </svg>
+          <span>Vista Cliente (Link Chat)</span>
+          <span id="badge-buyer-unread" class="hidden px-1.5 py-0.2 text-[10px] rounded-full bg-emerald-500 text-white font-extrabold">1</span>
         </button>
+
         <button
           id="btn-switch-supplier"
           onclick="switchRole('supplier')"
-          class="flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 text-stone-300 hover:text-white"
+          class="flex-1 sm:flex-initial px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 text-stone-300 hover:text-white"
         >
-          <span>🏭 Vista Proveedor (Panel)</span>
-          <span id="badge-orders-count" class="ml-1 px-1.5 py-0.2 text-[11px] rounded-full bg-stone-700 text-amber-300 font-bold">3</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span>Vista Proveedor (Panel)</span>
+          <span id="badge-supplier-pending" class="px-1.5 py-0.2 text-[11px] rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 font-extrabold">0</span>
         </button>
       </div>
     </div>
   </div>
 
-  <!-- NOTIFICACIÓN FLOTANTE (TOAST) -->
+  <!-- NOTIFICACIONES TOAST -->
   <div id="toast-container" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none w-[92%] max-w-md flex flex-col gap-2"></div>
 
   <!-- ===================================================================== -->
-  <!-- 1. VISTA CAFETERÍA (BUYER - ACCESO DIRECTO MAGIC LINK MOBILE-FIRST)   -->
+  <!-- 1. VISTA CLIENTE (LINK EXCLUSIVO + CHAT FLUIDO + CATÁLOGO EN CAJÓN)   -->
   <!-- ===================================================================== -->
-  <main id="view-buyer" class="min-h-screen pb-36">
-    <!-- Contenedor tipo móvil centrado en escritorio para simular uso real en barra -->
-    <div class="max-w-lg mx-auto bg-bone min-h-screen shadow-xl border-x border-stone-200/80">
+  <main id="view-buyer" class="min-h-[calc(100vh-49px)] flex justify-center">
+    <!-- Contenedor tipo App Móvil centrada -->
+    <div class="w-full max-w-lg bg-chatbg min-h-[calc(100vh-49px)] shadow-2xl border-x border-stone-300 flex flex-col justify-between relative">
 
-      <!-- Encabezado del Proveedor y Local Identificado -->
-      <header class="bg-white border-b border-stone-200 px-4 pt-4 pb-3.5">
-        <div class="flex items-start justify-between gap-2">
-          <div>
-            <div class="flex items-center gap-1.5 text-xs font-semibold text-amber-800 uppercase tracking-wide">
-              <svg class="w-4 h-4 text-amber-700" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z" />
-              </svg>
-              <span>Tostaduría Cordillera · Santiago</span>
-            </div>
-            <h1 id="buyer-business-name" class="text-xl font-extrabold text-espresso mt-0.5 leading-tight">
-              Café Altura · Providencia
-            </h1>
-            <p id="buyer-address" class="text-xs text-stone-500 mt-0.5">Av. Nueva Providencia 2145, Local 4</p>
+      <!-- CABECERA DEL LINK EXCLUSIVO DEL PROVEEDOR -->
+      <header class="bg-white border-b border-stone-200 px-3.5 py-3 sticky top-[49px] z-30 shadow-sm">
+        <!-- Barra URL Exclusiva + Selector de Local Cliente -->
+        <div class="flex items-center justify-between gap-2 bg-bone border border-stone-200/90 rounded-xl px-2.5 py-1.5 mb-2.5">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+            <span id="exclusive-link-display" class="text-[11px] font-mono font-semibold text-stone-700 truncate">
+              tomaorden.cl/cordillera/cafe-borra
+            </span>
           </div>
-
-          <!-- Selector rápido de Tarifa para probar listas de precios diferenciadas -->
-          <div class="flex flex-col items-end">
-            <span class="text-[10px] font-semibold uppercase tracking-wider text-stone-400 mb-1">Tarifa asignada</span>
-            <select
-              id="price-list-selector"
-              onchange="changePriceList(this.value)"
-              aria-label="Cambiar lista de precios de prueba"
-              class="text-xs font-bold bg-amber-50 text-amber-900 border border-amber-300 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer"
-            >
-              <option value="partner">★ Lista Partner</option>
-              <option value="base">Lista Base</option>
-            </select>
-          </div>
+          <button
+            onclick="copyCurrentBuyerLink()"
+            class="px-2 py-1 rounded-lg bg-white hover:bg-stone-100 border border-stone-200 text-[11px] font-bold text-espresso shrink-0 flex items-center gap-1 transition-all active:scale-95"
+          >
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span>Copiar link</span>
+          </button>
         </div>
 
-        <!-- Banner de Hora de Corte (Cut-off Time) -->
-        <div class="mt-3 bg-amber-50/90 border border-amber-200/90 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2 text-xs text-amber-950 font-medium">
-            <span class="text-base leading-none">⏰</span>
-            <span>Pidiendo antes de las <strong>18:00 hrs</strong>, despacho <strong>mañana Martes AM</strong>.</span>
+        <!-- Identidad del Proveedor y Selector de Local -->
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-10 h-10 rounded-full bg-espresso text-amber-300 flex items-center justify-center font-extrabold text-sm shrink-0 shadow-sm">
+              TC
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <h1 class="text-sm font-extrabold text-espresso truncate">Tostaduría Cordillera</h1>
+                <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0" title="En línea"></span>
+              </div>
+              <p class="text-[11px] text-stone-500 truncate">Canal directo · Corte despacho 18:00 hrs</p>
+            </div>
+          </div>
+
+          <!-- Selector de Local Cliente -->
+          <div class="shrink-0">
+            <select
+              id="buyer-client-selector"
+              onchange="selectBuyerClient(this.value)"
+              aria-label="Cambiar local cliente"
+              class="text-xs font-bold bg-amber-50 text-amber-950 border border-amber-300 rounded-xl px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-amber-600 cursor-pointer max-w-[185px]"
+            >
+              <option value="cafe-borra">Café La Borra · Partner</option>
+              <option value="cafe-grano">Cafetería El Grano · Base</option>
+            </select>
           </div>
         </div>
       </header>
 
-      <!-- Bloque Destacado: Repetir Último Pedido en 1 Toque -->
-      <section class="px-4 pt-4">
-        <div class="bg-white rounded-2xl border border-stone-200 shadow-sm p-3.5">
-          <div class="flex items-center justify-between gap-2 mb-2">
-            <div class="flex items-center gap-2">
-              <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-sm">↻</span>
-              <div>
-                <h2 class="text-sm font-bold text-espresso leading-none">Repetir último pedido</h2>
-                <p id="last-order-meta" class="text-[11px] text-stone-500 mt-1">Pedido #1038 · Hace 4 días</p>
-              </div>
-            </div>
-            <button
-              onclick="loadLastOrder()"
-              class="px-3.5 py-2 rounded-xl bg-espresso hover:bg-stone-800 active:scale-[0.98] text-white text-xs font-bold shadow-sm transition-all flex items-center gap-1.5"
-            >
-              <span>Cargar todo</span>
-              <span class="text-amber-300">→</span>
-            </button>
-          </div>
-          <div id="last-order-summary-pills" class="flex flex-wrap gap-1.5 pt-2 border-t border-stone-100 text-[11px] text-stone-600">
-            <!-- Renderizado dinámicamente según el comprador activo -->
-          </div>
-        </div>
-      </section>
+      <!-- HILO DE CONVERSACIÓN EXCLUSIVO (MENSAJES + TARJETAS DE PEDIDOS) -->
+      <div id="buyer-chat-thread" class="flex-1 px-3.5 py-4 space-y-3 overflow-y-auto pb-36">
+        <!-- Renderizado dinámicamente por JS -->
+      </div>
 
-      <!-- Buscador Rápido y Filtros de Categoría -->
-      <section class="px-4 pt-4 sticky top-[49px] z-30 bg-bone/95 backdrop-blur-sm pb-2">
-        <div class="relative">
-          <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
-          </svg>
+      <!-- BARRA INFERIOR DEL CHAT: BOTÓN PROMINENTE DE PEDIDO + INPUT DE MENSAJE -->
+      <div class="sticky bottom-0 z-30 bg-white border-t border-stone-200 px-3.5 py-3 shadow-[0_-6px_20px_rgba(0,0,0,0.06)]">
+        <!-- Botón Principal Prominente -->
+        <button
+          onclick="openOrderDrawer()"
+          class="w-full py-3 px-4 mb-2.5 rounded-2xl bg-amber-700 hover:bg-amber-800 active:scale-[0.99] text-white font-extrabold text-sm shadow-md transition-all flex items-center justify-between"
+        >
+          <span class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-amber-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span>Hacer / Repetir Pedido</span>
+          </span>
+          <span class="text-xs font-bold bg-amber-900/60 px-2.5 py-1 rounded-lg text-amber-100">
+            Ver catálogo →
+          </span>
+        </button>
+
+        <!-- Input de Chat Rápido -->
+        <form onsubmit="sendBuyerChatMessage(event)" class="flex items-center gap-2">
           <input
-            id="buyer-search"
+            id="buyer-chat-input"
             type="text"
-            oninput="renderCatalog()"
-            placeholder="Buscar origen, café, leche de avena..."
-            class="w-full bg-white border border-stone-200 rounded-xl pl-9 pr-8 py-2.5 text-sm text-espresso placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-600/40 focus:border-amber-600"
+            placeholder="Escribe un mensaje a Tostaduría Cordillera..."
+            class="flex-1 bg-bone border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm text-espresso placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-600"
           />
           <button
-            id="btn-clear-search"
-            onclick="clearSearch()"
-            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-stone-400 hover:text-stone-700 px-1.5 py-0.5 rounded"
+            type="submit"
+            aria-label="Enviar mensaje"
+            class="w-11 h-11 rounded-xl bg-espresso hover:bg-stone-800 active:scale-95 text-white flex items-center justify-center shrink-0 transition-all shadow-sm"
           >
-            ✕
+            <svg class="w-5 h-5 translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+            </svg>
           </button>
-        </div>
+        </form>
+      </div>
 
-        <!-- Pastillas de Categoría -->
-        <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-2.5 pb-1">
-          <!-- Renderizado por JS -->
-        </div>
-      </section>
+      <!-- CAJÓN DESLIZABLE DE CATÁLOGO Y PEDIDO RÁPIDO (DENTRO DEL LINK DEL CLIENTE) -->
+      <div id="order-drawer-backdrop" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-[2px] flex items-end sm:items-center justify-center">
+        <div class="bg-bone w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl h-[92vh] sm:h-[88vh] flex flex-col overflow-hidden animate-slide-up">
 
-      <!-- Listado de Productos -->
-      <section id="catalog-list" class="px-4 pt-2 space-y-3">
-        <!-- Tarjetas de producto renderizadas por JS -->
-      </section>
-
-    </div>
-
-    <!-- BARRA INFERIOR FIJA: Resumen de Pedido Mínimo, Neto, IVA y Botón Confirmar -->
-    <div class="fixed bottom-0 left-0 right-0 z-40 pointer-events-none">
-      <div class="max-w-lg mx-auto bg-white border-t border-stone-200 shadow-[0_-8px_24px_rgba(0,0,0,0.08)] px-4 py-3 pointer-events-auto rounded-t-2xl">
-        <!-- Indicador de Pedido Mínimo -->
-        <div class="mb-2">
-          <div class="flex items-center justify-between text-[11px] mb-1">
-            <span id="min-order-label" class="font-medium text-stone-600">Pedido mínimo: $45.000 neto</span>
-            <span id="min-order-status" class="font-bold text-amber-700">Faltan $45.000</span>
-          </div>
-          <div class="w-full h-1.5 bg-stone-100 rounded-full overflow-hidden">
-            <div id="min-order-bar" class="h-full bg-amber-500 transition-all duration-300 rounded-full" style="width: 0%"></div>
-          </div>
-        </div>
-
-        <!-- Totales y Acción Principal -->
-        <div class="flex items-center justify-between gap-3">
-          <div>
-            <div class="flex items-baseline gap-1.5">
-              <span id="cart-total-gross" class="text-lg font-extrabold text-espresso">$0</span>
-              <span class="text-[11px] font-semibold text-stone-500">IVA inc.</span>
+          <!-- Cabecera Cajón de Pedido -->
+          <div class="bg-white px-4 py-3.5 border-b border-stone-200 flex items-center justify-between shrink-0">
+            <div>
+              <div class="flex items-center gap-2">
+                <h2 class="text-base font-extrabold text-espresso">Nuevo Pedido Mayorista</h2>
+                <span id="drawer-pricelist-badge" class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[11px] font-bold">
+                  Lista Partner
+                </span>
+              </div>
+              <p id="drawer-client-subtitle" class="text-xs text-stone-500 mt-0.5">
+                Café La Borra · Despacho mañana AM
+              </p>
             </div>
-            <p class="text-[11px] text-stone-500">
-              Neto: <span id="cart-subtotal-net" class="font-semibold text-stone-700">$0</span> · IVA: <span id="cart-tax">$0</span>
-            </p>
+            <button
+              onclick="closeOrderDrawer()"
+              class="w-9 h-9 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 flex items-center justify-center font-bold"
+            >
+              ✕
+            </button>
           </div>
 
-          <button
-            id="btn-open-checkout"
-            onclick="openCheckoutModal()"
-            disabled
-            class="px-4 py-3 rounded-xl font-bold text-sm transition-all flex items-center gap-2 bg-stone-200 text-stone-400 cursor-not-allowed"
-          >
-            <span>Revisar Pedido</span>
-            <span id="cart-items-badge" class="px-2 py-0.5 text-xs rounded-full bg-white/20 font-extrabold">0</span>
-          </button>
+          <!-- Contenido Desplazable del Catálogo -->
+          <div class="flex-1 overflow-y-auto px-4 pt-3.5 pb-6 space-y-3.5">
+
+            <!-- Bloque: Repetir Último Pedido en 1 Toque -->
+            <div class="bg-white rounded-2xl border border-stone-200 p-3.5 shadow-sm">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-extrabold text-sm shrink-0">
+                    ↻
+                  </div>
+                  <div>
+                    <h3 class="text-xs sm:text-sm font-extrabold text-espresso">Repetir último pedido en 1 toque</h3>
+                    <p id="drawer-last-order-meta" class="text-[11px] text-stone-500">Pedido anterior habitual</p>
+                  </div>
+                </div>
+                <button
+                  onclick="loadLastOrderIntoCart()"
+                  class="px-3 py-2 rounded-xl bg-espresso hover:bg-stone-800 active:scale-95 text-white text-xs font-bold transition-all shrink-0"
+                >
+                  Cargar todo
+                </button>
+              </div>
+              <div id="drawer-last-order-pills" class="flex flex-wrap gap-1.5 mt-2.5 pt-2 border-t border-stone-100 text-[11px]">
+                <!-- Renderizado por JS -->
+              </div>
+            </div>
+
+            <!-- Filtro de Categorías -->
+            <div id="drawer-category-tabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+              <!-- Renderizado por JS -->
+            </div>
+
+            <!-- Tarjetas Compactas de Productos -->
+            <div id="drawer-catalog-list" class="space-y-2.5">
+              <!-- Renderizado por JS -->
+            </div>
+
+            <!-- Nota opcional de despacho -->
+            <div class="bg-white rounded-2xl border border-stone-200 p-3.5">
+              <label for="drawer-order-note" class="block text-xs font-bold text-stone-700 mb-1.5">
+                Nota de entrega o facturación (opcional)
+              </label>
+              <input
+                id="drawer-order-note"
+                type="text"
+                placeholder="Ej: Entregar antes de las 11:00 por puerta lateral"
+                class="w-full bg-bone border border-stone-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+              />
+            </div>
+          </div>
+
+          <!-- Pie Fijo del Cajón: Resumen Neto + IVA 19% + Total Bruto + Enviar -->
+          <div class="bg-white border-t border-stone-200 px-4 py-3.5 shadow-[0_-8px_20px_rgba(0,0,0,0.06)] shrink-0">
+            <div class="grid grid-cols-3 gap-2 text-xs mb-3 bg-bone rounded-xl p-2.5 border border-stone-200/80">
+              <div>
+                <span class="text-stone-500 block text-[11px]">Subtotal Neto</span>
+                <span id="drawer-net" class="font-bold text-espresso text-sm">$0</span>
+              </div>
+              <div>
+                <span class="text-stone-500 block text-[11px]">IVA (19%)</span>
+                <span id="drawer-iva" class="font-bold text-espresso text-sm">$0</span>
+              </div>
+              <div class="text-right">
+                <span class="text-stone-500 block text-[11px]">Total Bruto</span>
+                <span id="drawer-gross" class="font-extrabold text-amber-800 text-base">$0</span>
+              </div>
+            </div>
+
+            <button
+              id="btn-submit-order"
+              onclick="submitOrderToChatAndSupplier()"
+              disabled
+              class="w-full py-3.5 rounded-2xl font-extrabold text-sm transition-all flex items-center justify-center gap-2 bg-stone-200 text-stone-400 cursor-not-allowed"
+            >
+              <span>Enviar Pedido al Proveedor</span>
+              <span id="drawer-total-units" class="px-2 py-0.5 text-xs rounded-full bg-white/20">0</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>
   </main>
 
   <!-- ===================================================================== -->
-  <!-- MODAL / CAJÓN DE CONFIRMACIÓN Y ÉXITO WHATSAPP (CAFETERÍA)            -->
+  <!-- 2. VISTA PROVEEDOR (PEDIDOS + CHECK FACTURA + PLANILLA EXCEL + CHAT)  -->
   <!-- ===================================================================== -->
-  <div id="checkout-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-[2px] flex items-end sm:items-center justify-center">
-    <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden animate-slide-up">
-      <!-- Cabecera Modal -->
-      <div class="px-5 py-4 border-b border-stone-200 flex items-center justify-between">
-        <div>
-          <h3 id="modal-title" class="text-base font-extrabold text-espresso">Confirmar Pedido Mayorista</h3>
-          <p id="modal-subtitle" class="text-xs text-stone-500">Despacho programado: Mañana Martes AM</p>
+  <section id="view-supplier" class="hidden min-h-[calc(100vh-49px)] bg-bone pb-16">
+    <div class="max-w-6xl mx-auto px-4 pt-5">
+
+      <!-- Cabecera del Panel Proveedor -->
+      <div class="bg-white rounded-2xl border border-stone-200 p-4 sm:p-5 shadow-sm mb-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-900 text-xs font-bold">Panel Operativo Proveedor</span>
+              <span class="text-xs text-stone-500">Enlace público base: <code class="font-mono text-espresso font-semibold">tomaorden.cl/cordillera/...</code></span>
+            </div>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-espresso mt-1">Tostaduría Cordillera</h1>
+            <p class="text-xs sm:text-sm text-stone-500">
+              Control de producción diaria, chequeo de facturas emitidas en el SII y planilla automática lista para Excel.
+            </p>
+          </div>
+
+          <!-- KPIs en Tiempo Real -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div class="bg-bone border border-stone-200/90 rounded-xl px-3 py-2">
+              <span class="text-[11px] text-stone-500 block">Pedidos Hoy</span>
+              <span id="kpi-orders" class="text-lg font-extrabold text-espresso">0</span>
+            </div>
+            <div class="bg-bone border border-stone-200/90 rounded-xl px-3 py-2">
+              <span class="text-[11px] text-stone-500 block">Café a Tostar</span>
+              <span id="kpi-kg" class="text-lg font-extrabold text-amber-800">0 kg</span>
+            </div>
+            <div class="bg-bone border border-stone-200/90 rounded-xl px-3 py-2">
+              <span class="text-[11px] text-stone-500 block">Facturas SII</span>
+              <span id="kpi-invoiced" class="text-lg font-extrabold text-emerald-700">0/0</span>
+            </div>
+            <div class="bg-bone border border-stone-200/90 rounded-xl px-3 py-2">
+              <span class="text-[11px] text-stone-500 block">Total Bruto</span>
+              <span id="kpi-gross" class="text-lg font-extrabold text-espresso">$0</span>
+            </div>
+          </div>
         </div>
-        <button onclick="closeCheckoutModal()" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 flex items-center justify-center font-bold">
-          ✕
-        </button>
+
+        <!-- Navegación de 3 Pestañas del Proveedor -->
+        <div class="flex items-center gap-2 border-t border-stone-100 mt-4 pt-3.5 overflow-x-auto no-scrollbar">
+          <button
+            id="sup-tab-btn-orders"
+            onclick="switchSupplierTab('orders')"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap bg-espresso text-white shadow-sm flex items-center gap-2"
+          >
+            <span>📦 Pedidos y Facturación</span>
+          </button>
+          <button
+            id="sup-tab-btn-spreadsheet"
+            onclick="switchSupplierTab('spreadsheet')"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-stone-600 hover:bg-stone-100 flex items-center gap-2"
+          >
+            <span>📊 Planilla Automática (Excel)</span>
+          </button>
+          <button
+            id="sup-tab-btn-chat"
+            onclick="switchSupplierTab('chat')"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-stone-600 hover:bg-stone-100 flex items-center gap-2"
+          >
+            <span>💬 Chat con Clientes</span>
+            <span id="badge-supplier-chat" class="hidden px-1.5 py-0.2 text-[10px] rounded-full bg-emerald-600 text-white font-extrabold">1</span>
+          </button>
+        </div>
       </div>
 
-      <!-- Cuerpo Step 1: Revisión y Notas -->
-      <div id="checkout-step-review" class="p-5 overflow-y-auto space-y-4">
-        <div id="checkout-items-list" class="divide-y divide-stone-100 bg-bone rounded-2xl border border-stone-200/80 px-3.5 py-1">
-          <!-- Items del carrito -->
-        </div>
-
-        <!-- Nota de entrega -->
-        <div>
-          <label for="delivery-note-input" class="block text-xs font-bold text-stone-700 mb-1.5">
-            Nota de entrega / horario de recepción (opcional)
-          </label>
-          <input
-            id="delivery-note-input"
-            type="text"
-            placeholder="Ej: Entregar por puerta de servicio antes de las 11:00"
-            class="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
-          />
-        </div>
-
-        <!-- Desglose Tributario Chile -->
-        <div class="bg-stone-50 rounded-2xl p-3.5 border border-stone-200 space-y-1.5 text-sm">
-          <div class="flex justify-between text-stone-600">
-            <span>Subtotal Neto</span>
-            <span id="modal-net" class="font-semibold text-espresso">$0</span>
+      <!-- =================================================================== -->
+      <!-- PESTAÑA 1: PEDIDOS Y FACTURACIÓN (CONSOLIDADO + CHECK POR PRODUCTO) -->
+      <!-- =================================================================== -->
+      <div id="sup-panel-orders" class="space-y-5">
+        <!-- Resumen Consolidado de Producción del Día -->
+        <div class="bg-white rounded-2xl border border-stone-200 p-4 sm:p-5 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-base font-extrabold text-espresso">🔥 Consolidado de Producción del Día</h2>
+              <p class="text-xs text-stone-500">Suma automática de kilos y unidades a preparar según los pedidos activos.</p>
+            </div>
+            <span class="text-xs font-bold px-3 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200 self-start sm:self-auto">
+              Despacho: Mañana AM
+            </span>
           </div>
-          <div class="flex justify-between text-stone-600">
-            <span>IVA (19%)</span>
-            <span id="modal-iva" class="font-semibold text-espresso">$0</span>
-          </div>
-          <div class="flex justify-between text-base font-extrabold text-espresso pt-2 border-t border-stone-200">
-            <span>Total a Facturar</span>
-            <span id="modal-total">$0</span>
+
+          <div id="consolidated-production-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+            <!-- Tarjetas consolidadas renderizadas por JS -->
           </div>
         </div>
 
-        <button
-          onclick="submitOrder()"
-          class="w-full py-3.5 rounded-2xl bg-amber-700 hover:bg-amber-800 active:scale-[0.99] text-white font-extrabold text-sm shadow-lg transition-all"
-        >
-          ✓ Confirmar Pedido Ahora
-        </button>
+        <!-- Pedidos Recibidos Desglosados con Recuadro de Facturación por Producto -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between px-1">
+            <h2 class="text-base font-extrabold text-espresso">Detalle de Pedidos y Control de Facturas SII</h2>
+            <span class="text-xs text-stone-500">Marca cada casilla al emitir el ítem en el SII</span>
+          </div>
+
+          <div id="supplier-orders-list" class="space-y-4">
+            <!-- Tarjetas de pedidos desglosados renderizadas por JS -->
+          </div>
+        </div>
       </div>
 
-      <!-- Cuerpo Step 2: Éxito + Respaldo WhatsApp -->
-      <div id="checkout-step-success" class="hidden p-5 overflow-y-auto space-y-4">
-        <div class="text-center py-2">
-          <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 mx-auto flex items-center justify-center text-2xl font-bold mb-2">
-            ✓
+      <!-- =================================================================== -->
+      <!-- PESTAÑA 2: PLANILLA AUTOMÁTICA (EXCEL)                              -->
+      <!-- =================================================================== -->
+      <div id="sup-panel-spreadsheet" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl border border-stone-200 p-4 sm:p-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-base font-extrabold text-espresso">Planilla Automática de Pedidos y Facturación</h2>
+            <p class="text-xs text-stone-500 mt-0.5">
+              Se actualiza sola con cada pedido o check de factura. Lista para descargar en Excel o recibir automáticamente al cierre del día.
+            </p>
           </div>
-          <h4 class="text-lg font-extrabold text-espresso">¡Pedido <span id="success-order-number">#1045</span> Registrado!</h4>
-          <p class="text-xs text-stone-500 mt-1">
-            Ya apareció en el panel de producción de <strong>Tostaduría Cordillera</strong> para despacho mañana AM.
-          </p>
-        </div>
 
-        <!-- Vista previa del mensaje de WhatsApp -->
-        <div>
-          <div class="flex items-center justify-between mb-1">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-stone-500">Vista previa respaldo WhatsApp</span>
-            <button onclick="copyWhatsappMessage()" class="text-xs font-semibold text-amber-800 hover:underline">
-              Copiar texto
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button
+              onclick="openAutoDispatchPreview()"
+              class="px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-espresso text-xs font-bold transition-all flex items-center gap-2 border border-stone-300"
+            >
+              <svg class="w-4 h-4 text-amber-800" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              <span>Simular Envío Automático al Proveedor</span>
+            </button>
+
+            <button
+              onclick="downloadExcelCSV()"
+              class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 active:scale-[0.99] text-white text-xs font-extrabold shadow-sm transition-all flex items-center gap-2"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span>Descargar Planilla (.CSV para Excel)</span>
             </button>
           </div>
-          <pre id="whatsapp-preview-box" class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3 text-xs text-stone-800 whitespace-pre-wrap font-sans leading-relaxed"></pre>
         </div>
 
-        <div class="space-y-2 pt-1">
-          <a
-            id="btn-whatsapp-link"
-            href="#"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="w-full py-3.5 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold text-sm shadow-md transition-all flex items-center justify-center gap-2"
-          >
-            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
-              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
-            </svg>
-            <span>Enviar respaldo por WhatsApp</span>
-          </a>
+        <!-- Tabla Tipo Hoja de Cálculo -->
+        <div class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-stone-100 border-b border-stone-200 text-stone-700 font-extrabold uppercase tracking-wider text-[11px]">
+                  <th class="py-3 px-3 whitespace-nowrap">Fecha</th>
+                  <th class="py-3 px-3 whitespace-nowrap">Cliente</th>
+                  <th class="py-3 px-3 whitespace-nowrap">Producto</th>
+                  <th class="py-3 px-3 whitespace-nowrap">Variante</th>
+                  <th class="py-3 px-3 text-right whitespace-nowrap">Cant.</th>
+                  <th class="py-3 px-3 text-right whitespace-nowrap">P. Unit. Neto</th>
+                  <th class="py-3 px-3 text-right whitespace-nowrap">Subtotal Neto</th>
+                  <th class="py-3 px-3 text-right whitespace-nowrap">IVA (19%)</th>
+                  <th class="py-3 px-3 text-right whitespace-nowrap">Total Bruto</th>
+                  <th class="py-3 px-3 text-center whitespace-nowrap">Estado Factura</th>
+                </tr>
+              </thead>
+              <tbody id="spreadsheet-table-body" class="divide-y divide-stone-100">
+                <!-- Filas generadas dinámicamente por JS -->
+              </tbody>
+              <tfoot id="spreadsheet-table-foot" class="bg-bone border-t-2 border-stone-300 font-extrabold text-espresso">
+                <!-- Totales generados dinámicamente por JS -->
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
 
+      <!-- =================================================================== -->
+      <!-- PESTAÑA 3: CHAT CON CLIENTES (BANDEJA DE HILOS EXCLUSIVOS)          -->
+      <!-- =================================================================== -->
+      <div id="sup-panel-chat" class="hidden">
+        <div class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden grid grid-cols-1 md:grid-cols-3 min-h-[540px]">
+
+          <!-- Lista de Locales Clientes (Columna Izquierda) -->
+          <div class="border-b md:border-b-0 md:border-r border-stone-200 bg-bone/60 flex flex-col">
+            <div class="p-3.5 border-b border-stone-200 bg-white">
+              <h2 class="text-sm font-extrabold text-espresso">Canales Exclusivos por Cliente</h2>
+              <p class="text-[11px] text-stone-500">Cada local tiene su link privado conectado aquí</p>
+            </div>
+            <div id="supplier-chat-client-list" class="divide-y divide-stone-200/70">
+              <!-- Lista de clientes renderizada por JS -->
+            </div>
+          </div>
+
+          <!-- Ventana de Conversación Activa (2 Columnas Derecha) -->
+          <div class="md:col-span-2 flex flex-col bg-chatbg">
+            <!-- Cabecera del chat seleccionado -->
+            <div id="supplier-chat-header" class="bg-white px-4 py-3 border-b border-stone-200 flex items-center justify-between gap-2">
+              <!-- Renderizado por JS -->
+            </div>
+
+            <!-- Mensajes del hilo -->
+            <div id="supplier-chat-messages" class="flex-1 p-4 space-y-3 overflow-y-auto max-h-[400px]">
+              <!-- Renderizado por JS -->
+            </div>
+
+            <!-- Formulario de Respuesta del Proveedor -->
+            <form onsubmit="sendSupplierChatMessage(event)" class="bg-white p-3 border-t border-stone-200 flex items-center gap-2">
+              <input
+                id="supplier-chat-input"
+                type="text"
+                placeholder="Responder al local (se verá al instante en la Vista Cliente)..."
+                class="flex-1 bg-bone border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+              />
+              <button
+                type="submit"
+                class="px-4 py-2.5 rounded-xl bg-espresso hover:bg-stone-800 active:scale-95 text-white text-xs font-extrabold transition-all shrink-0"
+              >
+                Enviar Respuesta
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MODAL: VISTA PREVIA DE ENVÍO AUTOMÁTICO DE PLANILLA AL PROVEEDOR -->
+  <div id="auto-dispatch-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-xl rounded-3xl shadow-2xl overflow-hidden animate-slide-up">
+      <div class="px-5 py-4 border-b border-stone-200 flex items-center justify-between">
+        <div>
+          <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 text-[10px] font-extrabold uppercase">Automatización Cierre 18:00 hrs</span>
+          <h3 class="text-base font-extrabold text-espresso mt-1">Envío Automático al Proveedor (Correo + WhatsApp)</h3>
+        </div>
+        <button onclick="closeAutoDispatchPreview()" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold">✕</button>
+      </div>
+
+      <div class="p-5 space-y-3 max-h-[75vh] overflow-y-auto">
+        <p class="text-xs text-stone-600">
+          Así recibe <strong>Tostaduría Cordillera</strong> todos los días su resumen consolidado y el archivo Excel adjunto sin tener que digitar nada:
+        </p>
+
+        <div class="bg-bone border border-stone-200 rounded-2xl p-4 space-y-2 text-xs">
+          <div class="flex justify-between text-stone-500 border-b border-stone-200 pb-2">
+            <span><strong>Para:</strong> ventas@tostaduriacordillera.cl · WhatsApp +56 9 8765 4321</span>
+            <span><strong>Adjunto:</strong> planilla_pedidos.csv</span>
+          </div>
+          <pre id="auto-dispatch-preview-text" class="whitespace-pre-wrap font-sans text-stone-800 leading-relaxed pt-1"></pre>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
           <button
-            onclick="goToSupplierAfterOrder()"
-            class="w-full py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-espresso font-bold text-xs transition-all"
+            onclick="copyAutoDispatchSummary()"
+            class="px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-espresso text-xs font-bold"
           >
-            Ver este pedido en el Panel del Proveedor →
+            Copiar Resumen
+          </button>
+          <button
+            onclick="downloadExcelCSV(); closeAutoDispatchPreview();"
+            class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold"
+          >
+            Descargar CSV Adjunto
           </button>
         </div>
       </div>
@@ -333,403 +592,296 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- 2. VISTA PROVEEDOR (PANEL OPERATIVO - TOSTADURÍA CORDILLERA)          -->
-  <!-- ===================================================================== -->
-  <section id="view-supplier" class="hidden min-h-screen bg-bone pb-16">
-    <div class="max-w-5xl mx-auto px-4 pt-5">
-
-      <!-- Cabecera del Panel Proveedor -->
-      <div class="bg-white rounded-2xl border border-stone-200 p-4 sm:p-5 shadow-sm mb-5">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-900 text-xs font-bold">Panel Operativo</span>
-              <span class="text-xs text-stone-400">Corte diario: 18:00 hrs</span>
-            </div>
-            <h1 class="text-xl sm:text-2xl font-extrabold text-espresso mt-1">Tostaduría Cordillera</h1>
-            <p class="text-xs sm:text-sm text-stone-500">Despachos programados para <strong>Mañana Martes AM</strong> · Región Metropolitana</p>
-          </div>
-
-          <!-- KPIs Rápidos del Día -->
-          <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
-            <div class="bg-bone border border-stone-200/80 rounded-xl px-3 py-2">
-              <span class="text-[11px] text-stone-500 block">Pedidos</span>
-              <span id="kpi-total-orders" class="text-lg font-extrabold text-espresso">3</span>
-            </div>
-            <div class="bg-bone border border-stone-200/80 rounded-xl px-3 py-2">
-              <span class="text-[11px] text-stone-500 block">Café a Tostar</span>
-              <span id="kpi-total-coffee" class="text-lg font-extrabold text-amber-800">0 kg</span>
-            </div>
-            <div class="bg-bone border border-stone-200/80 rounded-xl px-3 py-2">
-              <span class="text-[11px] text-stone-500 block">Venta Neta</span>
-              <span id="kpi-total-net" class="text-lg font-extrabold text-emerald-700">$0</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Navegación de 3 Pestañas del Proveedor -->
-        <div class="flex items-center gap-1.5 border-t border-stone-100 mt-4 pt-3 overflow-x-auto no-scrollbar">
-          <button
-            id="tab-btn-production"
-            onclick="switchSupplierTab('production')"
-            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap bg-espresso text-white shadow-sm"
-          >
-            🔥 Consolidado Producción
-          </button>
-          <button
-            id="tab-btn-orders"
-            onclick="switchSupplierTab('orders')"
-            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-stone-600 hover:bg-stone-100"
-          >
-            🚚 Pedidos y Despachos
-          </button>
-          <button
-            id="tab-btn-clients"
-            onclick="switchSupplierTab('clients')"
-            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-stone-600 hover:bg-stone-100"
-          >
-            🔗 Clientes y Enlaces
-          </button>
-        </div>
-      </div>
-
-      <!-- PESTAÑA 1: CONSOLIDADO DE PRODUCCIÓN DIARIA -->
-      <div id="supplier-tab-production" class="space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-stone-200 shadow-sm">
-          <div>
-            <h2 class="text-base font-extrabold text-espresso">Hoja de Tueste, Molienda y Picking</h2>
-            <p class="text-xs text-stone-500">Suma automática de todos los pedidos confirmados para mañana Martes AM.</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <button
-              onclick="copyProductionSummary()"
-              class="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-espresso text-xs font-bold transition-all flex items-center gap-1.5"
-            >
-              <span>📋 Copiar resumen</span>
-            </button>
-            <button
-              onclick="exportOrdersCSV()"
-              class="px-3.5 py-2 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-xs font-bold shadow-sm transition-all flex items-center gap-1.5"
-            >
-              <span>⬇ Exportar CSV</span>
-            </button>
-          </div>
-        </div>
-
-        <div id="production-list-container" class="space-y-4">
-          <!-- Agrupado por categoría renderizado por JS -->
-        </div>
-      </div>
-
-      <!-- PESTAÑA 2: PEDIDOS Y DESPACHOS -->
-      <div id="supplier-tab-orders" class="hidden space-y-3">
-        <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-sm flex items-center justify-between">
-          <div>
-            <h2 class="text-base font-extrabold text-espresso">Órdenes del Día (Mañana Martes AM)</h2>
-            <p class="text-xs text-stone-500">Haz clic en un pedido para ver su detalle y actualizar el estado de ruta.</p>
-          </div>
-        </div>
-
-        <div id="orders-list-container" class="space-y-3">
-          <!-- Tarjetas de pedidos renderizadas por JS -->
-        </div>
-      </div>
-
-      <!-- PESTAÑA 3: CLIENTES Y MAGIC LINKS -->
-      <div id="supplier-tab-clients" class="hidden space-y-3">
-        <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-sm">
-          <h2 class="text-base font-extrabold text-espresso">Cafeterías Activas y Magic Links</h2>
-          <p class="text-xs text-stone-500 mt-0.5">
-            Cada local tiene una URL única sin contraseña con su tarifa asignada. Prueba abrir cualquiera para ver cómo cambia el catálogo.
-          </p>
-        </div>
-
-        <div id="clients-list-container" class="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <!-- Tarjetas de clientes renderizadas por JS -->
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- LÓGICA DE LA APLICACIÓN (DATOS DE PRUEBA Y ESTADO EN MEMORIA)         -->
+  <!-- LÓGICA DE LA APLICACIÓN EN MEMORIA (SIN BASE DE DATOS)                -->
   <!-- ===================================================================== -->
   <script>
-    // 1. DATOS MAESTROS DEL PROVEEDOR Y CATÁLOGO
-    const SUPPLIER = {
-      name: 'Tostaduría Cordillera',
-      whatsapp: '56987654321',
-      cutOffHour: '18:00',
-      deliveryLabel: 'Mañana Martes AM',
-      minOrderNet: 45000
-    };
-
+    // 1. CATÁLOGO DEL PROVEEDOR (PRECIOS NETOS EN CLP SIN DECIMALES)
     const PRODUCTS = [
       {
         id: 'prod-1',
-        sku: 'CAF-BLD-1K',
         name: 'Blend Cordillera House',
-        subtitle: 'Notas a chocolate bitter, avellana tostada y panela',
+        subtitle: 'Chocolate bitter, avellana tostada y panela · Bolsa 1 kg',
         category: 'Café en Grano/Molido',
         unitLabel: 'Bolsa 1 kg',
         kgWeight: 1,
         emoji: '☕',
-        accentBg: 'bg-amber-100 text-amber-900',
         variants: ['Grano Entero', 'Molido Espresso', 'Molido Filtrado'],
         prices: { partner: 16900, base: 18900 }
       },
       {
         id: 'prod-2',
-        sku: 'CAF-COL-1K',
-        name: 'Colombia Huila · Lavado',
-        subtitle: 'Acidez cítrica brillante, caramelo y frutos rojos',
+        name: 'Colombia Huila Lavado',
+        subtitle: 'Acidez cítrica brillante, caramelo y frutos rojos · Bolsa 1 kg',
         category: 'Café en Grano/Molido',
         unitLabel: 'Bolsa 1 kg',
         kgWeight: 1,
         emoji: '🫘',
-        accentBg: 'bg-orange-100 text-orange-900',
         variants: ['Grano Entero', 'Molido Espresso', 'Molido Filtrado'],
         prices: { partner: 19500, base: 21500 }
       },
       {
         id: 'prod-3',
-        sku: 'CAF-BRA-1K',
-        name: 'Brasil Cerrado · Natural',
-        subtitle: 'Cuerpo sedoso, cacao dulce y baja acidez ideal para leche',
+        name: 'Brasil Cerrado Natural',
+        subtitle: 'Cuerpo sedoso, cacao dulce y baja acidez · Bolsa 1 kg',
         category: 'Café en Grano/Molido',
         unitLabel: 'Bolsa 1 kg',
         kgWeight: 1,
         emoji: '🔥',
-        accentBg: 'bg-stone-200 text-stone-800',
         variants: ['Grano Entero', 'Molido Espresso'],
         prices: { partner: 15800, base: 17500 }
       },
       {
         id: 'prod-4',
-        sku: 'CAF-DEC-500',
-        name: 'Descafeinado Sugarcane 500g',
-        subtitle: 'Proceso natural caña de azúcar · 100% libre de solventes',
-        category: 'Café en Grano/Molido',
-        unitLabel: 'Bolsa 500 g',
-        kgWeight: 0.5,
-        emoji: '🌙',
-        accentBg: 'bg-amber-50 text-amber-800',
-        variants: ['Grano Entero', 'Molido Espresso'],
-        prices: { partner: 10900, base: 12200 }
-      },
-      {
-        id: 'prod-5',
-        sku: 'LEC-AVE-12',
         name: 'Bebida Avena Barista (Caja 12x1L)',
-        subtitle: 'Formulada para microespuma y arte latte sin cortarse',
-        category: 'Leches y Barra',
+        subtitle: 'Especial para arte latte y microespuma estable',
+        category: 'Barra y Leches',
         unitLabel: 'Caja 12 un.',
         kgWeight: 0,
         emoji: '🥛',
-        accentBg: 'bg-emerald-100 text-emerald-900',
         variants: ['Caja Estándar'],
         prices: { partner: 23880, base: 26400 }
       },
       {
-        id: 'prod-6',
-        sku: 'SYR-VAI-750',
-        name: 'Syrup Vainilla Madagascar 750ml',
-        subtitle: 'Extracto natural para lattes fríos y calientes',
-        category: 'Leches y Barra',
-        unitLabel: 'Botella 750 ml',
-        kgWeight: 0,
-        emoji: '🍯',
-        accentBg: 'bg-yellow-100 text-yellow-900',
-        variants: ['Botella Individual'],
-        prices: { partner: 8900, base: 9900 }
-      },
-      {
-        id: 'prod-7',
-        sku: 'ACC-FIL-V60',
+        id: 'prod-5',
         name: 'Filtros Papel V60-02 (Pack 100)',
-        subtitle: 'Papel blanqueado sin sabor residual · Japón',
+        subtitle: 'Papel japonés blanqueado sin sabor residual',
         category: 'Accesorios',
         unitLabel: 'Pack 100 un.',
         kgWeight: 0,
         emoji: '📐',
-        accentBg: 'bg-sky-100 text-sky-900',
         variants: ['Pack 100 un.'],
         prices: { partner: 6500, base: 7400 }
-      },
-      {
-        id: 'prod-8',
-        sku: 'ACC-VAS-8OZ',
-        name: 'Vasos Doble Pared 8oz Kraft (Manga 25)',
-        subtitle: 'Cartón compostable con tapa negra incluida',
-        category: 'Accesorios',
-        unitLabel: 'Manga 25 un.',
-        kgWeight: 0,
-        emoji: '🥤',
-        accentBg: 'bg-stone-200 text-stone-800',
-        variants: ['Kraft Natural'],
-        prices: { partner: 4200, base: 4900 }
       }
     ];
 
-    // 2. CLIENTES COMPRADORES (CAFETERÍAS) CON MAGIC LINK Y ÚLTIMO PEDIDO
-    const BUYERS = [
-      {
-        id: 'buyer-1',
-        name: 'Café Altura · Providencia',
+    // 2. LOCALES CLIENTES CON SU LINK EXCLUSIVO Y LISTA DE PRECIOS ASIGNADA
+    const CLIENTS = {
+      'cafe-borra': {
+        id: 'cafe-borra',
+        name: 'Café La Borra',
         commune: 'Providencia',
         address: 'Av. Nueva Providencia 2145, Local 4',
-        contactName: 'Camila Soto',
-        phone: '+56 9 7123 4567',
+        contact: 'Camila Soto',
         priceList: 'partner',
-        token: 'altura-prov-9f8a7b2c',
-        lastOrderMeta: 'Pedido #1038 · Hace 4 días',
+        priceListLabel: 'Lista Partner',
+        slug: 'tomaorden.cl/cordillera/cafe-borra',
         lastOrderItems: [
           { productId: 'prod-1', variant: 'Grano Entero', qty: 4 },
           { productId: 'prod-2', variant: 'Molido Espresso', qty: 2 },
-          { productId: 'prod-5', variant: 'Caja Estándar', qty: 1 }
+          { productId: 'prod-4', variant: 'Caja Estándar', qty: 1 }
         ]
       },
-      {
-        id: 'buyer-2',
-        name: 'La Tostada de Ñuñoa',
+      'cafe-grano': {
+        id: 'cafe-grano',
+        name: 'Cafetería El Grano',
         commune: 'Ñuñoa',
         address: 'Av. Irarrázaval 3420, Plaza Ñuñoa',
-        contactName: 'Matías Rojas',
-        phone: '+56 9 6234 8890',
-        priceList: 'partner',
-        token: 'tostada-nunoa-3d4e1a9f',
-        lastOrderMeta: 'Pedido #1035 · Hace 5 días',
-        lastOrderItems: [
-          { productId: 'prod-1', variant: 'Grano Entero', qty: 6 },
-          { productId: 'prod-3', variant: 'Grano Entero', qty: 3 },
-          { productId: 'prod-7', variant: 'Pack 100 un.', qty: 2 }
-        ]
-      },
-      {
-        id: 'buyer-3',
-        name: 'Bistró El Golf',
-        commune: 'Las Condes',
-        address: 'Isidora Goyenechea 2910',
-        contactName: 'Francisca Muñoz',
-        phone: '+56 9 5432 1098',
+        contact: 'Matías Rojas',
         priceList: 'base',
-        token: 'bistro-golf-7c1b5e0a',
-        lastOrderMeta: 'Pedido #1031 · Hace 1 semana',
+        priceListLabel: 'Lista Base',
+        slug: 'tomaorden.cl/cordillera/cafe-grano',
         lastOrderItems: [
-          { productId: 'prod-2', variant: 'Grano Entero', qty: 3 },
-          { productId: 'prod-4', variant: 'Molido Espresso', qty: 2 }
-        ]
-      },
-      {
-        id: 'buyer-4',
-        name: 'Cafetería Botánica',
-        commune: 'Santiago Centro',
-        address: 'Lastarria 288, Local B',
-        contactName: 'DiegoValenzuela',
-        phone: '+56 9 8877 6655',
-        priceList: 'base',
-        token: 'botanica-stgo-4a2f8c1d',
-        lastOrderMeta: 'Pedido #1029 · Hace 6 días',
-        lastOrderItems: [
-          { productId: 'prod-1', variant: 'Molido Filtrado', qty: 2 },
-          { productId: 'prod-5', variant: 'Caja Estándar', qty: 2 },
-          { productId: 'prod-6', variant: 'Botella Individual', qty: 2 }
+          { productId: 'prod-1', variant: 'Grano Entero', qty: 3 },
+          { productId: 'prod-3', variant: 'Molido Espresso', qty: 2 }
         ]
       }
-    ];
-
-    // 3. ÓRDENES INICIALES YA CONFIRMADAS PARA MAÑANA MARTES AM
-    let orders = [
-      {
-        orderNumber: 1042,
-        buyerId: 'buyer-2',
-        buyerName: 'La Tostada de Ñuñoa',
-        commune: 'Ñuñoa',
-        address: 'Av. Irarrázaval 3420, Plaza Ñuñoa',
-        status: 'Confirmado',
-        note: 'Tocar timbre de bodega lateral desde las 08:30 hrs.',
-        createdAt: 'Hoy 14:12',
-        items: [
-          { productId: 'prod-1', name: 'Blend Cordillera House', unitLabel: 'Bolsa 1 kg', kgWeight: 1, variant: 'Grano Entero', qty: 5, unitPriceNet: 16900 },
-          { productId: 'prod-3', name: 'Brasil Cerrado · Natural', unitLabel: 'Bolsa 1 kg', kgWeight: 1, variant: 'Grano Entero', qty: 3, unitPriceNet: 15800 },
-          { productId: 'prod-5', name: 'Bebida Avena Barista (Caja 12x1L)', unitLabel: 'Caja 12 un.', kgWeight: 0, variant: 'Caja Estándar', qty: 2, unitPriceNet: 23880 }
-        ]
-      },
-      {
-        orderNumber: 1043,
-        buyerId: 'buyer-3',
-        buyerName: 'Bistró El Golf',
-        commune: 'Las Condes',
-        address: 'Isidora Goyenechea 2910',
-        status: 'Confirmado',
-        note: 'Entregar con guía de despacho impresa en recepción.',
-        createdAt: 'Hoy 15:40',
-        items: [
-          { productId: 'prod-1', name: 'Blend Cordillera House', unitLabel: 'Bolsa 1 kg', kgWeight: 1, variant: 'Grano Entero', qty: 3, unitPriceNet: 18900 },
-          { productId: 'prod-2', name: 'Colombia Huila · Lavado', unitLabel: 'Bolsa 1 kg', kgWeight: 1, variant: 'Molido Espresso', qty: 2, unitPriceNet: 21500 },
-          { productId: 'prod-4', name: 'Descafeinado Sugarcane 500g', unitLabel: 'Bolsa 500 g', kgWeight: 0.5, variant: 'Molido Espresso', qty: 2, unitPriceNet: 12200 }
-        ]
-      },
-      {
-        orderNumber: 1044,
-        buyerId: 'buyer-4',
-        buyerName: 'Cafetería Botánica',
-        commune: 'Santiago Centro',
-        address: 'Lastarria 288, Local B',
-        status: 'En Ruta',
-        note: 'Calle peatonal, estacionar en Merced esquina Lastarria.',
-        createdAt: 'Hoy 16:05',
-        items: [
-          { productId: 'prod-2', name: 'Colombia Huila · Lavado', unitLabel: 'Bolsa 1 kg', kgWeight: 1, variant: 'Molido Filtrado', qty: 2, unitPriceNet: 21500 },
-          { productId: 'prod-7', name: 'Filtros Papel V60-02 (Pack 100)', unitLabel: 'Pack 100 un.', kgWeight: 0, variant: 'Pack 100 un.', qty: 3, unitPriceNet: 7400 }
-        ]
-      }
-    ];
-
-    // 4. ESTADO INTERACTIVO EN MEMORIA
-    let state = {
-      role: 'buyer', // 'buyer' | 'supplier'
-      supplierTab: 'production', // 'production' | 'orders' | 'clients'
-      activeBuyerId: 'buyer-1',
-      activePriceList: 'partner',
-      selectedCategory: 'Todos',
-      selectedVariants: {}, // { [productId]: variantName }
-      cart: {}, // { `${productId}::${variant}`: qty }
-      checkedProductionKeys: {}, // { `${productId}::${variant}`: boolean }
-      expandedOrders: { 1042: true },
-      nextOrderNumber: 1045,
-      lastCreatedOrder: null
     };
 
-    // Inicializar variantes seleccionadas por defecto
+    // 3. PEDIDOS INICIALES EN MEMORIA (CADA ÍTEM TIENE SU PROPIO ESTADO `invoiced`)
+    let orders = [
+      {
+        id: 'ORD-1041',
+        date: '14-12-2026',
+        time: '09:15',
+        clientId: 'cafe-borra',
+        clientName: 'Café La Borra',
+        commune: 'Providencia',
+        note: 'Entregar antes de las 11:00 hrs por puerta de servicio.',
+        items: [
+          {
+            lineId: 'L-101',
+            productId: 'prod-1',
+            name: 'Blend Cordillera House',
+            variant: 'Grano Entero',
+            unitLabel: 'Bolsa 1 kg',
+            kgWeight: 1,
+            qty: 4,
+            unitPriceNet: 16900,
+            invoiced: true // Ya facturado en SII
+          },
+          {
+            lineId: 'L-102',
+            productId: 'prod-2',
+            name: 'Colombia Huila Lavado',
+            variant: 'Molido Espresso',
+            unitLabel: 'Bolsa 1 kg',
+            kgWeight: 1,
+            qty: 2,
+            unitPriceNet: 19500,
+            invoiced: false // Pendiente de facturar
+          },
+          {
+            lineId: 'L-103',
+            productId: 'prod-4',
+            name: 'Bebida Avena Barista (Caja 12x1L)',
+            variant: 'Caja Estándar',
+            unitLabel: 'Caja 12 un.',
+            kgWeight: 0,
+            qty: 1,
+            unitPriceNet: 23880,
+            invoiced: false // Pendiente de facturar
+          }
+        ]
+      },
+      {
+        id: 'ORD-1042',
+        date: '14-12-2026',
+        time: '10:30',
+        clientId: 'cafe-grano',
+        clientName: 'Cafetería El Grano',
+        commune: 'Ñuñoa',
+        note: 'Tocar timbre de bodega lateral.',
+        items: [
+          {
+            lineId: 'L-104',
+            productId: 'prod-1',
+            name: 'Blend Cordillera House',
+            variant: 'Grano Entero',
+            unitLabel: 'Bolsa 1 kg',
+            kgWeight: 1,
+            qty: 3,
+            unitPriceNet: 18900,
+            invoiced: false
+          },
+          {
+            lineId: 'L-105',
+            productId: 'prod-3',
+            name: 'Brasil Cerrado Natural',
+            variant: 'Molido Espresso',
+            unitLabel: 'Bolsa 1 kg',
+            kgWeight: 1,
+            qty: 2,
+            unitPriceNet: 17500,
+            invoiced: false
+          }
+        ]
+      }
+    ];
+
+    // 4. HILOS DE CHAT EXCLUSIVOS POR CLIENTE
+    let chatThreads = {
+      'cafe-borra': [
+        {
+          id: 'm-1',
+          sender: 'supplier',
+          type: 'text',
+          text: '¡Hola Camila! Bienvenida al canal directo de Tostaduría Cordillera. Aquí puedes pedir en 2 clics o escribirnos cualquier duda.',
+          time: '09:05'
+        },
+        {
+          id: 'm-2',
+          sender: 'buyer',
+          type: 'text',
+          text: 'Hola! Hoy tenemos harto flujo en barra, les mando el pedido de reposición para mañana temprano.',
+          time: '09:12'
+        },
+        {
+          id: 'm-3',
+          sender: 'buyer',
+          type: 'order',
+          orderId: 'ORD-1041',
+          time: '09:15'
+        },
+        {
+          id: 'm-4',
+          sender: 'supplier',
+          type: 'text',
+          text: 'Recibido Camila 👍 Ya pasamos a tueste los 4 kg de Blend House y los 2 kg de Colombia Espresso. Sale en la primera ruta de mañana.',
+          time: '09:22'
+        }
+      ],
+      'cafe-grano': [
+        {
+          id: 'm-5',
+          sender: 'supplier',
+          type: 'text',
+          text: 'Hola Matías, te compartimos tu link exclusivo con Tostaduría Cordillera para tus pedidos semanales.',
+          time: '10:15'
+        },
+        {
+          id: 'm-6',
+          sender: 'buyer',
+          type: 'order',
+          orderId: 'ORD-1042',
+          time: '10:30'
+        }
+      ]
+    };
+
+    // 5. ESTADO GLOBAL DE LA INTERFAZ
+    let state = {
+      role: 'buyer', // 'buyer' | 'supplier'
+      activeBuyerId: 'cafe-borra',
+      supplierTab: 'orders', // 'orders' | 'spreadsheet' | 'chat'
+      supplierChatClientId: 'cafe-borra',
+      drawerCategory: 'Todos',
+      selectedVariants: {},
+      cart: {},
+      nextOrderSeq: 1043,
+      nextLineSeq: 200,
+      unreadForBuyer: 0,
+      unreadForSupplier: 0
+    };
+
     PRODUCTS.forEach(p => {
       state.selectedVariants[p.id] = p.variants[0];
     });
 
-    // UTILIDAD: Formatear Pesos Chilenos (CLP)
-    function formatCLP(amount) {
-      return '$' + Math.round(amount).toLocaleString('es-CL');
+    // UTILIDAD: Formatear CLP sin decimales
+    function formatCLP(num) {
+      return '$' + Math.round(num).toLocaleString('es-CL');
     }
 
-    // UTILIDAD: Mostrar notificación Toast
-    function showToast(message, type = 'success') {
+    // UTILIDAD: Obtener hora actual HH:MM
+    function getCurrentTime() {
+      const now = new Date();
+      return now.toTimeString().slice(0, 5);
+    }
+
+    // UTILIDAD: Toast flotante
+    function showToast(msg) {
       const container = document.getElementById('toast-container');
       const el = document.createElement('div');
-      const colors = type === 'success'
-        ? 'bg-espresso text-white border-stone-700'
-        : 'bg-amber-800 text-white border-amber-600';
-      el.className = `${colors} border px-4 py-2.5 rounded-xl shadow-lg text-xs font-semibold flex items-center justify-between gap-2 transition-all duration-300`;
-      el.innerHTML = `<span>${message}</span>`;
+      el.className = 'bg-espresso text-white border border-stone-700 px-4 py-2.5 rounded-xl shadow-lg text-xs font-semibold flex items-center justify-between transition-all duration-300';
+      el.textContent = msg;
       container.appendChild(el);
       setTimeout(() => {
         el.style.opacity = '0';
         el.style.transform = 'translateY(-8px)';
-        setTimeout(() => el.remove(), 250);
-      }, 2600);
+        setTimeout(() => el.remove(), 220);
+      }, 2500);
     }
 
-    // CAMBIO ENTRE VISTA CAFETERÍA Y VISTA PROVEEDOR
+    // UTILIDAD: Copiar texto compatible con iframes
+    function copyTextSafe(text, toastMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(toastMsg);
+      } catch (e) {
+        showToast('No se pudo copiar al portapapeles');
+      }
+      ta.remove();
+    }
+
+    // =====================================================================
+    // CAMBIO ENTRE VISTA CLIENTE Y VISTA PROVEEDOR
+    // =====================================================================
     function switchRole(role) {
       state.role = role;
       const buyerView = document.getElementById('view-buyer');
@@ -738,172 +890,278 @@
       const btnSupplier = document.getElementById('btn-switch-supplier');
 
       if (role === 'buyer') {
+        state.unreadForBuyer = 0;
         buyerView.classList.remove('hidden');
         supplierView.classList.add('hidden');
-        btnBuyer.className = 'flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 bg-amber-600 text-white shadow-sm';
-        btnSupplier.className = 'flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 text-stone-300 hover:text-white';
+        btnBuyer.className = 'flex-1 sm:flex-initial px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 bg-amber-600 text-white shadow-sm';
+        btnSupplier.className = 'flex-1 sm:flex-initial px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 text-stone-300 hover:text-white';
         renderBuyerView();
       } else {
         buyerView.classList.add('hidden');
         supplierView.classList.remove('hidden');
-        btnSupplier.className = 'flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 bg-amber-600 text-white shadow-sm';
-        btnBuyer.className = 'flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 text-stone-300 hover:text-white';
+        btnSupplier.className = 'flex-1 sm:flex-initial px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 bg-amber-600 text-white shadow-sm';
+        btnBuyer.className = 'flex-1 sm:flex-initial px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 text-stone-300 hover:text-white';
         renderSupplierView();
       }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      updateTopBadges();
+    }
+
+    function updateTopBadges() {
+      // Badge de ítems pendientes de facturar en Vista Proveedor
+      let pendingInvoiceItems = 0;
+      orders.forEach(o => o.items.forEach(i => { if (!i.invoiced) pendingInvoiceItems++; }));
+      document.getElementById('badge-supplier-pending').textContent = pendingInvoiceItems;
+
+      // Badge de mensajes no leídos en Vista Cliente
+      const buyerUnreadEl = document.getElementById('badge-buyer-unread');
+      if (state.unreadForBuyer > 0) {
+        buyerUnreadEl.textContent = state.unreadForBuyer;
+        buyerUnreadEl.classList.remove('hidden');
+      } else {
+        buyerUnreadEl.classList.add('hidden');
+      }
+
+      // Badge de chat en pestaña proveedor
+      const supChatBadge = document.getElementById('badge-supplier-chat');
+      if (state.unreadForSupplier > 0) {
+        supChatBadge.textContent = state.unreadForSupplier;
+        supChatBadge.classList.remove('hidden');
+      } else {
+        supChatBadge.classList.add('hidden');
+      }
     }
 
     // =====================================================================
-    // FUNCIONES VISTA CAFETERÍA (BUYER)
+    // VISTA CLIENTE: LINK EXCLUSIVO + CHAT FLUIDO + CATÁLOGO
     // =====================================================================
-    function getActiveBuyer() {
-      return BUYERS.find(b => b.id === state.activeBuyerId) || BUYERS[0];
+    function getActiveClient() {
+      return CLIENTS[state.activeBuyerId];
     }
 
-    function changePriceList(listKey) {
-      state.activePriceList = listKey;
-      renderCatalog();
-      updateCartFooter();
-      const label = listKey === 'partner' ? 'Lista Partner (Preferencial)' : 'Lista Base';
-      showToast(`Tarifa actualizada a ${label}`);
+    function selectBuyerClient(clientId) {
+      state.activeBuyerId = clientId;
+      state.cart = {};
+      renderBuyerView();
+      showToast(`Cambiado a ${CLIENTS[clientId].name} (${CLIENTS[clientId].priceListLabel})`);
     }
 
-    function renderBuyerHeaderAndLastOrder() {
-      const buyer = getActiveBuyer();
-      document.getElementById('buyer-business-name').textContent = buyer.name;
-      document.getElementById('buyer-address').textContent = buyer.address;
-      document.getElementById('price-list-selector').value = state.activePriceList;
-      document.getElementById('last-order-meta').textContent = buyer.lastOrderMeta;
+    function copyCurrentBuyerLink() {
+      const client = getActiveClient();
+      copyTextSafe(`https://${client.slug}`, `Link exclusivo copiado: ${client.slug}`);
+    }
 
-      const pillsContainer = document.getElementById('last-order-summary-pills');
-      pillsContainer.innerHTML = buyer.lastOrderItems.map(item => {
+    function renderBuyerChatThread() {
+      const client = getActiveClient();
+      document.getElementById('exclusive-link-display').textContent = client.slug;
+      document.getElementById('buyer-client-selector').value = client.id;
+
+      const thread = chatThreads[client.id] || [];
+      const container = document.getElementById('buyer-chat-thread');
+
+      const headerBanner = `
+        <div class="bg-white/90 border border-stone-200/90 rounded-2xl p-3 text-center shadow-sm">
+          <span class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+            🔒 Canal Exclusivo Verificado
+          </span>
+          <p class="text-xs text-stone-600 mt-1.5">
+            Estás conectado directamente con <strong>Tostaduría Cordillera</strong> como <strong>${client.name}</strong> (${client.priceListLabel}).
+          </p>
+        </div>
+      `;
+
+      const bubbles = thread.map(msg => {
+        if (msg.type === 'order') {
+          const order = orders.find(o => o.id === msg.orderId);
+          if (!order) return '';
+          const net = order.items.reduce((s, i) => s + i.unitPriceNet * i.qty, 0);
+          const iva = Math.round(net * 0.19);
+          const gross = net + iva;
+          const invoicedCount = order.items.filter(i => i.invoiced).length;
+          const allInvoiced = invoicedCount === order.items.length;
+
+          return `
+            <div class="flex justify-end">
+              <div class="w-[88%] bg-white border-2 border-amber-500/40 rounded-2xl rounded-tr-sm shadow-sm overflow-hidden">
+                <div class="bg-amber-50 px-3.5 py-2 border-b border-amber-200/70 flex items-center justify-between">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-xs font-extrabold text-espresso">📦 Pedido ${order.id}</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${allInvoiced ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-200/70 text-amber-950'}">
+                      ${allInvoiced ? '✓ Facturado SII' : `Factura SII: ${invoicedCount}/${order.items.length}`}
+                    </span>
+                  </div>
+                  <span class="text-[11px] text-stone-500">${msg.time}</span>
+                </div>
+                <div class="p-3 space-y-1.5 text-xs">
+                  ${order.items.map(item => `
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-stone-800">
+                        <strong class="text-espresso">${item.qty}x</strong> ${item.name}
+                        <span class="text-stone-500">(${item.variant})</span>
+                      </span>
+                      <span class="font-bold text-espresso shrink-0">${formatCLP(item.unitPriceNet * item.qty)}</span>
+                    </div>
+                  `).join('')}
+
+                  ${order.note ? `<p class="text-[11px] text-stone-500 bg-bone px-2.5 py-1.5 rounded-lg mt-1">Nota: ${order.note}</p>` : ''}
+
+                  <div class="pt-2 mt-2 border-t border-stone-100 flex items-center justify-between">
+                    <span class="text-[11px] text-stone-500">Neto ${formatCLP(net)} + IVA ${formatCLP(iva)}</span>
+                    <span class="text-sm font-extrabold text-amber-800">Total ${formatCLP(gross)}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        const isBuyer = msg.sender === 'buyer';
+        return `
+          <div class="flex ${isBuyer ? 'justify-end' : 'justify-start'}">
+            <div class="max-w-[82%] px-3.5 py-2.5 rounded-2xl shadow-sm text-xs sm:text-sm leading-relaxed ${
+              isBuyer
+                ? 'bg-espresso text-white rounded-tr-sm'
+                : 'bg-white text-espresso border border-stone-200 rounded-tl-sm'
+            }">
+              ${!isBuyer ? '<span class="block text-[10px] font-extrabold text-amber-800 mb-0.5">Tostaduría Cordillera</span>' : ''}
+              <p>${msg.text}</p>
+              <span class="block text-[10px] mt-1 text-right ${isBuyer ? 'text-stone-400' : 'text-stone-400'}">${msg.time}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = headerBanner + bubbles;
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function sendBuyerChatMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById('buyer-chat-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const client = getActiveClient();
+      chatThreads[client.id].push({
+        id: 'm-' + Date.now(),
+        sender: 'buyer',
+        type: 'text',
+        text,
+        time: getCurrentTime()
+      });
+
+      input.value = '';
+      state.unreadForSupplier += 1;
+      updateTopBadges();
+      renderBuyerChatThread();
+    }
+
+    // CAJÓN DE CATÁLOGO DENTRO DE LA VISTA CLIENTE
+    function openOrderDrawer() {
+      const client = getActiveClient();
+      document.getElementById('drawer-pricelist-badge').textContent = client.priceListLabel;
+      document.getElementById('drawer-client-subtitle').textContent = `${client.name} · Despacho mañana AM`;
+      renderDrawerLastOrder();
+      renderDrawerCategories();
+      renderDrawerCatalog();
+      updateDrawerTotals();
+      document.getElementById('order-drawer-backdrop').classList.remove('hidden');
+    }
+
+    function closeOrderDrawer() {
+      document.getElementById('order-drawer-backdrop').classList.add('hidden');
+    }
+
+    function renderDrawerLastOrder() {
+      const client = getActiveClient();
+      const pillsEl = document.getElementById('drawer-last-order-pills');
+      pillsEl.innerHTML = client.lastOrderItems.map(item => {
         const prod = PRODUCTS.find(p => p.id === item.productId);
         if (!prod) return '';
-        const variantTag = prod.variants.length > 1 ? ` · ${item.variant}` : '';
         return `
-          <span class="inline-flex items-center px-2 py-1 rounded-lg bg-bone border border-stone-200/90 text-stone-700 font-medium">
-            <strong class="text-espresso mr-1">${item.qty}x</strong> ${prod.name}${variantTag}
+          <span class="px-2 py-0.5 rounded-md bg-bone border border-stone-200 text-stone-700 font-medium">
+            <strong class="text-espresso">${item.qty}x</strong> ${prod.name} (${item.variant})
           </span>
         `;
       }).join('');
     }
 
-    function loadLastOrder() {
-      const buyer = getActiveBuyer();
-      buyer.lastOrderItems.forEach(item => {
+    function loadLastOrderIntoCart() {
+      const client = getActiveClient();
+      client.lastOrderItems.forEach(item => {
         state.selectedVariants[item.productId] = item.variant;
         const key = `${item.productId}::${item.variant}`;
         state.cart[key] = (state.cart[key] || 0) + item.qty;
       });
-      renderCatalog();
-      updateCartFooter();
-      showToast('✓ Último pedido cargado al carrito');
+      renderDrawerCatalog();
+      updateDrawerTotals();
+      showToast('✓ Último pedido cargado en 1 toque');
     }
 
-    function renderCategoryTabs() {
-      const categories = ['Todos', 'Café en Grano/Molido', 'Leches y Barra', 'Accesorios'];
-      const container = document.getElementById('category-tabs');
-      container.innerHTML = categories.map(cat => {
-        const isActive = state.selectedCategory === cat;
-        const cls = isActive
-          ? 'bg-espresso text-white shadow-sm'
-          : 'bg-white text-stone-600 border border-stone-200 hover:bg-stone-100';
+    function renderDrawerCategories() {
+      const cats = ['Todos', 'Café en Grano/Molido', 'Barra y Leches', 'Accesorios'];
+      const el = document.getElementById('drawer-category-tabs');
+      el.innerHTML = cats.map(c => {
+        const active = state.drawerCategory === c;
         return `
           <button
-            onclick="selectCategory('${cat}')"
-            class="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all ${cls}"
+            onclick="setDrawerCategory('${c}')"
+            class="px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all ${
+              active ? 'bg-espresso text-white' : 'bg-white text-stone-600 border border-stone-200 hover:bg-stone-100'
+            }"
           >
-            ${cat}
+            ${c}
           </button>
         `;
       }).join('');
     }
 
-    function selectCategory(cat) {
-      state.selectedCategory = cat;
-      renderCategoryTabs();
-      renderCatalog();
+    function setDrawerCategory(cat) {
+      state.drawerCategory = cat;
+      renderDrawerCategories();
+      renderDrawerCatalog();
     }
 
-    function clearSearch() {
-      document.getElementById('buyer-search').value = '';
-      renderCatalog();
-    }
-
-    function selectVariant(productId, variant) {
+    function selectProductVariant(productId, variant) {
       state.selectedVariants[productId] = variant;
-      renderCatalog();
+      renderDrawerCatalog();
     }
 
-    function updateQty(productId, delta) {
+    function changeCartQty(productId, delta) {
       const variant = state.selectedVariants[productId];
       const key = `${productId}::${variant}`;
-      const current = state.cart[key] || 0;
-      const next = Math.max(0, current + delta);
+      const next = Math.max(0, (state.cart[key] || 0) + delta);
       if (next === 0) {
         delete state.cart[key];
       } else {
         state.cart[key] = next;
       }
-      renderCatalog();
-      updateCartFooter();
+      renderDrawerCatalog();
+      updateDrawerTotals();
     }
 
-    function renderCatalog() {
-      const searchInput = document.getElementById('buyer-search');
-      const query = searchInput.value.trim().toLowerCase();
-      const clearBtn = document.getElementById('btn-clear-search');
-      clearBtn.classList.toggle('hidden', query.length === 0);
+    function renderDrawerCatalog() {
+      const client = getActiveClient();
+      const filtered = PRODUCTS.filter(p => state.drawerCategory === 'Todos' || p.category === state.drawerCategory);
+      const container = document.getElementById('drawer-catalog-list');
 
-      const filtered = PRODUCTS.filter(p => {
-        const matchesCat = state.selectedCategory === 'Todos' || p.category === state.selectedCategory;
-        const matchesQuery = !query ||
-          p.name.toLowerCase().includes(query) ||
-          p.subtitle.toLowerCase().includes(query) ||
-          p.category.toLowerCase().includes(query);
-        return matchesCat && matchesQuery;
-      });
+      container.innerHTML = filtered.map(prod => {
+        const activeVar = state.selectedVariants[prod.id];
+        const qty = state.cart[`${prod.id}::${activeVar}`] || 0;
+        const unitNet = prod.prices[client.priceList];
 
-      const listEl = document.getElementById('catalog-list');
-      if (filtered.length === 0) {
-        listEl.innerHTML = `
-          <div class="bg-white rounded-2xl border border-stone-200 p-8 text-center">
-            <p class="text-sm font-bold text-stone-700">No encontramos productos con "${searchInput.value}"</p>
-            <button onclick="clearSearch()" class="mt-2 text-xs font-bold text-amber-800 hover:underline">Limpiar búsqueda</button>
-          </div>
-        `;
-        return;
-      }
-
-      listEl.innerHTML = filtered.map(prod => {
-        const activeVariant = state.selectedVariants[prod.id];
-        const key = `${prod.id}::${activeVariant}`;
-        const qty = state.cart[key] || 0;
-        const unitPrice = prod.prices[state.activePriceList];
-
-        // Calcular si este producto tiene cantidades en otras variantes
-        let otherVariantsNote = '';
-        if (prod.variants.length > 1) {
-          const others = prod.variants
-            .filter(v => v !== activeVariant && (state.cart[`${prod.id}::${v}`] || 0) > 0)
-            .map(v => `${state.cart[`${prod.id}::${v}`]}x ${v}`);
-          if (others.length > 0) {
-            otherVariantsNote = `<div class="mt-1.5 text-[11px] font-semibold text-emerald-700">También en carrito: ${others.join(', ')}</div>`;
-          }
-        }
-
-        const variantPills = prod.variants.length > 1
-          ? `<div class="flex flex-wrap gap-1.5 mt-2.5">
+        const variantButtons = prod.variants.length > 1
+          ? `<div class="flex flex-wrap gap-1.5 mt-2">
               ${prod.variants.map(v => {
-                const isSel = v === activeVariant;
+                const isSel = v === activeVar;
                 const vQty = state.cart[`${prod.id}::${v}`] || 0;
-                const pillCls = isSel
-                  ? 'bg-amber-900 text-white border-amber-900'
-                  : 'bg-bone text-stone-700 border-stone-200 hover:border-stone-300';
                 return `
                   <button
-                    onclick="selectVariant('${prod.id}', '${v}')"
-                    class="px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition-all ${pillCls}"
+                    onclick="selectProductVariant('${prod.id}', '${v}')"
+                    class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all ${
+                      isSel
+                        ? 'bg-amber-900 text-white border-amber-900'
+                        : 'bg-bone text-stone-700 border-stone-200 hover:border-stone-300'
+                    }"
                   >
                     ${v}${vQty > 0 ? ` (${vQty})` : ''}
                   </button>
@@ -913,574 +1171,648 @@
           : '';
 
         return `
-          <article class="bg-white rounded-2xl border ${qty > 0 ? 'border-amber-400 ring-1 ring-amber-400/40' : 'border-stone-200'} p-3.5 shadow-sm transition-all">
-            <div class="flex gap-3">
-              <!-- Icono / Avatar del producto -->
-              <div class="w-14 h-14 rounded-2xl ${prod.accentBg} flex items-center justify-center text-2xl shrink-0 font-bold">
-                ${prod.emoji}
-              </div>
-
-              <!-- Info principal -->
-              <div class="flex-1 min-w-0">
-                <div class="flex items-start justify-between gap-2">
-                  <div>
-                    <h3 class="text-sm font-extrabold text-espresso leading-snug">${prod.name}</h3>
-                    <p class="text-xs text-stone-500 line-clamp-1 mt-0.5">${prod.subtitle}</p>
-                  </div>
+          <div class="bg-white rounded-2xl border ${qty > 0 ? 'border-amber-500 ring-1 ring-amber-400/40' : 'border-stone-200'} p-3 shadow-sm">
+            <div class="flex items-start justify-between gap-2.5">
+              <div class="flex items-start gap-2.5 min-w-0">
+                <div class="w-11 h-11 rounded-xl bg-amber-50 border border-amber-200/70 flex items-center justify-center text-xl shrink-0">
+                  ${prod.emoji}
                 </div>
-
-                <div class="flex items-center gap-2 mt-1.5">
-                  <span class="px-2 py-0.5 rounded-md bg-stone-100 text-stone-600 text-[11px] font-semibold">
-                    ${prod.unitLabel}
-                  </span>
-                  <div class="text-sm font-extrabold text-espresso">
-                    ${formatCLP(unitPrice)} <span class="text-[11px] font-normal text-stone-500">+ IVA</span>
+                <div class="min-w-0">
+                  <h4 class="text-sm font-extrabold text-espresso leading-tight">${prod.name}</h4>
+                  <p class="text-[11px] text-stone-500 truncate mt-0.5">${prod.subtitle}</p>
+                  <div class="mt-1 flex items-center gap-1.5">
+                    <span class="text-sm font-extrabold text-espresso">${formatCLP(unitNet)}</span>
+                    <span class="text-[10px] font-semibold text-stone-500">+ IVA / ${prod.unitLabel}</span>
                   </div>
                 </div>
               </div>
-            </div>
 
-            <!-- Selector de variantes (Grano / Molido) + Controles de Cantidad -->
-            <div class="flex items-end justify-between gap-2 mt-2 pt-2 border-t border-stone-100">
-              <div class="flex-1">
-                ${variantPills}
-                ${otherVariantsNote}
-              </div>
-
-              <!-- Stepper Táctil Grande -->
-              <div class="flex items-center gap-1.5 bg-bone border border-stone-200 rounded-xl p-1 shrink-0">
+              <!-- Controles Grandes - y + -->
+              <div class="flex items-center gap-1 bg-bone border border-stone-200 rounded-xl p-1 shrink-0">
                 <button
-                  onclick="updateQty('${prod.id}', -1)"
-                  aria-label="Disminuir cantidad"
-                  class="w-9 h-9 rounded-lg bg-white border border-stone-200 text-espresso hover:bg-stone-100 active:scale-95 font-extrabold text-lg flex items-center justify-center transition-all"
+                  onclick="changeCartQty('${prod.id}', -1)"
+                  aria-label="Restar"
+                  class="w-9 h-9 rounded-lg bg-white border border-stone-200 text-espresso hover:bg-stone-100 active:scale-95 font-extrabold text-lg flex items-center justify-center"
                 >
                   −
                 </button>
-                <span class="w-8 text-center text-sm font-extrabold text-espresso select-none">
-                  ${qty}
-                </span>
+                <span class="w-7 text-center text-sm font-extrabold text-espresso">${qty}</span>
                 <button
-                  onclick="updateQty('${prod.id}', 1)"
-                  aria-label="Aumentar cantidad"
-                  class="w-9 h-9 rounded-lg bg-espresso text-white hover:bg-stone-800 active:scale-95 font-extrabold text-lg flex items-center justify-center transition-all"
+                  onclick="changeCartQty('${prod.id}', 1)"
+                  aria-label="Sumar"
+                  class="w-9 h-9 rounded-lg bg-espresso text-white hover:bg-stone-800 active:scale-95 font-extrabold text-lg flex items-center justify-center"
                 >
                   +
                 </button>
               </div>
             </div>
-          </article>
+            ${variantButtons}
+          </div>
         `;
       }).join('');
     }
 
-    function getCartSummary() {
-      const items = [];
-      let subtotalNet = 0;
-      let totalUnits = 0;
+    function getCartTotals() {
+      const client = getActiveClient();
+      const lines = [];
+      let net = 0;
+      let units = 0;
 
       Object.entries(state.cart).forEach(([key, qty]) => {
         if (qty <= 0) return;
         const [productId, variant] = key.split('::');
         const prod = PRODUCTS.find(p => p.id === productId);
         if (!prod) return;
-        const unitPriceNet = prod.prices[state.activePriceList];
-        const lineNet = unitPriceNet * qty;
-        subtotalNet += lineNet;
-        totalUnits += qty;
-        items.push({
-          key,
+        const unitPriceNet = prod.prices[client.priceList];
+        net += unitPriceNet * qty;
+        units += qty;
+        lines.push({
           productId,
           name: prod.name,
+          variant,
           unitLabel: prod.unitLabel,
           kgWeight: prod.kgWeight,
-          variant,
           qty,
-          unitPriceNet,
-          lineNet
+          unitPriceNet
         });
       });
 
-      const tax = Math.round(subtotalNet * 0.19);
-      const totalGross = subtotalNet + tax;
-      return { items, subtotalNet, tax, totalGross, totalUnits };
+      const iva = Math.round(net * 0.19);
+      const gross = net + iva;
+      return { lines, net, iva, gross, units };
     }
 
-    function updateCartFooter() {
-      const { subtotalNet, tax, totalGross, totalUnits } = getCartSummary();
-      const minOrder = SUPPLIER.minOrderNet;
-      const pct = Math.min(100, Math.round((subtotalNet / minOrder) * 100));
-      const remaining = Math.max(0, minOrder - subtotalNet);
+    function updateDrawerTotals() {
+      const { net, iva, gross, units } = getCartTotals();
+      document.getElementById('drawer-net').textContent = formatCLP(net);
+      document.getElementById('drawer-iva').textContent = formatCLP(iva);
+      document.getElementById('drawer-gross').textContent = formatCLP(gross);
+      document.getElementById('drawer-total-units').textContent = units;
 
-      document.getElementById('cart-subtotal-net').textContent = formatCLP(subtotalNet);
-      document.getElementById('cart-tax').textContent = formatCLP(tax);
-      document.getElementById('cart-total-gross').textContent = formatCLP(totalGross);
-      document.getElementById('cart-items-badge').textContent = totalUnits;
-
-      const bar = document.getElementById('min-order-bar');
-      const statusEl = document.getElementById('min-order-status');
-      bar.style.width = `${pct}%`;
-
-      if (remaining === 0) {
-        bar.className = 'h-full bg-emerald-500 transition-all duration-300 rounded-full';
-        statusEl.className = 'font-bold text-emerald-700';
-        statusEl.textContent = '✓ Mínimo alcanzado';
-      } else {
-        bar.className = 'h-full bg-amber-500 transition-all duration-300 rounded-full';
-        statusEl.className = 'font-bold text-amber-700';
-        statusEl.textContent = `Faltan ${formatCLP(remaining)} neto`;
-      }
-
-      const btn = document.getElementById('btn-open-checkout');
-      if (totalUnits > 0 && remaining === 0) {
+      const btn = document.getElementById('btn-submit-order');
+      if (units > 0) {
         btn.disabled = false;
-        btn.className = 'px-4 py-3 rounded-xl font-bold text-sm transition-all flex items-center gap-2 bg-amber-700 hover:bg-amber-800 active:scale-[0.98] text-white shadow-md cursor-pointer';
-      } else if (totalUnits > 0 && remaining > 0) {
-        // Permitimos revisar incluso antes del mínimo en la demo con aviso suave
-        btn.disabled = false;
-        btn.className = 'px-4 py-3 rounded-xl font-bold text-sm transition-all flex items-center gap-2 bg-espresso hover:bg-stone-800 text-white shadow-sm cursor-pointer';
+        btn.className = 'w-full py-3.5 rounded-2xl font-extrabold text-sm transition-all flex items-center justify-center gap-2 bg-amber-700 hover:bg-amber-800 active:scale-[0.99] text-white shadow-lg cursor-pointer';
       } else {
         btn.disabled = true;
-        btn.className = 'px-4 py-3 rounded-xl font-bold text-sm transition-all flex items-center gap-2 bg-stone-200 text-stone-400 cursor-not-allowed';
+        btn.className = 'w-full py-3.5 rounded-2xl font-extrabold text-sm transition-all flex items-center justify-center gap-2 bg-stone-200 text-stone-400 cursor-not-allowed';
       }
     }
 
-    function openCheckoutModal() {
-      const summary = getCartSummary();
-      if (summary.totalUnits === 0) return;
+    function submitOrderToChatAndSupplier() {
+      const { lines, units } = getCartTotals();
+      if (units === 0) return;
 
-      document.getElementById('checkout-step-review').classList.remove('hidden');
-      document.getElementById('checkout-step-success').classList.add('hidden');
-      document.getElementById('modal-title').textContent = 'Confirmar Pedido Mayorista';
-      document.getElementById('modal-subtitle').textContent = `${getActiveBuyer().name} · ${SUPPLIER.deliveryLabel}`;
-
-      const listEl = document.getElementById('checkout-items-list');
-      listEl.innerHTML = summary.items.map(item => `
-        <div class="py-2.5 flex items-center justify-between gap-2 text-xs">
-          <div>
-            <p class="font-bold text-espresso">${item.qty}x ${item.name}</p>
-            <p class="text-stone-500">${item.unitLabel} · ${item.variant} (${formatCLP(item.unitPriceNet)} c/u)</p>
-          </div>
-          <span class="font-extrabold text-espresso text-sm">${formatCLP(item.lineNet)}</span>
-        </div>
-      `).join('');
-
-      document.getElementById('modal-net').textContent = formatCLP(summary.subtotalNet);
-      document.getElementById('modal-iva').textContent = formatCLP(summary.tax);
-      document.getElementById('modal-total').textContent = formatCLP(summary.totalGross);
-
-      document.getElementById('checkout-modal').classList.remove('hidden');
-    }
-
-    function closeCheckoutModal() {
-      document.getElementById('checkout-modal').classList.add('hidden');
-    }
-
-    function submitOrder() {
-      const buyer = getActiveBuyer();
-      const summary = getCartSummary();
-      const note = document.getElementById('delivery-note-input').value.trim();
-      const orderNum = state.nextOrderNumber++;
+      const client = getActiveClient();
+      const note = document.getElementById('drawer-order-note').value.trim();
+      const orderId = `ORD-${state.nextOrderSeq++}`;
+      const timeNow = getCurrentTime();
 
       const newOrder = {
-        orderNumber: orderNum,
-        buyerId: buyer.id,
-        buyerName: buyer.name,
-        commune: buyer.commune,
-        address: buyer.address,
-        status: 'Confirmado',
-        note: note || 'Sin observaciones de entrega.',
-        createdAt: 'Recién enviado',
-        items: summary.items.map(i => ({
-          productId: i.productId,
-          name: i.name,
-          unitLabel: i.unitLabel,
-          kgWeight: i.kgWeight,
-          variant: i.variant,
-          qty: i.qty,
-          unitPriceNet: i.unitPriceNet
+        id: orderId,
+        date: '14-12-2026',
+        time: timeNow,
+        clientId: client.id,
+        clientName: client.name,
+        commune: client.commune,
+        note,
+        items: lines.map(l => ({
+          lineId: `L-${state.nextLineSeq++}`,
+          productId: l.productId,
+          name: l.name,
+          variant: l.variant,
+          unitLabel: l.unitLabel,
+          kgWeight: l.kgWeight,
+          qty: l.qty,
+          unitPriceNet: l.unitPriceNet,
+          invoiced: false // Inicia sin facturar para que el proveedor lo marque
         }))
       };
 
-      // Guardar en memoria y expandir en el panel proveedor
+      // Agregar pedido al listado del proveedor
       orders.unshift(newOrder);
-      state.expandedOrders[orderNum] = true;
-      state.lastCreatedOrder = newOrder;
-      updateOrdersBadge();
 
-      // Construir texto formateado para WhatsApp
-      const linesText = newOrder.items.map(i => `• ${i.qty}x ${i.name} (${i.variant})`).join('\n');
-      const waMessage =
-`Hola *${SUPPLIER.name}* 👋
-Acabo de ingresar el *Pedido #${orderNum}* para *${buyer.name}* (${buyer.commune}):
+      // Publicar tarjeta estructurada en el hilo exclusivo de chat del cliente
+      chatThreads[client.id].push({
+        id: 'm-' + Date.now(),
+        sender: 'buyer',
+        type: 'order',
+        orderId,
+        time: timeNow
+      });
 
-${linesText}
-
-*Total con IVA:* ${formatCLP(summary.totalGross)}
-*Despacho:* ${SUPPLIER.deliveryLabel}${note ? `\n*Nota:* ${note}` : ''}`;
-
-      document.getElementById('success-order-number').textContent = `#${orderNum}`;
-      document.getElementById('whatsapp-preview-box').textContent = waMessage;
-      document.getElementById('btn-whatsapp-link').href = `https://wa.me/${SUPPLIER.whatsapp}?text=${encodeURIComponent(waMessage)}`;
-
-      // Limpiar carrito y cambiar modal a pantalla de éxito
+      // Limpiar carrito y cerrar cajón
       state.cart = {};
-      document.getElementById('delivery-note-input').value = '';
-      renderCatalog();
-      updateCartFooter();
-
-      document.getElementById('checkout-step-review').classList.add('hidden');
-      document.getElementById('checkout-step-success').classList.remove('hidden');
-      document.getElementById('modal-title').textContent = 'Pedido Confirmado';
-    }
-
-    function copyWhatsappMessage() {
-      const text = document.getElementById('whatsapp-preview-box').textContent;
-      copyTextToClipboard(text, 'Mensaje de respaldo copiado');
-    }
-
-    function goToSupplierAfterOrder() {
-      closeCheckoutModal();
-      switchRole('supplier');
-      switchSupplierTab('production');
-      showToast('Panel del proveedor actualizado con el nuevo pedido');
+      document.getElementById('drawer-order-note').value = '';
+      closeOrderDrawer();
+      renderBuyerChatThread();
+      updateTopBadges();
+      showToast(`✓ Pedido ${orderId} enviado al chat y al panel del proveedor`);
     }
 
     function renderBuyerView() {
-      renderBuyerHeaderAndLastOrder();
-      renderCategoryTabs();
-      renderCatalog();
-      updateCartFooter();
+      renderBuyerChatThread();
     }
 
     // =====================================================================
-    // FUNCIONES VISTA PROVEEDOR (SUPPLIER PANEL)
+    // VISTA PROVEEDOR: PEDIDOS + CHECK FACTURA SII + PLANILLA EXCEL + CHAT
     // =====================================================================
-    function updateOrdersBadge() {
-      document.getElementById('badge-orders-count').textContent = orders.length;
-    }
-
-    function switchSupplierTab(tabName) {
-      state.supplierTab = tabName;
-      const tabs = ['production', 'orders', 'clients'];
-      tabs.forEach(t => {
-        const panel = document.getElementById(`supplier-tab-${t}`);
-        const btn = document.getElementById(`tab-btn-${t}`);
-        if (t === tabName) {
+    function switchSupplierTab(tab) {
+      state.supplierTab = tab;
+      if (tab === 'chat') {
+        state.unreadForSupplier = 0;
+        updateTopBadges();
+      }
+      ['orders', 'spreadsheet', 'chat'].forEach(t => {
+        const panel = document.getElementById(`sup-panel-${t}`);
+        const btn = document.getElementById(`sup-tab-btn-${t}`);
+        if (t === tab) {
           panel.classList.remove('hidden');
-          btn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap bg-espresso text-white shadow-sm';
+          btn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap bg-espresso text-white shadow-sm flex items-center gap-2';
         } else {
           panel.classList.add('hidden');
-          btn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-stone-600 hover:bg-stone-100';
+          btn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-stone-600 hover:bg-stone-100 flex items-center gap-2';
         }
       });
       renderSupplierView();
     }
 
-    function getConsolidatedProduction() {
-      const map = new Map();
-      let totalNet = 0;
-      let totalCoffeeKg = 0;
+    function updateSupplierKPIs() {
+      let totalKg = 0;
+      let totalLines = 0;
+      let invoicedLines = 0;
+      let totalGross = 0;
 
-      orders.forEach(order => {
-        order.items.forEach(item => {
-          totalNet += item.unitPriceNet * item.qty;
-          totalCoffeeKg += (item.kgWeight || 0) * item.qty;
-
-          const prodMeta = PRODUCTS.find(p => p.id === item.productId);
-          const category = prodMeta ? prodMeta.category : 'Otros';
-          const key = `${item.productId}::${item.variant}`;
-
-          if (!map.has(key)) {
-            map.set(key, {
-              key,
-              productId: item.productId,
-              name: item.name,
-              unitLabel: item.unitLabel,
-              variant: item.variant,
-              category,
-              kgWeight: item.kgWeight || 0,
-              totalQty: 0,
-              buyersBreakdown: []
-            });
-          }
-          const entry = map.get(key);
-          entry.totalQty += item.qty;
-          entry.buyersBreakdown.push(`${order.buyerName} (${item.qty})`);
-        });
-      });
-
-      return {
-        items: Array.from(map.values()).sort((a, b) => b.totalQty - a.totalQty),
-        totalNet,
-        totalCoffeeKg
-      };
-    }
-
-    function toggleProductionCheck(key) {
-      state.checkedProductionKeys[key] = !state.checkedProductionKeys[key];
-      renderProductionTab();
-    }
-
-    function renderProductionTab() {
-      const { items, totalNet, totalCoffeeKg } = getConsolidatedProduction();
-      document.getElementById('kpi-total-orders').textContent = orders.length;
-      document.getElementById('kpi-total-coffee').textContent = `${totalCoffeeKg} kg`;
-      document.getElementById('kpi-total-net').textContent = formatCLP(totalNet);
-
-      const container = document.getElementById('production-list-container');
-      const categories = ['Café en Grano/Molido', 'Leches y Barra', 'Accesorios'];
-
-      container.innerHTML = categories.map(cat => {
-        const catItems = items.filter(i => i.category === cat);
-        if (catItems.length === 0) return '';
-
-        return `
-          <div class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
-            <div class="bg-stone-50 px-4 py-2.5 border-b border-stone-200 flex items-center justify-between">
-              <h3 class="text-xs font-extrabold uppercase tracking-wider text-stone-700">${cat}</h3>
-              <span class="text-[11px] font-semibold text-stone-500">${catItems.length} líneas</span>
-            </div>
-            <div class="divide-y divide-stone-100">
-              ${catItems.map(row => {
-                const checked = !!state.checkedProductionKeys[row.key];
-                const totalWeightBadge = row.kgWeight > 0
-                  ? `<span class="ml-2 px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 text-xs font-extrabold">${row.totalQty * row.kgWeight} kg total</span>`
-                  : '';
-                return `
-                  <label class="flex items-center justify-between gap-3 px-4 py-3.5 hover:bg-bone/70 cursor-pointer transition-colors ${checked ? 'opacity-55 bg-stone-50' : ''}">
-                    <div class="flex items-start gap-3">
-                      <input
-                        type="checkbox"
-                        ${checked ? 'checked' : ''}
-                        onchange="toggleProductionCheck('${row.key}')"
-                        class="mt-1 w-5 h-5 rounded-md border-stone-300 text-amber-700 focus:ring-amber-600 cursor-pointer"
-                      />
-                      <div>
-                        <div class="flex flex-wrap items-center gap-1.5">
-                          <span class="text-sm font-extrabold text-espresso ${checked ? 'line-through' : ''}">${row.name}</span>
-                          <span class="px-2 py-0.5 rounded-md bg-espresso text-white text-[11px] font-bold">${row.variant}</span>
-                          ${totalWeightBadge}
-                        </div>
-                        <p class="text-xs text-stone-500 mt-1">
-                          Destino: ${row.buyersBreakdown.join(' · ')}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div class="text-right shrink-0">
-                      <span class="text-lg font-extrabold text-espresso block leading-none">${row.totalQty}</span>
-                      <span class="text-[11px] text-stone-500">${row.unitLabel}</span>
-                    </div>
-                  </label>
-                `;
-              }).join('')}
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function copyProductionSummary() {
-      const { items, totalCoffeeKg } = getConsolidatedProduction();
-      const lines = items.map(i => `- ${i.totalQty}x ${i.name} [${i.variant}] (${i.unitLabel})`).join('\n');
-      const text = `RESUMEN PRODUCCIÓN · ${SUPPLIER.name.toUpperCase()} (${SUPPLIER.deliveryLabel})\nTotal Café a Tostar: ${totalCoffeeKg} kg\n\n${lines}`;
-      copyTextToClipboard(text, 'Resumen de producción copiado al portapapeles');
-    }
-
-    function exportOrdersCSV() {
-      const rows = [['Pedido', 'Cafeteria', 'Comuna', 'Estado', 'Producto', 'Variante', 'Cantidad', 'Precio_Neto_Unit', 'Subtotal_Neto']];
       orders.forEach(o => {
         o.items.forEach(i => {
-          rows.push([
-            `#${o.orderNumber}`,
-            `"${o.buyerName}"`,
-            `"${o.commune}"`,
-            o.status,
-            `"${i.name}"`,
-            `"${i.variant}"`,
-            i.qty,
-            i.unitPriceNet,
-            i.unitPriceNet * i.qty
-          ]);
+          totalKg += (i.kgWeight || 0) * i.qty;
+          totalLines += 1;
+          if (i.invoiced) invoicedLines += 1;
+          const net = i.unitPriceNet * i.qty;
+          totalGross += net + Math.round(net * 0.19);
         });
       });
 
-      const csvContent = 'data:text/csv;charset=utf-8,' + rows.map(e => e.join(',')).join('\n');
-      const encodedUri = encodeURI(csvContent);
-      const link = document.createElement('a');
-      link.setAttribute('href', encodedUri);
-      link.setAttribute('download', 'pedidos_tostaduria_cordillera.csv');
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      showToast('Archivo CSV descargado para facturación SII');
+      document.getElementById('kpi-orders').textContent = orders.length;
+      document.getElementById('kpi-kg').textContent = `${totalKg} kg`;
+      document.getElementById('kpi-invoiced').textContent = `${invoicedLines}/${totalLines}`;
+      document.getElementById('kpi-gross').textContent = formatCLP(totalGross);
     }
 
-    function toggleOrderExpand(orderNumber) {
-      state.expandedOrders[orderNumber] = !state.expandedOrders[orderNumber];
-      renderOrdersTab();
+    // Toggle individual de "Factura emitida" al lado de cada producto
+    function toggleItemInvoiced(orderId, lineId) {
+      const order = orders.find(o => o.id === orderId);
+      if (!order) return;
+      const item = order.items.find(i => i.lineId === lineId);
+      if (!item) return;
+
+      item.invoiced = !item.invoiced;
+      updateTopBadges();
+      renderSupplierView();
+      showToast(
+        item.invoiced
+          ? `✓ Factura SII marcada: ${item.name} (${order.clientName})`
+          : `Factura desmarcada: ${item.name}`
+      );
     }
 
-    function updateOrderStatus(orderNumber, newStatus) {
-      const order = orders.find(o => o.orderNumber === orderNumber);
-      if (order) {
-        order.status = newStatus;
-        renderOrdersTab();
-        showToast(`Pedido #${orderNumber} marcado como "${newStatus}"`);
-      }
+    // Botón opcional para marcar o desmarcar todos los ítems de un pedido
+    function toggleAllOrderItemsInvoiced(orderId) {
+      const order = orders.find(o => o.id === orderId);
+      if (!order) return;
+      const allDone = order.items.every(i => i.invoiced);
+      order.items.forEach(i => { i.invoiced = !allDone; });
+      updateTopBadges();
+      renderSupplierView();
+      showToast(!allDone ? `✓ Todos los productos de ${orderId} facturados` : `Facturas de ${orderId} marcadas como pendientes`);
     }
 
-    function renderOrdersTab() {
-      const container = document.getElementById('orders-list-container');
-      container.innerHTML = orders.map(order => {
-        const net = order.items.reduce((acc, i) => acc + i.unitPriceNet * i.qty, 0);
-        const gross = Math.round(net * 1.19);
-        const isExpanded = !!state.expandedOrders[order.orderNumber];
+    function renderOrdersAndInvoicingTab() {
+      // 1. Consolidado de Producción del Día
+      const map = new Map();
+      orders.forEach(o => {
+        o.items.forEach(i => {
+          const key = `${i.productId}::${i.variant}`;
+          if (!map.has(key)) {
+            map.set(key, {
+              name: i.name,
+              variant: i.variant,
+              unitLabel: i.unitLabel,
+              kgWeight: i.kgWeight,
+              totalQty: 0
+            });
+          }
+          map.get(key).totalQty += i.qty;
+        });
+      });
 
-        const statusColors = {
-          'Confirmado': 'bg-amber-100 text-amber-900 border-amber-300',
-          'En Ruta': 'bg-sky-100 text-sky-900 border-sky-300',
-          'Entregado': 'bg-emerald-100 text-emerald-900 border-emerald-300'
-        };
+      const prodGrid = document.getElementById('consolidated-production-grid');
+      prodGrid.innerHTML = Array.from(map.values()).map(row => `
+        <div class="bg-bone border border-stone-200/90 rounded-xl p-3 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="text-xs sm:text-sm font-extrabold text-espresso truncate">${row.name}</p>
+            <span class="inline-block mt-1 px-2 py-0.5 rounded bg-espresso text-white text-[10px] font-bold">
+              ${row.variant}
+            </span>
+          </div>
+          <div class="text-right shrink-0">
+            <span class="text-base sm:text-lg font-extrabold text-amber-800 block leading-none">
+              ${row.totalQty} <span class="text-xs font-bold text-stone-600">un.</span>
+            </span>
+            <span class="text-[11px] text-stone-500">
+              ${row.kgWeight > 0 ? `${row.totalQty * row.kgWeight} kg total` : row.unitLabel}
+            </span>
+          </div>
+        </div>
+      `).join('');
+
+      // 2. Pedidos desglosados producto por producto con recuadro "Factura emitida"
+      const listEl = document.getElementById('supplier-orders-list');
+      listEl.innerHTML = orders.map(order => {
+        const invoicedCount = order.items.filter(i => i.invoiced).length;
+        const totalCount = order.items.length;
+        const allInvoiced = invoicedCount === totalCount;
+        const orderNet = order.items.reduce((s, i) => s + i.unitPriceNet * i.qty, 0);
+        const orderGross = orderNet + Math.round(orderNet * 0.19);
 
         return `
-          <div class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
-            <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div onclick="toggleOrderExpand(${order.orderNumber})" class="cursor-pointer flex-1">
-                <div class="flex items-center gap-2">
-                  <span class="px-2 py-0.5 rounded-md bg-espresso text-white text-xs font-extrabold">#${order.orderNumber}</span>
-                  <h3 class="text-sm sm:text-base font-extrabold text-espresso">${order.buyerName}</h3>
-                  <span class="text-xs text-stone-400">· ${order.createdAt}</span>
-                </div>
-                <p class="text-xs text-stone-500 mt-1">📍 ${order.address} (${order.commune})</p>
+          <div class="bg-white rounded-2xl border ${allInvoiced ? 'border-emerald-300' : 'border-stone-200'} shadow-sm overflow-hidden">
+            <!-- Cabecera del Pedido -->
+            <div class="bg-stone-50/90 px-4 py-3 border-b border-stone-200 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-md bg-espresso text-white text-xs font-extrabold">${order.id}</span>
+                <h3 class="text-sm sm:text-base font-extrabold text-espresso">${order.clientName}</h3>
+                <span class="text-xs text-stone-500">· ${order.commune} · ${order.time} hrs</span>
               </div>
 
-              <div class="flex items-center justify-between sm:justify-end gap-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-stone-100">
-                <div class="text-left sm:text-right">
-                  <span class="text-sm font-extrabold text-espresso block">${formatCLP(gross)}</span>
-                  <span class="text-[11px] text-stone-500">Neto ${formatCLP(net)}</span>
-                </div>
-
-                <select
-                  onchange="updateOrderStatus(${order.orderNumber}, this.value)"
-                  aria-label="Estado del pedido ${order.orderNumber}"
-                  class="text-xs font-bold rounded-xl px-3 py-2 border cursor-pointer focus:outline-none ${statusColors[order.status] || 'bg-stone-100'}"
-                >
-                  <option value="Confirmado" ${order.status === 'Confirmado' ? 'selected' : ''}>Confirmado</option>
-                  <option value="En Ruta" ${order.status === 'En Ruta' ? 'selected' : ''}>En Ruta</option>
-                  <option value="Entregado" ${order.status === 'Entregado' ? 'selected' : ''}>Entregado</option>
-                </select>
+              <div class="flex items-center gap-2.5">
+                <!-- Indicador visual de progreso de facturación -->
+                <span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${
+                  allInvoiced
+                    ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+                    : 'bg-amber-100 text-amber-900 border border-amber-300'
+                }">
+                  ${allInvoiced ? '✓' : '⏳'} ${invoicedCount}/${totalCount} productos facturados
+                </span>
 
                 <button
-                  onclick="toggleOrderExpand(${order.orderNumber})"
-                  class="w-8 h-8 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-600 flex items-center justify-center text-xs font-bold"
+                  onclick="toggleAllOrderItemsInvoiced('${order.id}')"
+                  class="px-3 py-1 rounded-lg bg-white hover:bg-stone-100 border border-stone-300 text-xs font-bold text-espresso transition-all"
                 >
-                  ${isExpanded ? '▲' : '▼'}
+                  ${allInvoiced ? 'Desmarcar todo' : 'Marcar todo facturado'}
                 </button>
               </div>
             </div>
 
-            ${isExpanded ? `
-              <div class="bg-bone px-4 py-3 border-t border-stone-200/80 space-y-2">
-                <div class="text-xs bg-white border border-stone-200 rounded-xl px-3 py-2 text-stone-700">
-                  <strong>Nota de entrega:</strong> ${order.note}
-                </div>
-                <div class="divide-y divide-stone-200/70">
-                  ${order.items.map(i => `
-                    <div class="py-1.5 flex items-center justify-between text-xs">
-                      <span><strong class="text-espresso">${i.qty}x</strong> ${i.name} · <span class="text-amber-900 font-semibold">${i.variant}</span></span>
-                      <span class="font-bold text-espresso">${formatCLP(i.unitPriceNet * i.qty)}</span>
+            <!-- Lista de Productos del Pedido con Checkbox Individual -->
+            <div class="divide-y divide-stone-100">
+              ${order.items.map(item => {
+                const subNet = item.unitPriceNet * item.qty;
+                return `
+                  <div class="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${item.invoiced ? 'bg-emerald-50/35' : 'bg-white'} transition-colors">
+                    <div class="flex items-start sm:items-center gap-3">
+                      <span class="w-8 h-8 rounded-lg bg-bone border border-stone-200 flex items-center justify-center text-xs font-extrabold text-espresso shrink-0">
+                        ${item.qty}x
+                      </span>
+                      <div>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                          <span class="text-sm font-extrabold text-espresso">${item.name}</span>
+                          <span class="px-2 py-0.5 rounded bg-stone-100 text-stone-700 text-[11px] font-semibold">${item.variant}</span>
+                        </div>
+                        <p class="text-xs text-stone-500 mt-0.5">
+                          ${item.unitLabel} · Unitario Neto: ${formatCLP(item.unitPriceNet)} · Subtotal Neto: <strong class="text-espresso">${formatCLP(subNet)}</strong>
+                        </p>
+                      </div>
                     </div>
-                  `).join('')}
-                </div>
-              </div>
-            ` : ''}
+
+                    <!-- RECUADRO INTERACTIVO DE FACTURA EMITIDA AL LADO DEL PRODUCTO -->
+                    <label
+                      class="flex items-center gap-2.5 px-3 py-2 rounded-xl border cursor-pointer select-none self-start sm:self-center transition-all ${
+                        item.invoiced
+                          ? 'bg-emerald-50 border-emerald-300 text-emerald-900'
+                          : 'bg-bone border-stone-300 hover:border-emerald-500 text-stone-700'
+                      }"
+                    >
+                      <input
+                        type="checkbox"
+                        class="invoice-checkbox"
+                        ${item.invoiced ? 'checked' : ''}
+                        onchange="toggleItemInvoiced('${order.id}', '${item.lineId}')"
+                      />
+                      <span class="text-xs font-extrabold">
+                        ${item.invoiced ? 'Factura emitida' : 'Factura emitida'}
+                      </span>
+                    </label>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Pie del Pedido -->
+            <div class="bg-bone px-4 py-2.5 border-t border-stone-200/80 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="text-stone-600">${order.note ? `📝 <strong>Nota:</strong> ${order.note}` : 'Sin observaciones'}</span>
+              <span class="font-extrabold text-espresso">Total Pedido Bruto: ${formatCLP(orderGross)}</span>
+            </div>
           </div>
         `;
       }).join('');
     }
 
-    function copyMagicLink(token, buyerName) {
-      const url = `https://pedidos.tostaduriacordillera.cl/p/${token}`;
-      copyTextToClipboard(url, `Magic Link de ${buyerName} copiado`);
+    // =====================================================================
+    // PESTAÑA 2: PLANILLA AUTOMÁTICA (EXCEL) Y EXPORTACIÓN CSV UTF-8 BOM
+    // =====================================================================
+    function getFlatSpreadsheetRows() {
+      const rows = [];
+      orders.forEach(order => {
+        order.items.forEach(item => {
+          const subtotalNet = item.unitPriceNet * item.qty;
+          const iva = Math.round(subtotalNet * 0.19);
+          const totalGross = subtotalNet + iva;
+          rows.push({
+            date: order.date,
+            orderId: order.id,
+            clientName: order.clientName,
+            productName: item.name,
+            variant: item.variant,
+            qty: item.qty,
+            unitPriceNet: item.unitPriceNet,
+            subtotalNet,
+            iva,
+            totalGross,
+            invoiced: item.invoiced,
+            invoiceStatusText: item.invoiced ? 'Emitida' : 'Pendiente'
+          });
+        });
+      });
+      return rows;
     }
 
-    function openAsBuyer(buyerId) {
-      const buyer = BUYERS.find(b => b.id === buyerId);
-      if (!buyer) return;
-      state.activeBuyerId = buyer.id;
-      state.activePriceList = buyer.priceList;
-      state.cart = {};
-      switchRole('buyer');
-      showToast(`Abriendo vista de ${buyer.name}`);
-    }
+    function renderSpreadsheetTab() {
+      const rows = getFlatSpreadsheetRows();
+      const tbody = document.getElementById('spreadsheet-table-body');
+      const tfoot = document.getElementById('spreadsheet-table-foot');
 
-    function renderClientsTab() {
-      const container = document.getElementById('clients-list-container');
-      container.innerHTML = BUYERS.map(b => {
-        const listBadge = b.priceList === 'partner'
-          ? '<span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[11px] font-bold">★ Lista Partner</span>'
-          : '<span class="px-2 py-0.5 rounded-md bg-stone-200 text-stone-700 text-[11px] font-bold">Lista Base</span>';
+      let sumNet = 0;
+      let sumIva = 0;
+      let sumGross = 0;
+
+      tbody.innerHTML = rows.map(r => {
+        sumNet += r.subtotalNet;
+        sumIva += r.iva;
+        sumGross += r.totalGross;
 
         return `
-          <div class="bg-white rounded-2xl border border-stone-200 p-4 shadow-sm flex flex-col justify-between gap-3">
-            <div>
-              <div class="flex items-start justify-between gap-2">
-                <h3 class="text-sm font-extrabold text-espresso">${b.name}</h3>
-                ${listBadge}
+          <tr class="hover:bg-bone/80 transition-colors">
+            <td class="py-2.5 px-3 whitespace-nowrap text-stone-600">${r.date}</td>
+            <td class="py-2.5 px-3 whitespace-nowrap font-bold text-espresso">${r.clientName}</td>
+            <td class="py-2.5 px-3 whitespace-nowrap font-semibold text-espresso">${r.productName}</td>
+            <td class="py-2.5 px-3 whitespace-nowrap text-stone-600">${r.variant}</td>
+            <td class="py-2.5 px-3 text-right font-bold text-espresso">${r.qty}</td>
+            <td class="py-2.5 px-3 text-right text-stone-700">${formatCLP(r.unitPriceNet)}</td>
+            <td class="py-2.5 px-3 text-right font-semibold text-espresso">${formatCLP(r.subtotalNet)}</td>
+            <td class="py-2.5 px-3 text-right text-stone-600">${formatCLP(r.iva)}</td>
+            <td class="py-2.5 px-3 text-right font-extrabold text-espresso">${formatCLP(r.totalGross)}</td>
+            <td class="py-2.5 px-3 text-center whitespace-nowrap">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${
+                r.invoiced
+                  ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+                  : 'bg-amber-100 text-amber-900 border border-amber-300'
+              }">
+                ${r.invoiced ? '✓ Emitida' : 'Pendiente'}
+              </span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      tfoot.innerHTML = `
+        <tr>
+          <td colspan="6" class="py-3 px-3 text-right uppercase text-[11px] tracking-wider text-stone-600">Totales Planilla (${rows.length} líneas):</td>
+          <td class="py-3 px-3 text-right">${formatCLP(sumNet)}</td>
+          <td class="py-3 px-3 text-right">${formatCLP(sumIva)}</td>
+          <td class="py-3 px-3 text-right text-amber-900 text-sm">${formatCLP(sumGross)}</td>
+          <td class="py-3 px-3 text-center text-[11px] text-emerald-800">
+            ${rows.filter(r => r.invoiced).length}/${rows.length} Emitidas
+          </td>
+        </tr>
+      `;
+    }
+
+    // Descarga real de CSV con UTF-8 BOM y punto y coma para Excel en español/Chile
+    function downloadExcelCSV() {
+      const rows = getFlatSpreadsheetRows();
+      const headers = [
+        'Fecha',
+        'Pedido',
+        'Cliente',
+        'Producto',
+        'Variante',
+        'Cantidad',
+        'Precio Unitario Neto (CLP)',
+        'Subtotal Neto (CLP)',
+        'IVA 19% (CLP)',
+        'Total Bruto (CLP)',
+        'Estado Factura SII'
+      ];
+
+      const csvLines = [headers.join(';')];
+      rows.forEach(r => {
+        const line = [
+          r.date,
+          r.orderId,
+          `"${r.clientName.replace(/"/g, '""')}"`,
+          `"${r.productName.replace(/"/g, '""')}"`,
+          `"${r.variant.replace(/"/g, '""')}"`,
+          r.qty,
+          r.unitPriceNet,
+          r.subtotalNet,
+          r.iva,
+          r.totalGross,
+          r.invoiceStatusText
+        ];
+        csvLines.push(line.join(';'));
+      });
+
+      // UTF-8 BOM (\uFEFF) asegura que tildes y ñ se vean perfectas al abrir directo en Excel
+      const csvContent = '\uFEFF' + csvLines.join('\r\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Planilla_Pedidos_Tostaduria_Cordillera_14-12-2026.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('✓ Planilla CSV descargada (lista para abrir en Excel)');
+    }
+
+    function openAutoDispatchPreview() {
+      const rows = getFlatSpreadsheetRows();
+      const totalGross = rows.reduce((s, r) => s + r.totalGross, 0);
+      const pendingCount = rows.filter(r => !r.invoiced).length;
+
+      const summaryLines = rows.map(r =>
+        `• [${r.invoiceStatusText.toUpperCase()}] ${r.clientName}: ${r.qty}x ${r.productName} (${r.variant}) -> ${formatCLP(r.totalGross)}`
+      ).join('\n');
+
+      const previewText =
+`REPORTE AUTOMÁTICO DIARIO · TOSTADURÍA CORDILLERA
+Fecha: 14-12-2026 | Pedidos activos: ${orders.length} | Líneas: ${rows.length}
+Total Bruto del día: ${formatCLP(totalGross)} (IVA incluido)
+Ítems pendientes de factura SII: ${pendingCount}
+
+DETALLE LISTO PARA FACTURACIÓN Y DESPACHO:
+${summaryLines}
+
+📎 Se adjunta archivo CSV compatible con Excel para importación directa.`;
+
+      document.getElementById('auto-dispatch-preview-text').textContent = previewText;
+      document.getElementById('auto-dispatch-modal').classList.remove('hidden');
+    }
+
+    function closeAutoDispatchPreview() {
+      document.getElementById('auto-dispatch-modal').classList.add('hidden');
+    }
+
+    function copyAutoDispatchSummary() {
+      const txt = document.getElementById('auto-dispatch-preview-text').textContent;
+      copyTextSafe(txt, 'Resumen automático copiado');
+    }
+
+    // =====================================================================
+    // PESTAÑA 3: CHAT CON CLIENTES EN VISTA PROVEEDOR
+    // =====================================================================
+    function selectSupplierChatClient(clientId) {
+      state.supplierChatClientId = clientId;
+      state.unreadForSupplier = 0;
+      updateTopBadges();
+      renderSupplierChatTab();
+    }
+
+    function renderSupplierChatTab() {
+      const activeId = state.supplierChatClientId;
+      const clientListEl = document.getElementById('supplier-chat-client-list');
+
+      clientListEl.innerHTML = Object.values(CLIENTS).map(c => {
+        const thread = chatThreads[c.id] || [];
+        const lastMsg = thread[thread.length - 1];
+        const lastPreview = lastMsg
+          ? (lastMsg.type === 'order' ? `📦 Envió pedido ${lastMsg.orderId}` : lastMsg.text)
+          : 'Sin mensajes';
+        const isSelected = c.id === activeId;
+
+        return `
+          <button
+            onclick="selectSupplierChatClient('${c.id}')"
+            class="w-full text-left p-3.5 transition-colors flex items-start justify-between gap-2 ${
+              isSelected ? 'bg-amber-50/90 border-l-4 border-amber-700' : 'hover:bg-white'
+            }"
+          >
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs sm:text-sm font-extrabold text-espresso truncate">${c.name}</span>
+                <span class="text-[10px] font-bold px-1.5 py-0.2 rounded bg-stone-200 text-stone-700">${c.priceListLabel}</span>
               </div>
-              <p class="text-xs text-stone-500 mt-1">${b.address}</p>
-              <p class="text-xs text-stone-500 mt-0.5">Contacto: ${b.contactName} (${b.phone})</p>
-              <div class="mt-2.5 bg-bone border border-stone-200 rounded-lg px-2.5 py-1.5 text-[11px] font-mono text-stone-600 truncate">
-                pedidos.tostaduriacordillera.cl/p/${b.token}
+              <p class="text-xs text-stone-500 truncate mt-1">${lastPreview}</p>
+            </div>
+            <span class="text-[10px] text-stone-400 shrink-0">${lastMsg ? lastMsg.time : ''}</span>
+          </button>
+        `;
+      }).join('');
+
+      const activeClient = CLIENTS[activeId];
+      document.getElementById('supplier-chat-header').innerHTML = `
+        <div>
+          <div class="flex items-center gap-2">
+            <h3 class="text-sm font-extrabold text-espresso">${activeClient.name}</h3>
+            <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-bold">${activeClient.priceListLabel}</span>
+          </div>
+          <p class="text-[11px] text-stone-500">${activeClient.address} · Link: <span class="font-mono">${activeClient.slug}</span></p>
+        </div>
+        <button
+          onclick="openClientFromSupplier('${activeClient.id}')"
+          class="px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-espresso text-xs font-bold shrink-0"
+        >
+          Abrir como cliente →
+        </button>
+      `;
+
+      const thread = chatThreads[activeId] || [];
+      const msgsEl = document.getElementById('supplier-chat-messages');
+      msgsEl.innerHTML = thread.map(msg => {
+        if (msg.type === 'order') {
+          const order = orders.find(o => o.id === msg.orderId);
+          if (!order) return '';
+          const net = order.items.reduce((s, i) => s + i.unitPriceNet * i.qty, 0);
+          const gross = net + Math.round(net * 0.19);
+          return `
+            <div class="flex justify-start">
+              <div class="bg-white border border-amber-300 rounded-2xl p-3 shadow-sm max-w-[80%] text-xs">
+                <div class="font-extrabold text-amber-900 mb-1">📦 Pedido Recibido: ${order.id} (${msg.time})</div>
+                <p class="text-stone-700">${order.items.map(i => `${i.qty}x ${i.name} (${i.variant})`).join(', ')}</p>
+                <p class="font-extrabold text-espresso mt-1.5">Total Bruto: ${formatCLP(gross)}</p>
               </div>
             </div>
+          `;
+        }
 
-            <div class="flex items-center gap-2 pt-2 border-t border-stone-100">
-              <button
-                onclick="copyMagicLink('${b.token}', '${b.name}')"
-                class="flex-1 py-2 px-3 rounded-xl bg-stone-100 hover:bg-stone-200 text-espresso text-xs font-bold transition-all"
-              >
-                📋 Copiar Link
-              </button>
-              <button
-                onclick="openAsBuyer('${b.id}')"
-                class="flex-1 py-2 px-3 rounded-xl bg-espresso hover:bg-stone-800 text-white text-xs font-bold transition-all"
-              >
-                📱 Abrir como cliente →
-              </button>
+        const isSupplier = msg.sender === 'supplier';
+        return `
+          <div class="flex ${isSupplier ? 'justify-end' : 'justify-start'}">
+            <div class="max-w-[80%] px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm shadow-sm ${
+              isSupplier
+                ? 'bg-espresso text-white rounded-tr-sm'
+                : 'bg-white text-espresso border border-stone-200 rounded-tl-sm'
+            }">
+              <p>${msg.text}</p>
+              <span class="block text-[10px] text-stone-400 text-right mt-1">${msg.time}</span>
             </div>
           </div>
         `;
       }).join('');
+      msgsEl.scrollTop = msgsEl.scrollHeight;
+    }
+
+    function sendSupplierChatMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById('supplier-chat-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const clientId = state.supplierChatClientId;
+      chatThreads[clientId].push({
+        id: 'm-' + Date.now(),
+        sender: 'supplier',
+        type: 'text',
+        text,
+        time: getCurrentTime()
+      });
+
+      input.value = '';
+      if (state.activeBuyerId === clientId) {
+        state.unreadForBuyer += 1;
+      }
+      updateTopBadges();
+      renderSupplierChatTab();
+      showToast(`Respuesta enviada a ${CLIENTS[clientId].name}`);
+    }
+
+    function openClientFromSupplier(clientId) {
+      state.activeBuyerId = clientId;
+      switchRole('buyer');
     }
 
     function renderSupplierView() {
-      renderProductionTab();
-      renderOrdersTab();
-      renderClientsTab();
+      updateSupplierKPIs();
+      renderOrdersAndInvoicingTab();
+      renderSpreadsheetTab();
+      renderSupplierChatTab();
     }
 
-    // UTILIDAD DE PORTAPAPELES COMPATIBLE CON IFRAMES
-    function copyTextToClipboard(text, successMsg) {
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
-        showToast(successMsg);
-      } catch (err) {
-        showToast('No se pudo copiar automáticamente', 'warn');
-      }
-      textarea.remove();
-    }
-
-    // INICIALIZACIÓN AL CARGAR LA PÁGINA
+    // INICIALIZACIÓN
     window.addEventListener('DOMContentLoaded', () => {
-      updateOrdersBadge();
+      updateTopBadges();
       renderBuyerView();
     });
   </script>
