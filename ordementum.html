@@ -89,29 +89,42 @@
         </span>
       </div>
 
-      <div class="flex items-center bg-stone-800/95 p-1 rounded-xl border border-stone-700 w-full sm:w-auto">
-        <button
-          id="btn-switch-buyer"
-          onclick="switchRole('buyer')"
-          class="flex-1 sm:flex-initial px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 bg-amber-600 text-white shadow-sm"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-          </svg>
-          <span>Vista Cliente (Link Chat)</span>
-          <span id="badge-buyer-unread" class="hidden px-1.5 py-0.2 text-[10px] rounded-full bg-emerald-500 text-white font-extrabold">1</span>
-        </button>
+      <div class="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end">
+        <div class="flex items-center bg-stone-800/95 p-1 rounded-xl border border-stone-700 flex-1 sm:flex-initial">
+          <button
+            id="btn-switch-buyer"
+            onclick="switchRole('buyer')"
+            class="flex-1 sm:flex-initial px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 bg-amber-600 text-white shadow-sm"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+            </svg>
+            <span>Vista Cliente (Link Chat)</span>
+            <span id="badge-buyer-unread" class="hidden px-1.5 py-0.2 text-[10px] rounded-full bg-emerald-500 text-white font-extrabold">1</span>
+          </button>
 
+          <button
+            id="btn-switch-supplier"
+            onclick="switchRole('supplier')"
+            class="flex-1 sm:flex-initial px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 text-stone-300 hover:text-white"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <span>Vista Proveedor (Panel)</span>
+            <span id="badge-supplier-pending" class="px-1.5 py-0.2 text-[11px] rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 font-extrabold">0</span>
+          </button>
+        </div>
+
+        <!-- BOTÓN CIRCULAR SESIÓN DEL PROVEEDOR EN ESQUINA SUPERIOR DERECHA -->
         <button
-          id="btn-switch-supplier"
-          onclick="switchRole('supplier')"
-          class="flex-1 sm:flex-initial px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 text-stone-300 hover:text-white"
+          onclick="openProviderSessionModal()"
+          title="Sesión Proveedor · Catálogo y Stock"
+          aria-label="Sesión Proveedor · Catálogo y Stock"
+          class="relative w-10 h-10 rounded-full bg-amber-600 hover:bg-amber-500 active:scale-95 text-white ring-2 ring-stone-700 hover:ring-amber-400/80 text-xs font-extrabold transition-all flex items-center justify-center shrink-0 shadow-md"
         >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-          </svg>
-          <span>Vista Proveedor (Panel)</span>
-          <span id="badge-supplier-pending" class="px-1.5 py-0.2 text-[11px] rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 font-extrabold">0</span>
+          <span>TC</span>
+          <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-500 ring-2 ring-espresso" title="Sesión activa"></span>
         </button>
       </div>
     </div>
@@ -592,6 +605,227 @@
   </div>
 
   <!-- ===================================================================== -->
+  <!-- MODAL: SESIÓN DEL PROVEEDOR · GESTIÓN DE STOCK, FOTOS Y PRECIOS       -->
+  <!-- ===================================================================== -->
+  <div id="provider-session-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-bone w-full max-w-5xl rounded-3xl shadow-2xl border border-stone-300 h-[92vh] sm:h-[88vh] flex flex-col overflow-hidden animate-slide-up">
+
+      <!-- Cabecera de la Sesión del Proveedor -->
+      <div class="bg-espresso text-white px-5 py-4 flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-2xl bg-amber-600 text-white flex items-center justify-center font-extrabold text-sm shrink-0 shadow">
+            TC
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold uppercase tracking-wider">
+                Sesión Activa
+              </span>
+              <span class="text-xs text-stone-400 truncate">ventas@tostaduriacordillera.cl</span>
+            </div>
+            <h2 class="text-base sm:text-lg font-extrabold truncate">Sesión del Proveedor: Gestión de Stock y Catálogo</h2>
+          </div>
+        </div>
+
+        <button
+          onclick="closeProviderSessionModal()"
+          class="w-9 h-9 rounded-full bg-stone-800 hover:bg-stone-700 text-stone-200 flex items-center justify-center font-bold shrink-0"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Cuerpo Dividido: Formulario Agregar/Editar (Izquierda) + Lista Stock Actual (Derecha) -->
+      <div class="flex-1 overflow-y-auto p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+        <!-- COLUMNA IZQUIERDA: FORMULARIO DE PRODUCTO -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-stone-200 p-4 shadow-sm h-fit">
+          <div class="flex items-center justify-between border-b border-stone-100 pb-3 mb-3.5">
+            <div>
+              <h3 id="stock-form-title" class="text-sm font-extrabold text-espresso">➕ Agregar Producto al Stock</h3>
+              <p class="text-[11px] text-stone-500">Se actualiza al instante en el catálogo de tus clientes</p>
+            </div>
+            <button
+              id="btn-cancel-edit-product"
+              type="button"
+              onclick="resetProductForm()"
+              class="hidden px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-[11px] font-bold text-stone-700"
+            >
+              Cancelar edición
+            </button>
+          </div>
+
+          <form id="provider-product-form" onsubmit="saveProviderProduct(event)" class="space-y-3">
+            <input type="hidden" id="prod-form-id" value="" />
+
+            <!-- Foto del Producto (Archivo local + URL + Vista Previa) -->
+            <div class="bg-bone border border-stone-200 rounded-xl p-3">
+              <label class="block text-xs font-extrabold text-espresso mb-2">Foto del producto</label>
+              <div class="flex items-center gap-3">
+                <div id="prod-photo-preview" class="w-16 h-16 rounded-xl bg-white border border-stone-300 flex items-center justify-center overflow-hidden shrink-0 text-2xl shadow-sm">
+                  ☕
+                </div>
+                <div class="flex-1 min-w-0 space-y-1.5">
+                  <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-espresso hover:bg-stone-800 text-white text-[11px] font-bold cursor-pointer transition-all">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                    <span>Subir imagen</span>
+                    <input type="file" id="prod-form-file" accept="image/*" onchange="handleProductImageUpload(event)" class="hidden" />
+                  </label>
+                  <input
+                    id="prod-form-image-url"
+                    type="text"
+                    oninput="handleProductImageUrlInput(this.value)"
+                    placeholder="O pega URL de foto (https://...)"
+                    class="w-full bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 text-[11px] text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- Nombre y Formato -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-bold text-stone-700 mb-1">Nombre del producto *</label>
+                <input
+                  id="prod-form-name"
+                  type="text"
+                  required
+                  placeholder="Ej: Etiopía Sidamo Natural"
+                  class="w-full bg-bone border border-stone-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+                />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-stone-700 mb-1">Formato / Unidad *</label>
+                <input
+                  id="prod-form-unit"
+                  type="text"
+                  required
+                  placeholder="Ej: Bolsa 1 kg"
+                  class="w-full bg-bone border border-stone-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+                />
+              </div>
+            </div>
+
+            <!-- Categoría y Peso Kg -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-bold text-stone-700 mb-1">Categoría</label>
+                <select
+                  id="prod-form-category"
+                  class="w-full bg-bone border border-stone-300 rounded-xl px-3 py-2 text-xs font-semibold text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+                >
+                  <option value="Café en Grano/Molido">Café en Grano/Molido</option>
+                  <option value="Barra y Leches">Barra y Leches</option>
+                  <option value="Accesorios">Accesorios</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-stone-700 mb-1">Peso por unidad (kg, opcional)</label>
+                <input
+                  id="prod-form-kg"
+                  type="number"
+                  step="0.1"
+                  min="0"
+                  value="1"
+                  class="w-full bg-bone border border-stone-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+                />
+              </div>
+            </div>
+
+            <!-- Descripción -->
+            <div>
+              <label class="block text-[11px] font-bold text-stone-700 mb-1">Descripción (notas de cata o detalles) *</label>
+              <textarea
+                id="prod-form-desc"
+                rows="2"
+                required
+                placeholder="Ej: Notas florales, jazmín y durazno maduro · Tueste medio"
+                class="w-full bg-bone border border-stone-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+              ></textarea>
+            </div>
+
+            <!-- Variantes -->
+            <div>
+              <label class="block text-[11px] font-bold text-stone-700 mb-1">Variantes (separadas por coma)</label>
+              <input
+                id="prod-form-variants"
+                type="text"
+                value="Grano Entero, Molido Espresso, Molido Filtrado"
+                placeholder="Ej: Grano Entero, Molido Espresso"
+                class="w-full bg-bone border border-stone-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+              />
+            </div>
+
+            <!-- Precios Netos CLP + Referencia con IVA -->
+            <div class="grid grid-cols-2 gap-2.5 bg-amber-50/70 border border-amber-200/80 rounded-xl p-2.5">
+              <div>
+                <label class="block text-[11px] font-extrabold text-amber-950 mb-1">Precio Neto Partner (CLP) *</label>
+                <input
+                  id="prod-form-price-partner"
+                  type="number"
+                  min="1"
+                  required
+                  oninput="updateFormIvaPreview()"
+                  placeholder="17900"
+                  class="w-full bg-white border border-amber-300 rounded-lg px-2.5 py-1.5 text-xs font-bold text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+                />
+                <span id="preview-partner-gross" class="block text-[10px] text-amber-900 mt-1">Con IVA: $0</span>
+              </div>
+              <div>
+                <label class="block text-[11px] font-extrabold text-stone-800 mb-1">Precio Neto Base (CLP) *</label>
+                <input
+                  id="prod-form-price-base"
+                  type="number"
+                  min="1"
+                  required
+                  oninput="updateFormIvaPreview()"
+                  placeholder="19900"
+                  class="w-full bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 text-xs font-bold text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+                />
+                <span id="preview-base-gross" class="block text-[10px] text-stone-600 mt-1">Con IVA: $0</span>
+              </div>
+            </div>
+
+            <!-- Disponibilidad en Stock -->
+            <label class="flex items-center justify-between bg-bone border border-stone-200 rounded-xl px-3 py-2 cursor-pointer select-none">
+              <span class="text-xs font-bold text-espresso">Disponible en stock para pedidos</span>
+              <input id="prod-form-instock" type="checkbox" checked class="invoice-checkbox" />
+            </label>
+
+            <button
+              id="btn-submit-product-form"
+              type="submit"
+              class="w-full py-3 rounded-xl bg-amber-700 hover:bg-amber-800 active:scale-[0.99] text-white text-xs font-extrabold shadow-sm transition-all"
+            >
+              Guardar y Publicar en Stock
+            </button>
+          </form>
+        </div>
+
+        <!-- COLUMNA DERECHA: LISTADO ACTUAL DE STOCK DEL PROVEEDOR -->
+        <div class="lg:col-span-7 space-y-3">
+          <div class="bg-white rounded-2xl border border-stone-200 px-4 py-3 flex items-center justify-between">
+            <div>
+              <h3 class="text-sm font-extrabold text-espresso">Catálogo y Stock Actual</h3>
+              <p class="text-[11px] text-stone-500">Activa/pausa stock, edita precios o elimina productos</p>
+            </div>
+            <span id="provider-stock-count-badge" class="px-2.5 py-1 rounded-full bg-bone border border-stone-200 text-xs font-extrabold text-espresso">
+              0 productos
+            </span>
+          </div>
+
+          <div id="provider-stock-list" class="space-y-2.5">
+            <!-- Renderizado dinámicamente por JS -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
   <!-- LÓGICA DE LA APLICACIÓN EN MEMORIA (SIN BASE DE DATOS)                -->
   <!-- ===================================================================== -->
   <script>
@@ -605,6 +839,8 @@
         unitLabel: 'Bolsa 1 kg',
         kgWeight: 1,
         emoji: '☕',
+        imageUrl: '',
+        inStock: true,
         variants: ['Grano Entero', 'Molido Espresso', 'Molido Filtrado'],
         prices: { partner: 16900, base: 18900 }
       },
@@ -616,6 +852,8 @@
         unitLabel: 'Bolsa 1 kg',
         kgWeight: 1,
         emoji: '🫘',
+        imageUrl: '',
+        inStock: true,
         variants: ['Grano Entero', 'Molido Espresso', 'Molido Filtrado'],
         prices: { partner: 19500, base: 21500 }
       },
@@ -627,6 +865,8 @@
         unitLabel: 'Bolsa 1 kg',
         kgWeight: 1,
         emoji: '🔥',
+        imageUrl: '',
+        inStock: true,
         variants: ['Grano Entero', 'Molido Espresso'],
         prices: { partner: 15800, base: 17500 }
       },
@@ -638,6 +878,8 @@
         unitLabel: 'Caja 12 un.',
         kgWeight: 0,
         emoji: '🥛',
+        imageUrl: '',
+        inStock: true,
         variants: ['Caja Estándar'],
         prices: { partner: 23880, base: 26400 }
       },
@@ -649,6 +891,8 @@
         unitLabel: 'Pack 100 un.',
         kgWeight: 0,
         emoji: '📐',
+        imageUrl: '',
+        inStock: true,
         variants: ['Pack 100 un.'],
         prices: { partner: 6500, base: 7400 }
       }
@@ -1141,13 +1385,26 @@
 
     function renderDrawerCatalog() {
       const client = getActiveClient();
-      const filtered = PRODUCTS.filter(p => state.drawerCategory === 'Todos' || p.category === state.drawerCategory);
+      const filtered = PRODUCTS.filter(p => (p.inStock !== false) && (state.drawerCategory === 'Todos' || p.category === state.drawerCategory));
       const container = document.getElementById('drawer-catalog-list');
 
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-stone-200 p-6 text-center text-xs text-stone-500">
+            No hay productos disponibles en esta categoría actualmente.
+          </div>
+        `;
+        return;
+      }
+
       container.innerHTML = filtered.map(prod => {
-        const activeVar = state.selectedVariants[prod.id];
+        const activeVar = state.selectedVariants[prod.id] || prod.variants[0];
         const qty = state.cart[`${prod.id}::${activeVar}`] || 0;
         const unitNet = prod.prices[client.priceList];
+
+        const thumbHtml = prod.imageUrl
+          ? `<img src="${prod.imageUrl}" alt="${prod.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-12 h-12 rounded-xl object-cover border border-stone-200 shrink-0" /><div style="display:none" class="w-12 h-12 rounded-xl bg-amber-50 border border-amber-200/70 items-center justify-center text-xl shrink-0">${prod.emoji || '📦'}</div>`
+          : `<div class="w-12 h-12 rounded-xl bg-amber-50 border border-amber-200/70 flex items-center justify-center text-xl shrink-0">${prod.emoji || '📦'}</div>`;
 
         const variantButtons = prod.variants.length > 1
           ? `<div class="flex flex-wrap gap-1.5 mt-2">
@@ -1174,12 +1431,10 @@
           <div class="bg-white rounded-2xl border ${qty > 0 ? 'border-amber-500 ring-1 ring-amber-400/40' : 'border-stone-200'} p-3 shadow-sm">
             <div class="flex items-start justify-between gap-2.5">
               <div class="flex items-start gap-2.5 min-w-0">
-                <div class="w-11 h-11 rounded-xl bg-amber-50 border border-amber-200/70 flex items-center justify-center text-xl shrink-0">
-                  ${prod.emoji}
-                </div>
+                ${thumbHtml}
                 <div class="min-w-0">
                   <h4 class="text-sm font-extrabold text-espresso leading-tight">${prod.name}</h4>
-                  <p class="text-[11px] text-stone-500 truncate mt-0.5">${prod.subtitle}</p>
+                  <p class="text-[11px] text-stone-500 line-clamp-2 mt-0.5">${prod.subtitle}</p>
                   <div class="mt-1 flex items-center gap-1.5">
                     <span class="text-sm font-extrabold text-espresso">${formatCLP(unitNet)}</span>
                     <span class="text-[10px] font-semibold text-stone-500">+ IVA / ${prod.unitLabel}</span>
@@ -1808,6 +2063,281 @@ ${summaryLines}
       renderOrdersAndInvoicingTab();
       renderSpreadsheetTab();
       renderSupplierChatTab();
+    }
+
+    // =====================================================================
+    // SESIÓN DEL PROVEEDOR: GESTIÓN DE STOCK, FOTOS, DESCRIPCIONES Y PRECIOS
+    // =====================================================================
+    let currentFormImageData = '';
+
+    function openProviderSessionModal() {
+      resetProductForm();
+      renderProviderStockList();
+      document.getElementById('provider-session-modal').classList.remove('hidden');
+    }
+
+    function closeProviderSessionModal() {
+      document.getElementById('provider-session-modal').classList.add('hidden');
+    }
+
+    function renderFormPhotoPreview(src, fallbackEmoji = '☕') {
+      const box = document.getElementById('prod-photo-preview');
+      if (src) {
+        box.innerHTML = `<img src="${src}" alt="Vista previa" onerror="this.parentElement.innerHTML='${fallbackEmoji}'" class="w-full h-full object-cover" />`;
+      } else {
+        box.innerHTML = fallbackEmoji;
+      }
+    }
+
+    function handleProductImageUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        currentFormImageData = e.target.result;
+        document.getElementById('prod-form-image-url').value = '';
+        renderFormPhotoPreview(currentFormImageData);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleProductImageUrlInput(url) {
+      currentFormImageData = url.trim();
+      renderFormPhotoPreview(currentFormImageData);
+    }
+
+    function updateFormIvaPreview() {
+      const partnerNet = parseInt(document.getElementById('prod-form-price-partner').value || '0', 10);
+      const baseNet = parseInt(document.getElementById('prod-form-price-base').value || '0', 10);
+      const partnerGross = partnerNet + Math.round(partnerNet * 0.19);
+      const baseGross = baseNet + Math.round(baseNet * 0.19);
+      document.getElementById('preview-partner-gross').textContent = `Con IVA: ${formatCLP(partnerGross)}`;
+      document.getElementById('preview-base-gross').textContent = `Con IVA: ${formatCLP(baseGross)}`;
+    }
+
+    function resetProductForm() {
+      document.getElementById('prod-form-id').value = '';
+      document.getElementById('provider-product-form').reset();
+      document.getElementById('prod-form-variants').value = 'Grano Entero, Molido Espresso, Molido Filtrado';
+      document.getElementById('prod-form-kg').value = '1';
+      document.getElementById('prod-form-instock').checked = true;
+      currentFormImageData = '';
+      renderFormPhotoPreview('');
+      updateFormIvaPreview();
+      document.getElementById('stock-form-title').textContent = '➕ Agregar Producto al Stock';
+      document.getElementById('btn-submit-product-form').textContent = 'Guardar y Publicar en Stock';
+      document.getElementById('btn-cancel-edit-product').classList.add('hidden');
+    }
+
+    function editProviderProduct(productId) {
+      const prod = PRODUCTS.find(p => p.id === productId);
+      if (!prod) return;
+
+      document.getElementById('prod-form-id').value = prod.id;
+      document.getElementById('prod-form-name').value = prod.name;
+      document.getElementById('prod-form-unit').value = prod.unitLabel;
+      document.getElementById('prod-form-category').value = prod.category;
+      document.getElementById('prod-form-kg').value = prod.kgWeight ?? 0;
+      document.getElementById('prod-form-desc').value = prod.subtitle;
+      document.getElementById('prod-form-variants').value = prod.variants.join(', ');
+      document.getElementById('prod-form-price-partner').value = prod.prices.partner;
+      document.getElementById('prod-form-price-base').value = prod.prices.base;
+      document.getElementById('prod-form-instock').checked = prod.inStock !== false;
+
+      currentFormImageData = prod.imageUrl || '';
+      document.getElementById('prod-form-image-url').value = prod.imageUrl && !prod.imageUrl.startsWith('data:') ? prod.imageUrl : '';
+      renderFormPhotoPreview(currentFormImageData, prod.emoji || '📦');
+      updateFormIvaPreview();
+
+      document.getElementById('stock-form-title').textContent = `✏️ Editando: ${prod.name}`;
+      document.getElementById('btn-submit-product-form').textContent = 'Guardar Cambios';
+      document.getElementById('btn-cancel-edit-product').classList.remove('hidden');
+    }
+
+    function saveProviderProduct(e) {
+      e.preventDefault();
+      const editId = document.getElementById('prod-form-id').value;
+      const name = document.getElementById('prod-form-name').value.trim();
+      const unitLabel = document.getElementById('prod-form-unit').value.trim();
+      const category = document.getElementById('prod-form-category').value;
+      const kgWeight = parseFloat(document.getElementById('prod-form-kg').value || '0') || 0;
+      const subtitle = document.getElementById('prod-form-desc').value.trim();
+      const rawVariants = document.getElementById('prod-form-variants').value
+        .split(',')
+        .map(v => v.trim())
+        .filter(Boolean);
+      const variants = rawVariants.length > 0 ? rawVariants : ['Estándar'];
+      const partnerPrice = Math.max(1, parseInt(document.getElementById('prod-form-price-partner').value, 10));
+      const basePrice = Math.max(1, parseInt(document.getElementById('prod-form-price-base').value, 10));
+      const inStock = document.getElementById('prod-form-instock').checked;
+
+      if (!name || !unitLabel || !subtitle) return;
+
+      if (editId) {
+        const existing = PRODUCTS.find(p => p.id === editId);
+        if (existing) {
+          existing.name = name;
+          existing.unitLabel = unitLabel;
+          existing.category = category;
+          existing.kgWeight = kgWeight;
+          existing.subtitle = subtitle;
+          existing.variants = variants;
+          existing.prices = { partner: partnerPrice, base: basePrice };
+          existing.imageUrl = currentFormImageData;
+          existing.inStock = inStock;
+          state.selectedVariants[existing.id] = variants[0];
+        }
+        showToast(`✓ Producto actualizado: ${name}`);
+      } else {
+        const newId = 'prod-' + Date.now();
+        const emojiByCat = category === 'Barra y Leches' ? '🥛' : category === 'Accesorios' ? '📐' : '☕';
+        PRODUCTS.unshift({
+          id: newId,
+          name,
+          subtitle,
+          category,
+          unitLabel,
+          kgWeight,
+          emoji: emojiByCat,
+          imageUrl: currentFormImageData,
+          inStock,
+          variants,
+          prices: { partner: partnerPrice, base: basePrice }
+        });
+        state.selectedVariants[newId] = variants[0];
+        showToast(`✓ Agregado al stock: ${name}`);
+      }
+
+      resetProductForm();
+      renderProviderStockList();
+      // Refrescar inmediatamente el catálogo del cliente en segundo plano
+      renderDrawerCatalog();
+      updateDrawerTotals();
+    }
+
+    function toggleProviderProductStock(productId) {
+      const prod = PRODUCTS.find(p => p.id === productId);
+      if (!prod) return;
+      prod.inStock = prod.inStock === false ? true : false;
+
+      // Si se agota, limpiar del carrito activo del cliente
+      if (!prod.inStock) {
+        Object.keys(state.cart).forEach(key => {
+          if (key.startsWith(`${productId}::`)) {
+            delete state.cart[key];
+          }
+        });
+      }
+
+      renderProviderStockList();
+      renderDrawerCatalog();
+      updateDrawerTotals();
+      showToast(prod.inStock ? `✓ En stock: ${prod.name}` : `⏸ Marcado como agotado: ${prod.name}`);
+    }
+
+    function deleteProviderProduct(productId) {
+      const idx = PRODUCTS.findIndex(p => p.id === productId);
+      if (idx === -1) return;
+      const removedName = PRODUCTS[idx].name;
+      PRODUCTS.splice(idx, 1);
+
+      Object.keys(state.cart).forEach(key => {
+        if (key.startsWith(`${productId}::`)) {
+          delete state.cart[key];
+        }
+      });
+
+      if (document.getElementById('prod-form-id').value === productId) {
+        resetProductForm();
+      }
+
+      renderProviderStockList();
+      renderDrawerCatalog();
+      updateDrawerTotals();
+      showToast(`🗑️ Producto eliminado del stock: ${removedName}`);
+    }
+
+    function renderProviderStockList() {
+      const listEl = document.getElementById('provider-stock-list');
+      const countBadge = document.getElementById('provider-stock-count-badge');
+      const inStockCount = PRODUCTS.filter(p => p.inStock !== false).length;
+      countBadge.textContent = `${inStockCount} activos / ${PRODUCTS.length} total`;
+
+      if (PRODUCTS.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-white rounded-2xl border border-stone-200 p-8 text-center text-xs text-stone-500">
+            No tienes productos cargados en tu stock. Agrega el primero en el formulario de la izquierda.
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = PRODUCTS.map(prod => {
+        const available = prod.inStock !== false;
+        const thumb = prod.imageUrl
+          ? `<img src="${prod.imageUrl}" alt="${prod.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-14 h-14 rounded-xl object-cover border border-stone-200 shrink-0" /><div style="display:none" class="w-14 h-14 rounded-xl bg-amber-50 border border-amber-200 items-center justify-center text-2xl shrink-0">${prod.emoji || '📦'}</div>`
+          : `<div class="w-14 h-14 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-2xl shrink-0">${prod.emoji || '📦'}</div>`;
+
+        return `
+          <div class="bg-white rounded-2xl border ${available ? 'border-stone-200' : 'border-stone-200 opacity-65 bg-stone-50'} p-3.5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-start gap-3 min-w-0">
+              ${thumb}
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <h4 class="text-sm font-extrabold text-espresso truncate">${prod.name}</h4>
+                  <span class="px-2 py-0.5 rounded bg-bone border border-stone-200 text-[10px] font-bold text-stone-700">${prod.unitLabel}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${
+                    available ? 'bg-emerald-100 text-emerald-800' : 'bg-stone-200 text-stone-600'
+                  }">
+                    ${available ? 'En stock' : 'Agotado'}
+                  </span>
+                </div>
+                <p class="text-xs text-stone-500 line-clamp-2 mt-0.5">${prod.subtitle}</p>
+                <div class="flex flex-wrap items-center gap-2 mt-1.5 text-[11px]">
+                  <span class="font-extrabold text-amber-900 bg-amber-50 px-2 py-0.5 rounded border border-amber-200/80">
+                    Partner: ${formatCLP(prod.prices.partner)} + IVA
+                  </span>
+                  <span class="font-bold text-stone-700 bg-bone px-2 py-0.5 rounded border border-stone-200">
+                    Base: ${formatCLP(prod.prices.base)} + IVA
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Acciones de Stock, Editar y Quitar -->
+            <div class="flex items-center gap-1.5 self-end sm:self-center shrink-0">
+              <button
+                type="button"
+                onclick="toggleProviderProductStock('${prod.id}')"
+                class="px-2.5 py-1.5 rounded-xl border text-[11px] font-bold transition-all ${
+                  available
+                    ? 'bg-emerald-50 border-emerald-200 text-emerald-800 hover:bg-emerald-100'
+                    : 'bg-white border-stone-300 text-stone-700 hover:bg-stone-100'
+                }"
+              >
+                ${available ? 'Pausar' : 'Activar'}
+              </button>
+
+              <button
+                type="button"
+                onclick="editProviderProduct('${prod.id}')"
+                class="px-2.5 py-1.5 rounded-xl bg-bone hover:bg-stone-200 border border-stone-300 text-espresso text-[11px] font-bold transition-all"
+              >
+                Editar
+              </button>
+
+              <button
+                type="button"
+                onclick="deleteProviderProduct('${prod.id}')"
+                title="Quitar producto del stock"
+                class="px-2.5 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 text-[11px] font-bold transition-all"
+              >
+                Quitar
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
     // INICIALIZACIÓN
