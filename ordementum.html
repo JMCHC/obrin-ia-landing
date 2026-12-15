@@ -41,7 +41,6 @@
     .animate-slide-up {
       animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-    /* Estilo personalizado para checkbox grande de facturación */
     .invoice-checkbox {
       appearance: none;
       -webkit-appearance: none;
@@ -78,22 +77,22 @@
 <body class="bg-stone-200/90 text-espresso font-sans antialiased selection:bg-amber-200 selection:text-espresso">
 
   <!-- ===================================================================== -->
-  <!-- PANTALLA INICIAL: SELECCIÓN DE ROL (CLIENTE O PROVEEDOR)              -->
+  <!-- 0. PANTALLA INICIAL: SELECCIÓN DE ROL (CLIENTE O PROVEEDOR)           -->
   <!-- ===================================================================== -->
   <div id="role-gate-screen" class="min-h-screen bg-bone flex items-center justify-center p-4">
     <div class="w-full max-w-xl bg-white rounded-3xl border border-stone-200 shadow-xl p-6 sm:p-8 space-y-6">
       <div class="text-center space-y-2">
         <div class="w-12 h-12 rounded-2xl bg-espresso text-amber-300 flex items-center justify-center font-extrabold text-base mx-auto shadow-sm">
-          TC
+          TO
         </div>
         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-amber-100 text-amber-900">
-          TomaOrden B2B · Tostaduría Cordillera
+          TomaOrden B2B · Plataforma Mayorista
         </span>
         <h1 class="text-2xl sm:text-3xl font-extrabold text-espresso tracking-tight">
           ¿Cómo quieres ingresar?
         </h1>
         <p class="text-xs sm:text-sm text-stone-500 max-w-md mx-auto">
-          Selecciona tu perfil para acceder directamente a tu canal exclusivo de pedidos o al panel de operaciones.
+          Elige tu rol para seleccionar una cuenta existente o crear una nueva empresa en segundos.
         </p>
       </div>
 
@@ -101,7 +100,7 @@
         <!-- Opción 1: Cliente -->
         <button
           type="button"
-          onclick="enterAsRole('buyer')"
+          onclick="openAccountPicker('buyer')"
           class="group text-left bg-bone hover:bg-amber-50/80 border-2 border-stone-200 hover:border-amber-600 rounded-2xl p-5 transition-all shadow-sm hover:shadow-md flex flex-col justify-between gap-4 active:scale-[0.99]"
         >
           <div class="space-y-2.5">
@@ -113,12 +112,12 @@
             <div>
               <h2 class="text-base font-extrabold text-espresso group-hover:text-amber-900">Ingresar como Cliente</h2>
               <p class="text-xs text-stone-500 mt-1 leading-relaxed">
-                Accede al link exclusivo de chat directo con tu proveedor, revisa tus tarifas y haz o repite pedidos en segundos.
+                Selecciona tu local o registra tu comercio para pedir por chat directo a tus proveedores mayoristas.
               </p>
             </div>
           </div>
           <span class="inline-flex items-center gap-1 text-xs font-extrabold text-amber-800">
-            <span>Entrar al chat de pedidos</span>
+            <span>Elegir o crear cuenta cliente</span>
             <span>→</span>
           </span>
         </button>
@@ -126,7 +125,7 @@
         <!-- Opción 2: Proveedor -->
         <button
           type="button"
-          onclick="enterAsRole('supplier')"
+          onclick="openAccountPicker('supplier')"
           class="group text-left bg-bone hover:bg-stone-100 border-2 border-stone-200 hover:border-espresso rounded-2xl p-5 transition-all shadow-sm hover:shadow-md flex flex-col justify-between gap-4 active:scale-[0.99]"
         >
           <div class="space-y-2.5">
@@ -138,16 +137,412 @@
             <div>
               <h2 class="text-base font-extrabold text-espresso">Ingresar como Proveedor</h2>
               <p class="text-xs text-stone-500 mt-1 leading-relaxed">
-                Gestiona pedidos consolidados, marca facturas SII por producto, descarga la planilla Excel, chatea y administra tu stock.
+                Selecciona tu empresa proveedora o crea una nueva para gestionar catálogo, pedidos, facturas SII y Excel.
               </p>
             </div>
           </div>
           <span class="inline-flex items-center gap-1 text-xs font-extrabold text-espresso">
-            <span>Entrar al panel proveedor</span>
+            <span>Elegir o crear empresa proveedora</span>
             <span>→</span>
           </span>
         </button>
       </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 0.5 SELECTOR DE CUENTAS EXISTENTES O CREACIÓN DE NUEVA CUENTA         -->
+  <!-- ===================================================================== -->
+  <div id="account-picker-screen" class="hidden min-h-screen bg-bone flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl bg-white rounded-3xl border border-stone-200 shadow-xl p-6 sm:p-8 space-y-5">
+      <div class="flex items-start justify-between gap-3 border-b border-stone-100 pb-4">
+        <div>
+          <span id="picker-role-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-amber-100 text-amber-900">
+            Cuentas de Proveedor
+          </span>
+          <h1 id="picker-title" class="text-xl sm:text-2xl font-extrabold text-espresso mt-1">
+            Selecciona tu empresa proveedora
+          </h1>
+          <p id="picker-subtitle" class="text-xs sm:text-sm text-stone-500 mt-0.5">
+            Elige una cuenta registrada en la base de datos o crea una nueva.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onclick="backToRoleGateFromPicker()"
+          class="px-3 py-1.5 rounded-xl bg-bone hover:bg-stone-200 border border-stone-300 text-xs font-bold text-espresso shrink-0"
+        >
+          ← Volver
+        </button>
+      </div>
+
+      <!-- Botón destacado para crear nueva cuenta -->
+      <button
+        type="button"
+        id="btn-open-create-account"
+        onclick="openCreateAccountModal()"
+        class="w-full py-3.5 px-4 rounded-2xl bg-amber-700 hover:bg-amber-800 active:scale-[0.99] text-white font-extrabold text-xs sm:text-sm shadow-md transition-all flex items-center justify-between"
+      >
+        <span id="btn-create-account-label" class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-lg bg-white/20 flex items-center justify-center font-extrabold text-base">+</span>
+          <span>Crear nueva empresa proveedora</span>
+        </span>
+        <span class="text-xs font-bold bg-amber-900/60 px-2.5 py-1 rounded-lg text-amber-100">
+          Registrar →
+        </span>
+      </button>
+
+      <!-- Listado de cuentas existentes -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between px-1">
+          <span id="picker-list-header" class="text-xs font-extrabold uppercase tracking-wider text-stone-500">
+            Cuentas registradas
+          </span>
+          <span id="picker-count-badge" class="text-[11px] font-bold text-stone-500">0 disponibles</span>
+        </div>
+
+        <div id="picker-accounts-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[52vh] overflow-y-auto pr-0.5">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: CREAR NUEVO PROVEEDOR                                          -->
+  <!-- ===================================================================== -->
+  <div id="create-supplier-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-bone w-full max-w-xl rounded-3xl shadow-2xl border border-stone-300 max-h-[92vh] flex flex-col overflow-hidden animate-slide-up">
+      <div class="bg-espresso text-white px-5 py-4 flex items-center justify-between shrink-0">
+        <div>
+          <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 text-[10px] font-bold uppercase tracking-wider">
+            Alta de Empresa Proveedora
+          </span>
+          <h2 class="text-base sm:text-lg font-extrabold mt-0.5">Crear Cuenta de Proveedor</h2>
+        </div>
+        <button
+          type="button"
+          onclick="closeCreateAccountModals()"
+          class="w-9 h-9 rounded-full bg-stone-800 hover:bg-stone-700 text-stone-200 flex items-center justify-center font-bold"
+        >
+          ✕
+        </button>
+      </div>
+
+      <form onsubmit="submitNewSupplier(event)" class="flex-1 overflow-y-auto p-5 space-y-3.5">
+        <!-- Logo / Imagen de empresa -->
+        <div class="bg-white border border-stone-200 rounded-2xl p-3.5">
+          <label class="block text-xs font-extrabold text-espresso mb-2">Logo o imagen de la empresa</label>
+          <div class="flex items-center gap-3">
+            <div id="new-sup-logo-preview" class="w-16 h-16 rounded-2xl bg-espresso text-amber-300 border border-stone-300 flex items-center justify-center overflow-hidden shrink-0 font-extrabold text-lg shadow-sm">
+              PR
+            </div>
+            <div class="flex-1 min-w-0 space-y-1.5">
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-espresso hover:bg-stone-800 text-white text-[11px] font-bold cursor-pointer transition-all">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <span>Subir logo</span>
+                <input type="file" accept="image/*" onchange="handleEntityLogoUpload(event, 'supplier')" class="hidden" />
+              </label>
+              <input
+                id="new-sup-logo-url"
+                type="text"
+                oninput="handleEntityLogoUrl(this.value, 'supplier')"
+                placeholder="O pega URL del logo (https://...)"
+                class="w-full bg-bone border border-stone-300 rounded-lg px-2.5 py-1.5 text-[11px] text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold text-stone-700 mb-1">Nombre de la empresa *</label>
+            <input
+              id="new-sup-name"
+              type="text"
+              required
+              oninput="updateSupplierInitialsPreview(this.value)"
+              placeholder="Ej: Panadería Artesanal Sur"
+              class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+            />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-stone-700 mb-1">RUT empresa (para facturas SII)</label>
+            <input
+              id="new-sup-rut"
+              type="text"
+              placeholder="Ej: 77.123.456-7"
+              class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold text-stone-700 mb-1">¿Qué vende o a qué área pertenece? *</label>
+          <input
+            id="new-sup-category"
+            type="text"
+            required
+            placeholder="Ej: Panadería y Bollería Mayorista / Tostaduría / Lácteos / Abarrotes"
+            class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label class="block text-[11px] font-bold text-stone-700 mb-1">Dirección comercial / planta *</label>
+            <input
+              id="new-sup-address"
+              type="text"
+              required
+              placeholder="Ej: Av. Santa Rosa 2450, Bodega 3"
+              class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+            />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-stone-700 mb-1">Comuna *</label>
+            <input
+              id="new-sup-commune"
+              type="text"
+              required
+              placeholder="Ej: Santiago"
+              class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold text-stone-700 mb-1">Correo de pedidos *</label>
+            <input
+              id="new-sup-email"
+              type="email"
+              required
+              placeholder="ventas@empresa.cl"
+              class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+            />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-stone-700 mb-1">Teléfono / WhatsApp *</label>
+            <input
+              id="new-sup-phone"
+              type="tel"
+              required
+              placeholder="+56 9 8765 4321"
+              class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+            />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-stone-700 mb-1">Hora corte despacho</label>
+            <input
+              id="new-sup-cutoff"
+              type="time"
+              value="18:00"
+              class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+            />
+          </div>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2">
+          <button
+            type="button"
+            onclick="closeCreateAccountModals()"
+            class="px-4 py-2.5 rounded-xl bg-white border border-stone-300 text-xs font-bold text-stone-700 hover:bg-stone-100"
+          >
+            Cancelar
+          </button>
+          <button
+            type="submit"
+            id="btn-save-new-supplier"
+            class="px-5 py-2.5 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-xs font-extrabold shadow-sm"
+          >
+            Crear Empresa y Entrar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: CREAR NUEVO CLIENTE                                            -->
+  <!-- ===================================================================== -->
+  <div id="create-client-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-bone w-full max-w-xl rounded-3xl shadow-2xl border border-stone-300 max-h-[92vh] flex flex-col overflow-hidden animate-slide-up">
+      <div class="bg-espresso text-white px-5 py-4 flex items-center justify-between shrink-0">
+        <div>
+          <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold uppercase tracking-wider">
+            Alta de Local / Cliente
+          </span>
+          <h2 class="text-base sm:text-lg font-extrabold mt-0.5">Crear Cuenta de Cliente</h2>
+        </div>
+        <button
+          type="button"
+          onclick="closeCreateAccountModals()"
+          class="w-9 h-9 rounded-full bg-stone-800 hover:bg-stone-700 text-stone-200 flex items-center justify-center font-bold"
+        >
+          ✕
+        </button>
+      </div>
+
+      <form onsubmit="submitNewClient(event)" class="flex-1 overflow-y-auto p-5 space-y-3.5">
+        <!-- Logo / Imagen del local -->
+        <div class="bg-white border border-stone-200 rounded-2xl p-3.5">
+          <label class="block text-xs font-extrabold text-espresso mb-2">Logo o foto del local</label>
+          <div class="flex items-center gap-3">
+            <div id="new-cli-logo-preview" class="w-16 h-16 rounded-2xl bg-amber-100 text-amber-900 border border-amber-300 flex items-center justify-center overflow-hidden shrink-0 font-extrabold text-lg shadow-sm">
+              CL
+            </div>
+            <div class="flex-1 min-w-0 space-y-1.5">
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-espresso hover:bg-stone-800 text-white text-[11px] font-bold cursor-pointer transition-all">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <span>Subir logo</span>
+                <input type="file" accept="image/*" onchange="handleEntityLogoUpload(event, 'client')" class="hidden" />
+              </label>
+              <input
+                id="new-cli-logo-url"
+                type="text"
+                oninput="handleEntityLogoUrl(this.value, 'client')"
+                placeholder="O pega URL del logo (https://...)"
+                class="w-full bg-bone border border-stone-300 rounded-lg px-2.5 py-1.5 text-[11px] text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold text-stone-700 mb-1">Nombre empresa / local *</label>
+            <input
+              id="new-cli-name"
+              type="text"
+              required
+              oninput="updateClientInitialsPreview(this.value)"
+              placeholder="Ej: Café Altura Vitacura"
+              class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+            />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-stone-700 mb-1">RUT empresa (para facturación SII)</label>
+            <input
+              id="new-cli-rut"
+              type="text"
+              placeholder="Ej: 76.543.210-9"
+              class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold text-stone-700 mb-1">Rubro / ¿Qué vende o área? *</label>
+            <input
+              id="new-cli-category"
+              type="text"
+              required
+              placeholder="Ej: Cafetería / Restaurante / Minimarket"
+              class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+            />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-stone-700 mb-1">Persona encargada / contacto *</label>
+            <input
+              id="new-cli-contact"
+              type="text"
+              required
+              placeholder="Ej: Sofía Méndez"
+              class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold text-stone-700 mb-1">Correo electrónico *</label>
+            <input
+              id="new-cli-email"
+              type="email"
+              required
+              placeholder="compras@tulocal.cl"
+              class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+            />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-stone-700 mb-1">Número de teléfono / WhatsApp *</label>
+            <input
+              id="new-cli-phone"
+              type="tel"
+              required
+              placeholder="+56 9 9123 4567"
+              class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label class="block text-[11px] font-bold text-stone-700 mb-1">Dirección de despacho *</label>
+            <input
+              id="new-cli-address"
+              type="text"
+              required
+              placeholder="Ej: Av. Vitacura 4320, Local 2"
+              class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+            />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-stone-700 mb-1">Comuna *</label>
+            <input
+              id="new-cli-commune"
+              type="text"
+              required
+              placeholder="Ej: Vitacura"
+              class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-amber-50/70 border border-amber-200/80 rounded-2xl p-3">
+          <div>
+            <label class="block text-[11px] font-extrabold text-amber-950 mb-1">Proveedor inicial *</label>
+            <select
+              id="new-cli-supplier"
+              class="w-full bg-white border border-amber-300 rounded-xl px-3 py-2 text-xs font-bold text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+            >
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-extrabold text-stone-800 mb-1">Lista de precios asignada</label>
+            <select
+              id="new-cli-pricelist"
+              class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs font-bold text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+            >
+              <option value="base">Lista Base</option>
+              <option value="partner">Lista Partner (Descuento)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2">
+          <button
+            type="button"
+            onclick="closeCreateAccountModals()"
+            class="px-4 py-2.5 rounded-xl bg-white border border-stone-300 text-xs font-bold text-stone-700 hover:bg-stone-100"
+          >
+            Cancelar
+          </button>
+          <button
+            type="submit"
+            id="btn-save-new-client"
+            class="px-5 py-2.5 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-xs font-extrabold shadow-sm"
+          >
+            Crear Local y Entrar al Chat
+          </button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -169,7 +564,7 @@
           onclick="returnToRoleGate()"
           class="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 border border-stone-700 text-xs font-bold text-stone-200 hover:text-white transition-all"
         >
-          Cambiar rol
+          Cambiar cuenta / rol
         </button>
 
         <!-- BOTÓN CIRCULAR SESIÓN DEL PROVEEDOR EN ESQUINA SUPERIOR DERECHA (SOLO PROVEEDOR) -->
@@ -178,9 +573,9 @@
           onclick="openProviderSessionModal()"
           title="Sesión Proveedor · Catálogo y Stock"
           aria-label="Sesión Proveedor · Catálogo y Stock"
-          class="hidden relative w-10 h-10 rounded-full bg-amber-600 hover:bg-amber-500 active:scale-95 text-white ring-2 ring-stone-700 hover:ring-amber-400/80 text-xs font-extrabold transition-all flex items-center justify-center shrink-0 shadow-md"
+          class="hidden relative w-10 h-10 rounded-full bg-amber-600 hover:bg-amber-500 active:scale-95 text-white ring-2 ring-stone-700 hover:ring-amber-400/80 text-xs font-extrabold transition-all flex items-center justify-center shrink-0 shadow-md overflow-hidden"
         >
-          <span>TC</span>
+          <span id="top-provider-avatar-content">TC</span>
           <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-500 ring-2 ring-espresso" title="Sesión activa"></span>
         </button>
       </div>
@@ -220,27 +615,26 @@
 
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-10 h-10 rounded-full bg-espresso text-amber-300 flex items-center justify-center font-extrabold text-sm shrink-0 shadow-sm">
+            <div id="buyer-supplier-avatar" class="w-10 h-10 rounded-full bg-espresso text-amber-300 flex items-center justify-center font-extrabold text-sm shrink-0 shadow-sm overflow-hidden">
               TC
             </div>
             <div class="min-w-0">
               <div class="flex items-center gap-1.5">
-                <h1 class="text-sm font-extrabold text-espresso truncate">Tostaduría Cordillera</h1>
+                <h1 id="buyer-supplier-name" class="text-sm font-extrabold text-espresso truncate">Tostaduría Cordillera</h1>
                 <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0" title="En línea"></span>
               </div>
-              <p class="text-[11px] text-stone-500 truncate">Canal directo · Corte despacho 18:00 hrs</p>
+              <p id="buyer-supplier-meta" class="text-[11px] text-stone-500 truncate">Canal directo · Corte despacho 18:00 hrs</p>
             </div>
           </div>
 
+          <!-- Selector de Proveedor para el cliente -->
           <div class="shrink-0">
             <select
-              id="buyer-client-selector"
-              onchange="selectBuyerClient(this.value)"
-              aria-label="Cambiar local cliente"
-              class="text-xs font-bold bg-amber-50 text-amber-950 border border-amber-300 rounded-xl px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-amber-600 cursor-pointer max-w-[185px]"
+              id="buyer-supplier-selector"
+              onchange="selectBuyerSupplier(this.value)"
+              aria-label="Cambiar proveedor"
+              class="text-xs font-bold bg-amber-50 text-amber-950 border border-amber-300 rounded-xl px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-amber-600 cursor-pointer max-w-[175px]"
             >
-              <option value="cafe-borra">Café La Borra · Partner</option>
-              <option value="cafe-grano">Cafetería El Grano · Base</option>
             </select>
           </div>
         </div>
@@ -271,7 +665,7 @@
           <input
             id="buyer-chat-input"
             type="text"
-            placeholder="Escribe un mensaje a Tostaduría Cordillera..."
+            placeholder="Escribe un mensaje a tu proveedor..."
             class="flex-1 bg-bone border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm text-espresso placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-600"
           />
           <button
@@ -395,10 +789,10 @@
           <div>
             <div class="flex flex-wrap items-center gap-2">
               <span class="px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-900 text-xs font-bold">Panel Operativo Proveedor</span>
-              <span class="text-xs text-stone-500">Enlace público base: <code class="font-mono text-espresso font-semibold">tomaorden.cl/cordillera/...</code></span>
+              <span class="text-xs text-stone-500">Enlace público base: <code id="supplier-base-slug" class="font-mono text-espresso font-semibold">tomaorden.cl/cordillera/...</code></span>
             </div>
-            <h1 class="text-xl sm:text-2xl font-extrabold text-espresso mt-1">Tostaduría Cordillera</h1>
-            <p class="text-xs sm:text-sm text-stone-500">
+            <h1 id="supplier-header-name" class="text-xl sm:text-2xl font-extrabold text-espresso mt-1">Tostaduría Cordillera</h1>
+            <p id="supplier-header-subtitle" class="text-xs sm:text-sm text-stone-500">
               Control de producción diaria, chequeo de facturas emitidas en el SII y planilla automática lista para Excel.
             </p>
           </div>
@@ -409,7 +803,7 @@
               <span id="kpi-orders" class="text-lg font-extrabold text-espresso">0</span>
             </div>
             <div class="bg-bone border border-stone-200/90 rounded-xl px-3 py-2">
-              <span class="text-[11px] text-stone-500 block">Café a Tostar</span>
+              <span class="text-[11px] text-stone-500 block">Volumen / Peso</span>
               <span id="kpi-kg" class="text-lg font-extrabold text-amber-800">0 kg</span>
             </div>
             <div class="bg-bone border border-stone-200/90 rounded-xl px-3 py-2">
@@ -457,7 +851,7 @@
               <h2 class="text-base font-extrabold text-espresso">🔥 Consolidado de Producción del Día</h2>
               <p class="text-xs text-stone-500">Suma automática de kilos y unidades a preparar según los pedidos activos.</p>
             </div>
-            <span class="text-xs font-bold px-3 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200 self-start sm:self-auto">
+            <span id="supplier-dispatch-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200 self-start sm:self-auto">
               Despacho: Mañana AM
             </span>
           </div>
@@ -583,7 +977,7 @@
     <div class="bg-white w-full max-w-xl rounded-3xl shadow-2xl overflow-hidden animate-slide-up">
       <div class="px-5 py-4 border-b border-stone-200 flex items-center justify-between">
         <div>
-          <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 text-[10px] font-extrabold uppercase">Automatización Cierre 18:00 hrs</span>
+          <span id="auto-dispatch-cutoff-badge" class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 text-[10px] font-extrabold uppercase">Automatización Cierre 18:00 hrs</span>
           <h3 class="text-base font-extrabold text-espresso mt-1">Envío Automático al Proveedor (Correo + WhatsApp)</h3>
         </div>
         <button onclick="closeAutoDispatchPreview()" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold">✕</button>
@@ -591,12 +985,12 @@
 
       <div class="p-5 space-y-3 max-h-[75vh] overflow-y-auto">
         <p class="text-xs text-stone-600">
-          Así recibe <strong>Tostaduría Cordillera</strong> todos los días su resumen consolidado y el archivo Excel adjunto sin tener que digitar nada:
+          Así recibe <strong id="auto-dispatch-supplier-name">Tostaduría Cordillera</strong> todos los días su resumen consolidado y el archivo Excel adjunto sin tener que digitar nada:
         </p>
 
         <div class="bg-bone border border-stone-200 rounded-2xl p-4 space-y-2 text-xs">
-          <div class="flex justify-between text-stone-500 border-b border-stone-200 pb-2">
-            <span><strong>Para:</strong> ventas@tostaduriacordillera.cl · WhatsApp +56 9 8765 4321</span>
+          <div class="flex flex-wrap justify-between gap-2 text-stone-500 border-b border-stone-200 pb-2">
+            <span id="auto-dispatch-recipient"><strong>Para:</strong> ventas@tostaduriacordillera.cl · WhatsApp +56 9 8765 4321</span>
             <span><strong>Adjunto:</strong> planilla_pedidos.csv</span>
           </div>
           <pre id="auto-dispatch-preview-text" class="whitespace-pre-wrap font-sans text-stone-800 leading-relaxed pt-1"></pre>
@@ -628,7 +1022,7 @@
 
       <div class="bg-espresso text-white px-5 py-4 flex items-center justify-between gap-3 shrink-0">
         <div class="flex items-center gap-3 min-w-0">
-          <div class="w-10 h-10 rounded-2xl bg-amber-600 text-white flex items-center justify-center font-extrabold text-sm shrink-0 shadow">
+          <div id="modal-provider-avatar" class="w-10 h-10 rounded-2xl bg-amber-600 text-white flex items-center justify-center font-extrabold text-sm shrink-0 shadow overflow-hidden">
             TC
           </div>
           <div class="min-w-0">
@@ -636,9 +1030,9 @@
               <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold uppercase tracking-wider">
                 Sesión Activa
               </span>
-              <span class="text-xs text-stone-400 truncate">ventas@tostaduriacordillera.cl</span>
+              <span id="modal-provider-email" class="text-xs text-stone-400 truncate">ventas@tostaduriacordillera.cl</span>
             </div>
-            <h2 class="text-base sm:text-lg font-extrabold truncate">Sesión del Proveedor: Gestión de Stock y Catálogo</h2>
+            <h2 id="modal-provider-title" class="text-base sm:text-lg font-extrabold truncate">Sesión del Proveedor: Gestión de Stock y Catálogo</h2>
           </div>
         </div>
 
@@ -675,7 +1069,7 @@
               <label class="block text-xs font-extrabold text-espresso mb-2">Foto del producto</label>
               <div class="flex items-center gap-3">
                 <div id="prod-photo-preview" class="w-16 h-16 rounded-xl bg-white border border-stone-300 flex items-center justify-center overflow-hidden shrink-0 text-2xl shadow-sm">
-                  ☕
+                  📦
                 </div>
                 <div class="flex-1 min-w-0 space-y-1.5">
                   <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-espresso hover:bg-stone-800 text-white text-[11px] font-bold cursor-pointer transition-all">
@@ -703,7 +1097,7 @@
                   id="prod-form-name"
                   type="text"
                   required
-                  placeholder="Ej: Etiopía Sidamo Natural"
+                  placeholder="Ej: Etiopía Sidamo / Pan Masa Madre"
                   class="w-full bg-bone border border-stone-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
                 />
               </div>
@@ -713,7 +1107,7 @@
                   id="prod-form-unit"
                   type="text"
                   required
-                  placeholder="Ej: Bolsa 1 kg"
+                  placeholder="Ej: Bolsa 1 kg / Caja 10 un."
                   class="w-full bg-bone border border-stone-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
                 />
               </div>
@@ -721,15 +1115,23 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
-                <label class="block text-[11px] font-bold text-stone-700 mb-1">Categoría</label>
-                <select
+                <label class="block text-[11px] font-bold text-stone-700 mb-1">Categoría *</label>
+                <input
                   id="prod-form-category"
+                  type="text"
+                  list="product-categories-datalist"
+                  required
+                  value="Café en Grano/Molido"
+                  placeholder="Ej: Panadería / Lácteos"
                   class="w-full bg-bone border border-stone-300 rounded-xl px-3 py-2 text-xs font-semibold text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
-                >
-                  <option value="Café en Grano/Molido">Café en Grano/Molido</option>
-                  <option value="Barra y Leches">Barra y Leches</option>
-                  <option value="Accesorios">Accesorios</option>
-                </select>
+                />
+                <datalist id="product-categories-datalist">
+                  <option value="Café en Grano/Molido"></option>
+                  <option value="Barra y Leches"></option>
+                  <option value="Accesorios"></option>
+                  <option value="Panadería y Pastelería"></option>
+                  <option value="Abarrotes e Insumos"></option>
+                </datalist>
               </div>
               <div>
                 <label class="block text-[11px] font-bold text-stone-700 mb-1">Peso por unidad (kg, opcional)</label>
@@ -745,7 +1147,7 @@
             </div>
 
             <div>
-              <label class="block text-[11px] font-bold text-stone-700 mb-1">Descripción (notas de cata o detalles) *</label>
+              <label class="block text-[11px] font-bold text-stone-700 mb-1">Descripción (características o detalles) *</label>
               <textarea
                 id="prod-form-desc"
                 rows="2"
@@ -760,7 +1162,7 @@
               <input
                 id="prod-form-variants"
                 type="text"
-                value="Grano Entero, Molido Espresso, Molido Filtrado"
+                value="Estándar"
                 placeholder="Ej: Grano Entero, Molido Espresso"
                 class="w-full bg-bone border border-stone-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
               />
@@ -830,19 +1232,18 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- LÓGICA CONECTADA A CLOUDFLARE D1 (VIA WORKER API)                     -->
+  <!-- LÓGICA MULTI-PROVEEDOR Y MULTI-CLIENTE CONECTADA A CLOUDFLARE D1      -->
   <!-- ===================================================================== -->
   <script>
     const API_BASE_URL = 'https://tomaorden-api.christensenjosemanuel.workers.dev';
-    const SUPPLIER_ID = 'sup-cordillera';
 
     function isApiConfigured() {
       return API_BASE_URL && API_BASE_URL.startsWith('http');
     }
 
-    async function apiGetState() {
-      const res = await fetch(`${API_BASE_URL}/api/state?supplierId=${encodeURIComponent(SUPPLIER_ID)}`);
-      if (!res.ok) throw new Error('Error al leer base de datos');
+    async function apiGet(endpoint) {
+      const res = await fetch(`${API_BASE_URL}${endpoint}`);
+      if (!res.ok) throw new Error('Error de red al consultar D1');
       return res.json();
     }
 
@@ -859,78 +1260,27 @@
       return data;
     }
 
-    // DATOS DE RESPALDO EN MEMORIA
-    let PRODUCTS = [
+    // DIRECTORIO GLOBAL DE PROVEEDORES Y CLIENTES
+    let ALL_SUPPLIERS = [
       {
-        id: 'prod-1',
-        name: 'Blend Cordillera House',
-        subtitle: 'Chocolate bitter, avellana tostada y panela · Bolsa 1 kg',
-        category: 'Café en Grano/Molido',
-        unitLabel: 'Bolsa 1 kg',
-        kgWeight: 1,
-        emoji: '☕',
-        imageUrl: '',
-        inStock: true,
-        variants: ['Grano Entero', 'Molido Espresso', 'Molido Filtrado'],
-        prices: { partner: 16900, base: 18900 }
-      },
-      {
-        id: 'prod-2',
-        name: 'Colombia Huila Lavado',
-        subtitle: 'Acidez cítrica brillante, caramelo y frutos rojos · Bolsa 1 kg',
-        category: 'Café en Grano/Molido',
-        unitLabel: 'Bolsa 1 kg',
-        kgWeight: 1,
-        emoji: '🫘',
-        imageUrl: '',
-        inStock: true,
-        variants: ['Grano Entero', 'Molido Espresso', 'Molido Filtrado'],
-        prices: { partner: 19500, base: 21500 }
-      },
-      {
-        id: 'prod-3',
-        name: 'Brasil Cerrado Natural',
-        subtitle: 'Cuerpo sedoso, cacao dulce y baja acidez · Bolsa 1 kg',
-        category: 'Café en Grano/Molido',
-        unitLabel: 'Bolsa 1 kg',
-        kgWeight: 1,
-        emoji: '🔥',
-        imageUrl: '',
-        inStock: true,
-        variants: ['Grano Entero', 'Molido Espresso'],
-        prices: { partner: 15800, base: 17500 }
-      },
-      {
-        id: 'prod-4',
-        name: 'Bebida Avena Barista (Caja 12x1L)',
-        subtitle: 'Especial para arte latte y microespuma estable',
-        category: 'Barra y Leches',
-        unitLabel: 'Caja 12 un.',
-        kgWeight: 0,
-        emoji: '🥛',
-        imageUrl: '',
-        inStock: true,
-        variants: ['Caja Estándar'],
-        prices: { partner: 23880, base: 26400 }
-      },
-      {
-        id: 'prod-5',
-        name: 'Filtros Papel V60-02 (Pack 100)',
-        subtitle: 'Papel japonés blanqueado sin sabor residual',
-        category: 'Accesorios',
-        unitLabel: 'Pack 100 un.',
-        kgWeight: 0,
-        emoji: '📐',
-        imageUrl: '',
-        inStock: true,
-        variants: ['Pack 100 un.'],
-        prices: { partner: 6500, base: 7400 }
+        id: 'sup-cordillera',
+        name: 'Tostaduría Cordillera',
+        slug: 'cordillera',
+        email: 'ventas@tostaduriacordillera.cl',
+        whatsappPhone: '+56987654321',
+        cutOffHour: '18:00',
+        rut: '77.452.890-4',
+        category: 'Tostaduría de Café y Barra',
+        address: 'Av. Italia 1420',
+        commune: 'Providencia',
+        logoUrl: ''
       }
     ];
 
-    let CLIENTS = {
-      'cafe-borra': {
+    let ALL_CLIENTS_LIST = [
+      {
         id: 'cafe-borra',
+        supplierId: 'sup-cordillera',
         name: 'Café La Borra',
         commune: 'Providencia',
         address: 'Av. Nueva Providencia 2145, Local 4',
@@ -938,14 +1288,20 @@
         priceList: 'partner',
         priceListLabel: 'Lista Partner',
         slug: 'tomaorden.cl/cordillera/cafe-borra',
+        rut: '76.891.234-5',
+        category: 'Cafetería de Especialidad',
+        email: 'pedidos@cafelaborra.cl',
+        phone: '+56991234567',
+        logoUrl: '',
         lastOrderItems: [
           { productId: 'prod-1', variant: 'Grano Entero', qty: 4 },
           { productId: 'prod-2', variant: 'Molido Espresso', qty: 2 },
           { productId: 'prod-4', variant: 'Caja Estándar', qty: 1 }
         ]
       },
-      'cafe-grano': {
+      {
         id: 'cafe-grano',
+        supplierId: 'sup-cordillera',
         name: 'Cafetería El Grano',
         commune: 'Ñuñoa',
         address: 'Av. Irarrázaval 3420, Plaza Ñuñoa',
@@ -953,80 +1309,48 @@
         priceList: 'base',
         priceListLabel: 'Lista Base',
         slug: 'tomaorden.cl/cordillera/cafe-grano',
+        rut: '77.120.456-8',
+        category: 'Cafetería y Pastelería',
+        email: 'contacto@cafeteriaelgrano.cl',
+        phone: '+56997654321',
+        logoUrl: '',
         lastOrderItems: [
           { productId: 'prod-1', variant: 'Grano Entero', qty: 3 },
           { productId: 'prod-3', variant: 'Molido Espresso', qty: 2 }
         ]
       }
-    };
+    ];
 
+    let PRODUCTS = [];
+    let CLIENTS = {};
     let orders = [];
-    let chatThreads = { 'cafe-borra': [], 'cafe-grano': [] };
+    let chatThreads = {};
 
     let state = {
       role: null,
+      pickerRole: null,
+      activeSupplierId: 'sup-cordillera',
       activeBuyerId: 'cafe-borra',
       supplierTab: 'orders',
       supplierChatClientId: 'cafe-borra',
       drawerCategory: 'Todos',
       selectedVariants: {},
       cart: {},
-      nextOrderSeq: 1043,
-      nextLineSeq: 200,
-      unreadForBuyer: 0,
       unreadForSupplier: 0
     };
 
-    PRODUCTS.forEach(p => {
-      state.selectedVariants[p.id] = p.variants[0];
-    });
+    function getInitials(name) {
+      const parts = String(name || 'TO').trim().split(/\s+/);
+      if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+      return String(name || 'TO').slice(0, 2).toUpperCase();
+    }
 
-    // SINCRONIZAR CON CLOUDFLARE D1
-    async function syncFromCloudflareD1(silent = false) {
-      if (!isApiConfigured()) {
-        document.getElementById('db-sync-badge').textContent = 'Modo Local';
-        return;
-      }
+    function getActiveSupplier() {
+      return ALL_SUPPLIERS.find(s => s.id === state.activeSupplierId) || ALL_SUPPLIERS[0];
+    }
 
-      try {
-        const data = await apiGetState();
-        if (data.clients && Object.keys(data.clients).length > 0) {
-          CLIENTS = data.clients;
-        }
-        if (Array.isArray(data.products)) {
-          PRODUCTS = data.products;
-          PRODUCTS.forEach(p => {
-            if (!state.selectedVariants[p.id] || !p.variants.includes(state.selectedVariants[p.id])) {
-              state.selectedVariants[p.id] = p.variants[0];
-            }
-          });
-        }
-        if (Array.isArray(data.orders)) {
-          orders = data.orders;
-        }
-        if (data.chatThreads) {
-          chatThreads = data.chatThreads;
-        }
-
-        const badge = document.getElementById('db-sync-badge');
-        badge.textContent = 'D1 Conectado';
-        badge.className = 'inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 shrink-0';
-
-        if (state.role === 'buyer') {
-          renderBuyerChatThread();
-          if (!document.getElementById('order-drawer-backdrop').classList.contains('hidden')) {
-            renderDrawerCatalog();
-            updateDrawerTotals();
-          }
-        } else if (state.role === 'supplier') {
-          renderSupplierView();
-          if (!document.getElementById('provider-session-modal').classList.contains('hidden')) {
-            renderProviderStockList();
-          }
-        }
-      } catch (err) {
-        if (!silent) showToast('⚠️ No se pudo conectar con Cloudflare D1');
-      }
+    function getActiveClient() {
+      return CLIENTS[state.activeBuyerId] || ALL_CLIENTS_LIST.find(c => c.id === state.activeBuyerId) || Object.values(CLIENTS)[0];
     }
 
     function formatCLP(num) {
@@ -1076,12 +1400,212 @@
     }
 
     // =====================================================================
-    // ENTRADA INICIAL Y CAMBIO DE ROL
+    // CARGA DE CUENTAS Y SINCRONIZACIÓN CON CLOUDFLARE D1
     // =====================================================================
-    async function enterAsRole(role) {
+    async function loadAccountsFromD1() {
+      if (!isApiConfigured()) return;
+      try {
+        const data = await apiGet('/api/accounts');
+        if (Array.isArray(data.suppliers) && data.suppliers.length > 0) {
+          ALL_SUPPLIERS = data.suppliers;
+        }
+        if (Array.isArray(data.clients) && data.clients.length > 0) {
+          ALL_CLIENTS_LIST = data.clients;
+          const map = {};
+          data.clients.forEach(c => { map[c.id] = c; });
+          CLIENTS = map;
+        }
+      } catch (err) {
+        console.warn('No se pudieron cargar cuentas desde D1:', err);
+      }
+    }
+
+    async function syncFromCloudflareD1(silent = false) {
+      if (!isApiConfigured()) {
+        document.getElementById('db-sync-badge').textContent = 'Modo Local';
+        return;
+      }
+
+      try {
+        const data = await apiGet(`/api/state?supplierId=${encodeURIComponent(state.activeSupplierId)}`);
+        if (Array.isArray(data.suppliers) && data.suppliers.length > 0) {
+          ALL_SUPPLIERS = data.suppliers;
+        }
+        if (data.clients && Object.keys(data.clients).length > 0) {
+          CLIENTS = data.clients;
+          ALL_CLIENTS_LIST = Object.values(data.clients);
+        }
+        if (Array.isArray(data.products)) {
+          PRODUCTS = data.products;
+          PRODUCTS.forEach(p => {
+            if (!state.selectedVariants[p.id] || !p.variants.includes(state.selectedVariants[p.id])) {
+              state.selectedVariants[p.id] = p.variants[0];
+            }
+          });
+        }
+        if (Array.isArray(data.orders)) {
+          orders = data.orders;
+        }
+        if (data.chatThreads) {
+          chatThreads = data.chatThreads;
+        }
+
+        const badge = document.getElementById('db-sync-badge');
+        badge.textContent = 'D1 Conectado';
+        badge.className = 'inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 shrink-0';
+
+        if (state.role === 'buyer') {
+          renderBuyerView();
+          if (!document.getElementById('order-drawer-backdrop').classList.contains('hidden')) {
+            renderDrawerCatalog();
+            updateDrawerTotals();
+          }
+        } else if (state.role === 'supplier') {
+          renderSupplierView();
+          if (!document.getElementById('provider-session-modal').classList.contains('hidden')) {
+            renderProviderStockList();
+          }
+        }
+      } catch (err) {
+        if (!silent) showToast('⚠️ No se pudo conectar con Cloudflare D1');
+      }
+    }
+
+    // =====================================================================
+    // SELECTOR DE ROL Y CUENTAS EXISTENTES / CREAR NUEVA
+    // =====================================================================
+    async function openAccountPicker(role) {
+      state.pickerRole = role;
       document.getElementById('role-gate-screen').classList.add('hidden');
+      document.getElementById('account-picker-screen').classList.remove('hidden');
+
+      const badge = document.getElementById('picker-role-badge');
+      const title = document.getElementById('picker-title');
+      const subtitle = document.getElementById('picker-subtitle');
+      const btnLabel = document.getElementById('btn-create-account-label');
+      const listHeader = document.getElementById('picker-list-header');
+
+      if (role === 'supplier') {
+        badge.textContent = 'Perfil Proveedor';
+        badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-amber-100 text-amber-900';
+        title.textContent = 'Selecciona tu empresa proveedora';
+        subtitle.textContent = 'Ingresa a una empresa existente para gestionar stock y pedidos o crea una nueva.';
+        btnLabel.innerHTML = '<span class="w-6 h-6 rounded-lg bg-white/20 flex items-center justify-center font-extrabold text-base">+</span><span>Crear nueva empresa proveedora</span>';
+        listHeader.textContent = 'Empresas proveedoras registradas';
+      } else {
+        badge.textContent = 'Perfil Cliente';
+        badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-900';
+        title.textContent = 'Selecciona tu local o empresa cliente';
+        subtitle.textContent = 'Elige tu cuenta para abrir el canal directo con proveedores o registra un local nuevo.';
+        btnLabel.innerHTML = '<span class="w-6 h-6 rounded-lg bg-white/20 flex items-center justify-center font-extrabold text-base">+</span><span>Crear nueva cuenta de cliente</span>';
+        listHeader.textContent = 'Locales y clientes registrados';
+      }
+
+      renderAccountPickerList();
+      await loadAccountsFromD1();
+      renderAccountPickerList();
+    }
+
+    function backToRoleGateFromPicker() {
+      state.pickerRole = null;
+      document.getElementById('account-picker-screen').classList.add('hidden');
+      document.getElementById('role-gate-screen').classList.remove('hidden');
+    }
+
+    function renderAccountPickerList() {
+      const listEl = document.getElementById('picker-accounts-list');
+      const countBadge = document.getElementById('picker-count-badge');
+
+      if (state.pickerRole === 'supplier') {
+        countBadge.textContent = `${ALL_SUPPLIERS.length} ${ALL_SUPPLIERS.length === 1 ? 'empresa' : 'empresas'}`;
+        listEl.innerHTML = ALL_SUPPLIERS.map(sup => {
+          const initials = getInitials(sup.name);
+          const avatar = sup.logoUrl
+            ? `<img src="${sup.logoUrl}" alt="${sup.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-12 h-12 rounded-2xl object-cover border border-stone-200 shrink-0" /><div style="display:none" class="w-12 h-12 rounded-2xl bg-espresso text-amber-300 items-center justify-center font-extrabold text-sm shrink-0">${initials}</div>`
+            : `<div class="w-12 h-12 rounded-2xl bg-espresso text-amber-300 flex items-center justify-center font-extrabold text-sm shrink-0">${initials}</div>`;
+
+          return `
+            <button
+              type="button"
+              onclick="selectSupplierAccount('${sup.id}')"
+              class="text-left bg-bone hover:bg-amber-50/80 border-2 border-stone-200 hover:border-espresso rounded-2xl p-4 transition-all shadow-sm hover:shadow-md flex items-start gap-3 active:scale-[0.99]"
+            >
+              ${avatar}
+              <div class="min-w-0 flex-1">
+                <h3 class="text-sm font-extrabold text-espresso truncate">${sup.name}</h3>
+                <span class="inline-block mt-0.5 px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-bold">
+                  ${sup.category || 'Proveedor Mayorista'}
+                </span>
+                <p class="text-[11px] text-stone-500 truncate mt-1">
+                  ${sup.address ? `${sup.address}${sup.commune ? `, ${sup.commune}` : ''}` : sup.email}
+                </p>
+                <p class="text-[10px] font-semibold text-stone-400 mt-0.5 truncate">
+                  Corte ${sup.cutOffHour || '18:00'} hrs · ${sup.whatsappPhone || sup.email}
+                </p>
+              </div>
+            </button>
+          `;
+        }).join('');
+      } else {
+        countBadge.textContent = `${ALL_CLIENTS_LIST.length} ${ALL_CLIENTS_LIST.length === 1 ? 'local' : 'locales'}`;
+        listEl.innerHTML = ALL_CLIENTS_LIST.map(cli => {
+          const initials = getInitials(cli.name);
+          const avatar = cli.logoUrl
+            ? `<img src="${cli.logoUrl}" alt="${cli.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-12 h-12 rounded-2xl object-cover border border-stone-200 shrink-0" /><div style="display:none" class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-900 items-center justify-center font-extrabold text-sm shrink-0">${initials}</div>`
+            : `<div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-900 border border-amber-200 flex items-center justify-center font-extrabold text-sm shrink-0">${initials}</div>`;
+
+          return `
+            <button
+              type="button"
+              onclick="selectClientAccount('${cli.id}')"
+              class="text-left bg-bone hover:bg-amber-50/80 border-2 border-stone-200 hover:border-amber-600 rounded-2xl p-4 transition-all shadow-sm hover:shadow-md flex items-start gap-3 active:scale-[0.99]"
+            >
+              ${avatar}
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-1">
+                  <h3 class="text-sm font-extrabold text-espresso truncate">${cli.name}</h3>
+                  <span class="px-1.5 py-0.2 rounded bg-stone-200 text-stone-700 text-[10px] font-bold shrink-0">${cli.priceListLabel}</span>
+                </div>
+                <span class="inline-block mt-0.5 px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-bold">
+                  ${cli.category || 'Local Comercial'}
+                </span>
+                <p class="text-[11px] text-stone-500 truncate mt-1">
+                  ${cli.address}, ${cli.commune}
+                </p>
+                <p class="text-[10px] font-semibold text-stone-400 mt-0.5 truncate">
+                  ${cli.email || cli.contact} ${cli.phone ? `· ${cli.phone}` : ''}
+                </p>
+              </div>
+            </button>
+          `;
+        }).join('');
+      }
+    }
+
+    async function selectSupplierAccount(supplierId) {
+      state.activeSupplierId = supplierId;
+      state.cart = {};
+      document.getElementById('account-picker-screen').classList.add('hidden');
       document.getElementById('top-nav-bar').classList.remove('hidden');
-      switchRole(role);
+      switchRole('supplier');
+      await syncFromCloudflareD1();
+      const firstClientId = Object.keys(CLIENTS)[0];
+      if (firstClientId && !CLIENTS[state.supplierChatClientId]) {
+        state.supplierChatClientId = firstClientId;
+      }
+      renderSupplierView();
+    }
+
+    async function selectClientAccount(clientId) {
+      state.activeBuyerId = clientId;
+      const client = ALL_CLIENTS_LIST.find(c => c.id === clientId);
+      if (client && client.supplierId && ALL_SUPPLIERS.some(s => s.id === client.supplierId)) {
+        state.activeSupplierId = client.supplierId;
+      }
+      state.cart = {};
+      document.getElementById('account-picker-screen').classList.add('hidden');
+      document.getElementById('top-nav-bar').classList.remove('hidden');
+      switchRole('buyer');
       await syncFromCloudflareD1();
     }
 
@@ -1090,12 +1614,231 @@
       closeOrderDrawer();
       closeAutoDispatchPreview();
       closeProviderSessionModal();
+      closeCreateAccountModals();
       document.getElementById('top-nav-bar').classList.add('hidden');
       document.getElementById('view-buyer').classList.add('hidden');
       document.getElementById('view-supplier').classList.add('hidden');
+      document.getElementById('account-picker-screen').classList.add('hidden');
       document.getElementById('role-gate-screen').classList.remove('hidden');
     }
 
+    // =====================================================================
+    // CREACIÓN DE NUEVA CUENTA DE PROVEEDOR O CLIENTE
+    // =====================================================================
+    let newSupplierLogoData = '';
+    let newClientLogoData = '';
+
+    function openCreateAccountModal() {
+      if (state.pickerRole === 'supplier') {
+        newSupplierLogoData = '';
+        document.getElementById('new-sup-logo-url').value = '';
+        document.getElementById('new-sup-logo-preview').innerHTML = 'PR';
+        document.getElementById('create-supplier-modal').classList.remove('hidden');
+      } else {
+        newClientLogoData = '';
+        document.getElementById('new-cli-logo-url').value = '';
+        document.getElementById('new-cli-logo-preview').innerHTML = 'CL';
+        const supSelect = document.getElementById('new-cli-supplier');
+        supSelect.innerHTML = ALL_SUPPLIERS.map(s =>
+          `<option value="${s.id}">${s.name} (${s.category || 'Mayorista'})</option>`
+        ).join('');
+        document.getElementById('create-client-modal').classList.remove('hidden');
+      }
+    }
+
+    function closeCreateAccountModals() {
+      document.getElementById('create-supplier-modal').classList.add('hidden');
+      document.getElementById('create-client-modal').classList.add('hidden');
+    }
+
+    function updateSupplierInitialsPreview(name) {
+      if (newSupplierLogoData) return;
+      document.getElementById('new-sup-logo-preview').textContent = getInitials(name || 'PR');
+    }
+
+    function updateClientInitialsPreview(name) {
+      if (newClientLogoData) return;
+      document.getElementById('new-cli-logo-preview').textContent = getInitials(name || 'CL');
+    }
+
+    function handleEntityLogoUpload(event, type) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          const maxDim = 220;
+          const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+
+          if (type === 'supplier') {
+            newSupplierLogoData = dataUrl;
+            document.getElementById('new-sup-logo-url').value = '';
+            document.getElementById('new-sup-logo-preview').innerHTML = `<img src="${dataUrl}" class="w-full h-full object-cover" />`;
+          } else {
+            newClientLogoData = dataUrl;
+            document.getElementById('new-cli-logo-url').value = '';
+            document.getElementById('new-cli-logo-preview').innerHTML = `<img src="${dataUrl}" class="w-full h-full object-cover" />`;
+          }
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleEntityLogoUrl(url, type) {
+      const clean = url.trim();
+      if (type === 'supplier') {
+        newSupplierLogoData = clean;
+        const box = document.getElementById('new-sup-logo-preview');
+        box.innerHTML = clean
+          ? `<img src="${clean}" onerror="this.parentElement.innerHTML='PR'" class="w-full h-full object-cover" />`
+          : getInitials(document.getElementById('new-sup-name').value || 'PR');
+      } else {
+        newClientLogoData = clean;
+        const box = document.getElementById('new-cli-logo-preview');
+        box.innerHTML = clean
+          ? `<img src="${clean}" onerror="this.parentElement.innerHTML='CL'" class="w-full h-full object-cover" />`
+          : getInitials(document.getElementById('new-cli-name').value || 'CL');
+      }
+    }
+
+    async function submitNewSupplier(e) {
+      e.preventDefault();
+      const name = document.getElementById('new-sup-name').value.trim();
+      const rut = document.getElementById('new-sup-rut').value.trim();
+      const category = document.getElementById('new-sup-category').value.trim();
+      const address = document.getElementById('new-sup-address').value.trim();
+      const commune = document.getElementById('new-sup-commune').value.trim();
+      const email = document.getElementById('new-sup-email').value.trim();
+      const whatsappPhone = document.getElementById('new-sup-phone').value.trim();
+      const cutOffHour = document.getElementById('new-sup-cutoff').value || '18:00';
+
+      if (!name || !category || !address || !commune || !email || !whatsappPhone) return;
+
+      const btn = document.getElementById('btn-save-new-supplier');
+      btn.disabled = true;
+
+      try {
+        let createdSupplier;
+        if (isApiConfigured()) {
+          const res = await apiPost('/api/suppliers', {
+            name,
+            rut,
+            category,
+            address,
+            commune,
+            email,
+            whatsappPhone,
+            cutOffHour,
+            logoUrl: newSupplierLogoData
+          });
+          createdSupplier = res.supplier;
+        } else {
+          createdSupplier = {
+            id: 'sup-' + Date.now(),
+            name,
+            slug: name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+            email,
+            whatsappPhone,
+            cutOffHour,
+            rut,
+            category,
+            address,
+            commune,
+            logoUrl: newSupplierLogoData
+          };
+        }
+
+        ALL_SUPPLIERS.push(createdSupplier);
+        e.target.reset();
+        closeCreateAccountModals();
+        showToast(`✓ Proveedor "${createdSupplier.name}" creado en D1`);
+        await selectSupplierAccount(createdSupplier.id);
+      } catch (err) {
+        showToast('⚠️ Error al crear proveedor en D1');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function submitNewClient(e) {
+      e.preventDefault();
+      const name = document.getElementById('new-cli-name').value.trim();
+      const rut = document.getElementById('new-cli-rut').value.trim();
+      const category = document.getElementById('new-cli-category').value.trim();
+      const contact = document.getElementById('new-cli-contact').value.trim();
+      const email = document.getElementById('new-cli-email').value.trim();
+      const phone = document.getElementById('new-cli-phone').value.trim();
+      const address = document.getElementById('new-cli-address').value.trim();
+      const commune = document.getElementById('new-cli-commune').value.trim();
+      const supplierId = document.getElementById('new-cli-supplier').value || 'sup-cordillera';
+      const priceList = document.getElementById('new-cli-pricelist').value || 'base';
+
+      if (!name || !category || !contact || !email || !phone || !address || !commune) return;
+
+      const btn = document.getElementById('btn-save-new-client');
+      btn.disabled = true;
+
+      try {
+        let createdClient;
+        if (isApiConfigured()) {
+          const res = await apiPost('/api/clients', {
+            supplierId,
+            name,
+            rut,
+            category,
+            email,
+            phone,
+            contact,
+            address,
+            commune,
+            priceList,
+            logoUrl: newClientLogoData
+          });
+          createdClient = res.client;
+        } else {
+          createdClient = {
+            id: 'cli-' + Date.now(),
+            supplierId,
+            name,
+            commune,
+            address,
+            contact,
+            priceList,
+            priceListLabel: priceList === 'partner' ? 'Lista Partner' : 'Lista Base',
+            slug: `tomaorden.cl/canal/${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+            rut,
+            category,
+            email,
+            phone,
+            logoUrl: newClientLogoData,
+            lastOrderItems: []
+          };
+        }
+
+        ALL_CLIENTS_LIST.push(createdClient);
+        CLIENTS[createdClient.id] = createdClient;
+        e.target.reset();
+        closeCreateAccountModals();
+        showToast(`✓ Cliente "${createdClient.name}" creado en D1`);
+        await selectClientAccount(createdClient.id);
+      } catch (err) {
+        showToast('⚠️ Error al crear cliente en D1');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    // =====================================================================
+    // CAMBIO DE ROL ACTIVO
+    // =====================================================================
     function switchRole(role) {
       state.role = role;
       const buyerView = document.getElementById('view-buyer');
@@ -1104,20 +1847,40 @@
       const providerCircle = document.getElementById('btn-provider-session-circle');
 
       if (role === 'buyer') {
-        state.unreadForBuyer = 0;
+        const client = getActiveClient();
         buyerView.classList.remove('hidden');
         supplierView.classList.add('hidden');
         providerCircle.classList.add('hidden');
-        topRoleLabel.textContent = 'Vista Cliente · Link Chat Exclusivo';
+        topRoleLabel.textContent = `Cliente: ${client ? client.name : 'Local'} (${client ? client.priceListLabel : ''})`;
         renderBuyerView();
       } else {
+        const sup = getActiveSupplier();
         buyerView.classList.add('hidden');
         supplierView.classList.remove('hidden');
         providerCircle.classList.remove('hidden');
-        topRoleLabel.textContent = 'Vista Proveedor · Panel Operativo';
+        topRoleLabel.textContent = `Proveedor: ${sup ? sup.name : 'Empresa'}`;
+        updateProviderAvatars(sup);
         renderSupplierView();
       }
       updateTopBadges();
+    }
+
+    function updateProviderAvatars(sup) {
+      if (!sup) return;
+      const initials = getInitials(sup.name);
+      const topAvatar = document.getElementById('top-provider-avatar-content');
+      const modalAvatar = document.getElementById('modal-provider-avatar');
+
+      if (sup.logoUrl) {
+        topAvatar.innerHTML = `<img src="${sup.logoUrl}" alt="${sup.name}" class="w-full h-full object-cover" />`;
+        modalAvatar.innerHTML = `<img src="${sup.logoUrl}" alt="${sup.name}" class="w-full h-full object-cover" />`;
+      } else {
+        topAvatar.textContent = initials;
+        modalAvatar.textContent = initials;
+      }
+
+      document.getElementById('modal-provider-email').textContent = sup.email;
+      document.getElementById('modal-provider-title').textContent = `${sup.name}: Gestión de Stock y Catálogo`;
     }
 
     function updateTopBadges() {
@@ -1133,27 +1896,45 @@
     // =====================================================================
     // VISTA CLIENTE
     // =====================================================================
-    function getActiveClient() {
-      return CLIENTS[state.activeBuyerId] || Object.values(CLIENTS)[0];
-    }
-
-    function selectBuyerClient(clientId) {
-      state.activeBuyerId = clientId;
+    async function selectBuyerSupplier(supplierId) {
+      state.activeSupplierId = supplierId;
       state.cart = {};
       renderBuyerView();
-      showToast(`Cambiado a ${CLIENTS[clientId].name} (${CLIENTS[clientId].priceListLabel})`);
+      await syncFromCloudflareD1(true);
+      const sup = getActiveSupplier();
+      showToast(`Conectado con ${sup.name}`);
     }
 
     function copyCurrentBuyerLink() {
       const client = getActiveClient();
-      copyTextSafe(`https://${client.slug}`, `Link exclusivo copiado: ${client.slug}`);
+      const sup = getActiveSupplier();
+      const link = sup && client
+        ? `tomaorden.cl/${sup.slug}/${client.id}`
+        : (client ? client.slug : 'tomaorden.cl');
+      copyTextSafe(`https://${link}`, `Link exclusivo copiado: ${link}`);
     }
 
     function renderBuyerChatThread() {
       const client = getActiveClient();
-      if (!client) return;
-      document.getElementById('exclusive-link-display').textContent = client.slug;
-      document.getElementById('buyer-client-selector').value = client.id;
+      const sup = getActiveSupplier();
+      if (!client || !sup) return;
+
+      const dynamicLink = `tomaorden.cl/${sup.slug}/${client.id}`;
+      document.getElementById('exclusive-link-display').textContent = dynamicLink;
+      document.getElementById('buyer-supplier-name').textContent = sup.name;
+      document.getElementById('buyer-supplier-meta').textContent = `${sup.category || 'Canal directo'} · Corte ${sup.cutOffHour || '18:00'} hrs`;
+
+      const avatarBox = document.getElementById('buyer-supplier-avatar');
+      if (sup.logoUrl) {
+        avatarBox.innerHTML = `<img src="${sup.logoUrl}" alt="${sup.name}" class="w-full h-full object-cover" />`;
+      } else {
+        avatarBox.textContent = getInitials(sup.name);
+      }
+
+      const supSelector = document.getElementById('buyer-supplier-selector');
+      supSelector.innerHTML = ALL_SUPPLIERS.map(s =>
+        `<option value="${s.id}" ${s.id === sup.id ? 'selected' : ''}>${s.name}</option>`
+      ).join('');
 
       const thread = chatThreads[client.id] || [];
       const container = document.getElementById('buyer-chat-thread');
@@ -1164,7 +1945,7 @@
             🔒 Canal Exclusivo Verificado
           </span>
           <p class="text-xs text-stone-600 mt-1.5">
-            Estás conectado directamente con <strong>Tostaduría Cordillera</strong> como <strong>${client.name}</strong> (${client.priceListLabel}).
+            Conectado con <strong>${sup.name}</strong> desde <strong>${client.name}</strong> (${client.priceListLabel}).
           </p>
         </div>
       `;
@@ -1222,7 +2003,7 @@
                 ? 'bg-espresso text-white rounded-tr-sm'
                 : 'bg-white text-espresso border border-stone-200 rounded-tl-sm'
             }">
-              ${!isBuyer ? '<span class="block text-[10px] font-extrabold text-amber-800 mb-0.5">Tostaduría Cordillera</span>' : ''}
+              ${!isBuyer ? `<span class="block text-[10px] font-extrabold text-amber-800 mb-0.5">${sup.name}</span>` : ''}
               <p>${msg.text}</p>
               <span class="block text-[10px] mt-1 text-right text-stone-400">${msg.time}</span>
             </div>
@@ -1244,6 +2025,7 @@
       const timeNow = getCurrentTime();
       input.value = '';
 
+      if (!chatThreads[client.id]) chatThreads[client.id] = [];
       chatThreads[client.id].push({
         id: 'm-' + Date.now(),
         sender: 'buyer',
@@ -1256,7 +2038,7 @@
       if (isApiConfigured()) {
         try {
           await apiPost('/api/chat', {
-            supplierId: SUPPLIER_ID,
+            supplierId: state.activeSupplierId,
             clientId: client.id,
             sender: 'buyer',
             text,
@@ -1271,8 +2053,10 @@
 
     function openOrderDrawer() {
       const client = getActiveClient();
+      const sup = getActiveSupplier();
       document.getElementById('drawer-pricelist-badge').textContent = client.priceListLabel;
-      document.getElementById('drawer-client-subtitle').textContent = `${client.name} · Despacho mañana AM`;
+      document.getElementById('drawer-client-subtitle').textContent = `${client.name} → ${sup.name}`;
+      state.drawerCategory = 'Todos';
       renderDrawerLastOrder();
       renderDrawerCategories();
       renderDrawerCatalog();
@@ -1287,9 +2071,17 @@
     function renderDrawerLastOrder() {
       const client = getActiveClient();
       const pillsEl = document.getElementById('drawer-last-order-pills');
-      pillsEl.innerHTML = (client.lastOrderItems || []).map(item => {
+      const validItems = (client.lastOrderItems || []).filter(item =>
+        PRODUCTS.some(p => p.id === item.productId)
+      );
+
+      if (validItems.length === 0) {
+        pillsEl.innerHTML = `<span class="text-stone-400">Aún no hay pedidos anteriores con este proveedor.</span>`;
+        return;
+      }
+
+      pillsEl.innerHTML = validItems.map(item => {
         const prod = PRODUCTS.find(p => p.id === item.productId);
-        if (!prod) return '';
         return `
           <span class="px-2 py-0.5 rounded-md bg-bone border border-stone-200 text-stone-700 font-medium">
             <strong class="text-espresso">${item.qty}x</strong> ${prod.name} (${item.variant})
@@ -1300,20 +2092,24 @@
 
     function loadLastOrderIntoCart() {
       const client = getActiveClient();
+      let loaded = 0;
       (client.lastOrderItems || []).forEach(item => {
+        const prod = PRODUCTS.find(p => p.id === item.productId && p.inStock !== false);
+        if (!prod) return;
         state.selectedVariants[item.productId] = item.variant;
         const key = `${item.productId}::${item.variant}`;
         state.cart[key] = (state.cart[key] || 0) + item.qty;
+        loaded++;
       });
       renderDrawerCatalog();
       updateDrawerTotals();
-      showToast('✓ Último pedido cargado en 1 toque');
+      showToast(loaded > 0 ? '✓ Último pedido cargado en 1 toque' : 'No hay ítems previos disponibles con este proveedor');
     }
 
     function renderDrawerCategories() {
-      const cats = ['Todos', 'Café en Grano/Molido', 'Barra y Leches', 'Accesorios'];
+      const dynamicCats = ['Todos', ...new Set(PRODUCTS.filter(p => p.inStock !== false).map(p => p.category))];
       const el = document.getElementById('drawer-category-tabs');
-      el.innerHTML = cats.map(c => {
+      el.innerHTML = dynamicCats.map(c => {
         const active = state.drawerCategory === c;
         return `
           <button
@@ -1360,7 +2156,7 @@
       if (filtered.length === 0) {
         container.innerHTML = `
           <div class="bg-white rounded-2xl border border-stone-200 p-6 text-center text-xs text-stone-500">
-            No hay productos disponibles en esta categoría actualmente.
+            Este proveedor aún no tiene productos publicados en esta categoría.
           </div>
         `;
         return;
@@ -1369,7 +2165,7 @@
       container.innerHTML = filtered.map(prod => {
         const activeVar = state.selectedVariants[prod.id] || prod.variants[0];
         const qty = state.cart[`${prod.id}::${activeVar}`] || 0;
-        const unitNet = prod.prices[client.priceList];
+        const unitNet = prod.prices[client.priceList] ?? prod.prices.base;
 
         const thumbHtml = prod.imageUrl
           ? `<img src="${prod.imageUrl}" alt="${prod.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-12 h-12 rounded-xl object-cover border border-stone-200 shrink-0" /><div style="display:none" class="w-12 h-12 rounded-xl bg-amber-50 border border-amber-200/70 items-center justify-center text-xl shrink-0">${prod.emoji || '📦'}</div>`
@@ -1446,7 +2242,7 @@
         const [productId, variant] = key.split('::');
         const prod = PRODUCTS.find(p => p.id === productId);
         if (!prod) return;
-        const unitPriceNet = prod.prices[client.priceList];
+        const unitPriceNet = prod.prices[client.priceList] ?? prod.prices.base;
         net += unitPriceNet * qty;
         units += qty;
         lines.push({
@@ -1497,7 +2293,7 @@
       if (isApiConfigured()) {
         try {
           const res = await apiPost('/api/orders', {
-            supplierId: SUPPLIER_ID,
+            supplierId: state.activeSupplierId,
             clientId: client.id,
             clientName: client.name,
             commune: client.commune,
@@ -1519,44 +2315,6 @@
           return;
         }
       }
-
-      // Fallback local si no hay conexión API
-      const orderId = `ORD-${state.nextOrderSeq++}`;
-      const newOrder = {
-        id: orderId,
-        date: dateNow,
-        time: timeNow,
-        clientId: client.id,
-        clientName: client.name,
-        commune: client.commune,
-        note,
-        items: lines.map(l => ({
-          lineId: `L-${state.nextLineSeq++}`,
-          productId: l.productId,
-          name: l.name,
-          variant: l.variant,
-          unitLabel: l.unitLabel,
-          kgWeight: l.kgWeight,
-          qty: l.qty,
-          unitPriceNet: l.unitPriceNet,
-          invoiced: false
-        }))
-      };
-
-      orders.unshift(newOrder);
-      chatThreads[client.id].push({
-        id: 'm-' + Date.now(),
-        sender: 'buyer',
-        type: 'order',
-        orderId,
-        time: timeNow
-      });
-
-      state.cart = {};
-      document.getElementById('drawer-order-note').value = '';
-      closeOrderDrawer();
-      renderBuyerChatThread();
-      showToast(`✓ Pedido ${orderId} enviado al chat y al panel del proveedor`);
     }
 
     function renderBuyerView() {
@@ -1587,7 +2345,16 @@
     }
 
     function updateSupplierKPIs() {
+      const sup = getActiveSupplier();
+      if (sup) {
+        document.getElementById('supplier-header-name').textContent = sup.name;
+        document.getElementById('supplier-base-slug').textContent = `tomaorden.cl/${sup.slug}/...`;
+        document.getElementById('supplier-header-subtitle').textContent =
+          `${sup.category || 'Control operativo'} · Chequeo de facturas SII y planilla automática lista para Excel.`;
+      }
+
       let totalKg = 0;
+      let totalUnits = 0;
       let totalLines = 0;
       let invoicedLines = 0;
       let totalGross = 0;
@@ -1595,6 +2362,7 @@
       orders.forEach(o => {
         o.items.forEach(i => {
           totalKg += (i.kgWeight || 0) * i.qty;
+          totalUnits += i.qty;
           totalLines += 1;
           if (i.invoiced) invoicedLines += 1;
           const net = i.unitPriceNet * i.qty;
@@ -1603,7 +2371,7 @@
       });
 
       document.getElementById('kpi-orders').textContent = orders.length;
-      document.getElementById('kpi-kg').textContent = `${totalKg} kg`;
+      document.getElementById('kpi-kg').textContent = totalKg > 0 ? `${totalKg} kg` : `${totalUnits} un.`;
       document.getElementById('kpi-invoiced').textContent = `${invoicedLines}/${totalLines}`;
       document.getElementById('kpi-gross').textContent = formatCLP(totalGross);
     }
@@ -1674,26 +2442,43 @@
       });
 
       const prodGrid = document.getElementById('consolidated-production-grid');
-      prodGrid.innerHTML = Array.from(map.values()).map(row => `
-        <div class="bg-bone border border-stone-200/90 rounded-xl p-3 flex items-center justify-between gap-2">
-          <div class="min-w-0">
-            <p class="text-xs sm:text-sm font-extrabold text-espresso truncate">${row.name}</p>
-            <span class="inline-block mt-1 px-2 py-0.5 rounded bg-espresso text-white text-[10px] font-bold">
-              ${row.variant}
-            </span>
+      if (map.size === 0) {
+        prodGrid.innerHTML = `
+          <div class="col-span-full bg-bone border border-stone-200 rounded-xl p-4 text-xs text-stone-500 text-center">
+            Aún no hay pedidos activos hoy para este proveedor.
           </div>
-          <div class="text-right shrink-0">
-            <span class="text-base sm:text-lg font-extrabold text-amber-800 block leading-none">
-              ${row.totalQty} <span class="text-xs font-bold text-stone-600">un.</span>
-            </span>
-            <span class="text-[11px] text-stone-500">
-              ${row.kgWeight > 0 ? `${row.totalQty * row.kgWeight} kg total` : row.unitLabel}
-            </span>
+        `;
+      } else {
+        prodGrid.innerHTML = Array.from(map.values()).map(row => `
+          <div class="bg-bone border border-stone-200/90 rounded-xl p-3 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p class="text-xs sm:text-sm font-extrabold text-espresso truncate">${row.name}</p>
+              <span class="inline-block mt-1 px-2 py-0.5 rounded bg-espresso text-white text-[10px] font-bold">
+                ${row.variant}
+              </span>
+            </div>
+            <div class="text-right shrink-0">
+              <span class="text-base sm:text-lg font-extrabold text-amber-800 block leading-none">
+                ${row.totalQty} <span class="text-xs font-bold text-stone-600">un.</span>
+              </span>
+              <span class="text-[11px] text-stone-500">
+                ${row.kgWeight > 0 ? `${row.totalQty * row.kgWeight} kg total` : row.unitLabel}
+              </span>
+            </div>
           </div>
-        </div>
-      `).join('');
+        `).join('');
+      }
 
       const listEl = document.getElementById('supplier-orders-list');
+      if (orders.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-white rounded-2xl border border-stone-200 p-8 text-center text-xs text-stone-500">
+            No hay pedidos recibidos todavía. Agrega productos en tu botón superior derecho y comparte tu canal con clientes.
+          </div>
+        `;
+        return;
+      }
+
       listEl.innerHTML = orders.map(order => {
         const invoicedCount = order.items.filter(i => i.invoiced).length;
         const totalCount = order.items.length;
@@ -1857,6 +2642,7 @@
     }
 
     function downloadExcelCSV() {
+      const sup = getActiveSupplier();
       const rows = getFlatSpreadsheetRows();
       const headers = [
         'Fecha',
@@ -1895,7 +2681,8 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `Planilla_Pedidos_Tostaduria_Cordillera_${getCurrentDateCL()}.csv`;
+      const safeSupName = (sup ? sup.name : 'Proveedor').replace(/\s+/g, '_');
+      a.download = `Planilla_Pedidos_${safeSupName}_${getCurrentDateCL()}.csv`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -1904,22 +2691,28 @@
     }
 
     function openAutoDispatchPreview() {
+      const sup = getActiveSupplier();
       const rows = getFlatSpreadsheetRows();
       const totalGross = rows.reduce((s, r) => s + r.totalGross, 0);
       const pendingCount = rows.filter(r => !r.invoiced).length;
+
+      document.getElementById('auto-dispatch-cutoff-badge').textContent = `Automatización Cierre ${sup.cutOffHour || '18:00'} hrs`;
+      document.getElementById('auto-dispatch-supplier-name').textContent = sup.name;
+      document.getElementById('auto-dispatch-recipient').innerHTML =
+        `<strong>Para:</strong> ${sup.email} · WhatsApp ${sup.whatsappPhone || ''}`;
 
       const summaryLines = rows.map(r =>
         `• [${r.invoiceStatusText.toUpperCase()}] ${r.clientName}: ${r.qty}x ${r.productName} (${r.variant}) -> ${formatCLP(r.totalGross)}`
       ).join('\n');
 
       const previewText =
-`REPORTE AUTOMÁTICO DIARIO · TOSTADURÍA CORDILLERA
+`REPORTE AUTOMÁTICO DIARIO · ${sup.name.toUpperCase()}
 Fecha: ${getCurrentDateCL()} | Pedidos activos: ${orders.length} | Líneas: ${rows.length}
 Total Bruto del día: ${formatCLP(totalGross)} (IVA incluido)
 Ítems pendientes de factura SII: ${pendingCount}
 
 DETALLE LISTO PARA FACTURACIÓN Y DESPACHO:
-${summaryLines}
+${summaryLines || 'Sin movimientos registrados hoy.'}
 
 📎 Se adjunta archivo CSV compatible con Excel para importación directa.`;
 
@@ -1944,6 +2737,7 @@ ${summaryLines}
     }
 
     function renderSupplierChatTab() {
+      const sup = getActiveSupplier();
       const activeId = state.supplierChatClientId;
       const clientListEl = document.getElementById('supplier-chat-client-list');
 
@@ -1952,7 +2746,7 @@ ${summaryLines}
         const lastMsg = thread[thread.length - 1];
         const lastPreview = lastMsg
           ? (lastMsg.type === 'order' ? `📦 Envió pedido ${lastMsg.orderId}` : lastMsg.text)
-          : 'Sin mensajes';
+          : 'Sin mensajes aún con este proveedor';
         const isSelected = c.id === activeId;
 
         return `
@@ -1976,13 +2770,15 @@ ${summaryLines}
 
       const activeClient = CLIENTS[activeId];
       if (!activeClient) return;
+      const dynamicLink = sup ? `tomaorden.cl/${sup.slug}/${activeClient.id}` : activeClient.slug;
+
       document.getElementById('supplier-chat-header').innerHTML = `
         <div>
           <div class="flex items-center gap-2">
             <h3 class="text-sm font-extrabold text-espresso">${activeClient.name}</h3>
             <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-bold">${activeClient.priceListLabel}</span>
           </div>
-          <p class="text-[11px] text-stone-500">${activeClient.address} · Link: <span class="font-mono">${activeClient.slug}</span></p>
+          <p class="text-[11px] text-stone-500">${activeClient.address}, ${activeClient.commune} · ${activeClient.phone || activeClient.email || dynamicLink}</p>
         </div>
         <button
           onclick="openClientFromSupplier('${activeClient.id}')"
@@ -2038,6 +2834,7 @@ ${summaryLines}
       const timeNow = getCurrentTime();
       input.value = '';
 
+      if (!chatThreads[clientId]) chatThreads[clientId] = [];
       chatThreads[clientId].push({
         id: 'm-' + Date.now(),
         sender: 'supplier',
@@ -2051,7 +2848,7 @@ ${summaryLines}
       if (isApiConfigured()) {
         try {
           await apiPost('/api/chat', {
-            supplierId: SUPPLIER_ID,
+            supplierId: state.activeSupplierId,
             clientId,
             sender: 'supplier',
             text,
@@ -2064,9 +2861,11 @@ ${summaryLines}
       }
     }
 
-    function openClientFromSupplier(clientId) {
+    async function openClientFromSupplier(clientId) {
       state.activeBuyerId = clientId;
-      enterAsRole('buyer');
+      document.getElementById('top-nav-bar').classList.remove('hidden');
+      switchRole('buyer');
+      await syncFromCloudflareD1(true);
     }
 
     function renderSupplierView() {
@@ -2091,7 +2890,7 @@ ${summaryLines}
       document.getElementById('provider-session-modal').classList.add('hidden');
     }
 
-    function renderFormPhotoPreview(src, fallbackEmoji = '☕') {
+    function renderFormPhotoPreview(src, fallbackEmoji = '📦') {
       const box = document.getElementById('prod-photo-preview');
       if (src) {
         box.innerHTML = `<img src="${src}" alt="Vista previa" onerror="this.parentElement.innerHTML='${fallbackEmoji}'" class="w-full h-full object-cover" />`;
@@ -2100,7 +2899,6 @@ ${summaryLines}
       }
     }
 
-    // Comprime imagen subida desde dispositivo para guardarla liviana en D1
     function handleProductImageUpload(event) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
@@ -2141,7 +2939,7 @@ ${summaryLines}
     function resetProductForm() {
       document.getElementById('prod-form-id').value = '';
       document.getElementById('provider-product-form').reset();
-      document.getElementById('prod-form-variants').value = 'Grano Entero, Molido Espresso, Molido Filtrado';
+      document.getElementById('prod-form-variants').value = 'Estándar';
       document.getElementById('prod-form-kg').value = '1';
       document.getElementById('prod-form-instock').checked = true;
       currentFormImageData = '';
@@ -2182,7 +2980,7 @@ ${summaryLines}
       const editId = document.getElementById('prod-form-id').value;
       const name = document.getElementById('prod-form-name').value.trim();
       const unitLabel = document.getElementById('prod-form-unit').value.trim();
-      const category = document.getElementById('prod-form-category').value;
+      const category = document.getElementById('prod-form-category').value.trim() || 'General';
       const kgWeight = parseFloat(document.getElementById('prod-form-kg').value || '0') || 0;
       const subtitle = document.getElementById('prod-form-desc').value.trim();
       const rawVariants = document.getElementById('prod-form-variants').value
@@ -2193,7 +2991,13 @@ ${summaryLines}
       const partnerPrice = Math.max(1, parseInt(document.getElementById('prod-form-price-partner').value, 10));
       const basePrice = Math.max(1, parseInt(document.getElementById('prod-form-price-base').value, 10));
       const inStock = document.getElementById('prod-form-instock').checked;
-      const emojiByCat = category === 'Barra y Leches' ? '🥛' : category === 'Accesorios' ? '📐' : '☕';
+      const emojiByCat = category.toLowerCase().includes('leche') || category.toLowerCase().includes('barra')
+        ? '🥛'
+        : category.toLowerCase().includes('pan')
+        ? '🥖'
+        : category.toLowerCase().includes('café')
+        ? '☕'
+        : '📦';
 
       if (!name || !unitLabel || !subtitle) return;
 
@@ -2201,7 +3005,7 @@ ${summaryLines}
         try {
           await apiPost('/api/products/save', {
             id: editId || null,
-            supplierId: SUPPLIER_ID,
+            supplierId: state.activeSupplierId,
             name,
             subtitle,
             category,
@@ -2224,45 +3028,6 @@ ${summaryLines}
           return;
         }
       }
-
-      if (editId) {
-        const existing = PRODUCTS.find(p => p.id === editId);
-        if (existing) {
-          existing.name = name;
-          existing.unitLabel = unitLabel;
-          existing.category = category;
-          existing.kgWeight = kgWeight;
-          existing.subtitle = subtitle;
-          existing.variants = variants;
-          existing.prices = { partner: partnerPrice, base: basePrice };
-          existing.imageUrl = currentFormImageData;
-          existing.inStock = inStock;
-          state.selectedVariants[existing.id] = variants[0];
-        }
-        showToast(`✓ Producto actualizado: ${name}`);
-      } else {
-        const newId = 'prod-' + Date.now();
-        PRODUCTS.unshift({
-          id: newId,
-          name,
-          subtitle,
-          category,
-          unitLabel,
-          kgWeight,
-          emoji: emojiByCat,
-          imageUrl: currentFormImageData,
-          inStock,
-          variants,
-          prices: { partner: partnerPrice, base: basePrice }
-        });
-        state.selectedVariants[newId] = variants[0];
-        showToast(`✓ Agregado al stock: ${name}`);
-      }
-
-      resetProductForm();
-      renderProviderStockList();
-      renderDrawerCatalog();
-      updateDrawerTotals();
     }
 
     async function toggleProviderProductStock(productId) {
@@ -2270,17 +3035,7 @@ ${summaryLines}
       if (!prod) return;
       prod.inStock = prod.inStock === false ? true : false;
 
-      if (!prod.inStock) {
-        Object.keys(state.cart).forEach(key => {
-          if (key.startsWith(`${productId}::`)) {
-            delete state.cart[key];
-          }
-        });
-      }
-
       renderProviderStockList();
-      renderDrawerCatalog();
-      updateDrawerTotals();
       showToast(prod.inStock ? `✓ En stock: ${prod.name}` : `⏸ Marcado como agotado: ${prod.name}`);
 
       if (isApiConfigured()) {
@@ -2301,19 +3056,11 @@ ${summaryLines}
       const removedName = PRODUCTS[idx].name;
       PRODUCTS.splice(idx, 1);
 
-      Object.keys(state.cart).forEach(key => {
-        if (key.startsWith(`${productId}::`)) {
-          delete state.cart[key];
-        }
-      });
-
       if (document.getElementById('prod-form-id').value === productId) {
         resetProductForm();
       }
 
       renderProviderStockList();
-      renderDrawerCatalog();
-      updateDrawerTotals();
       showToast(`🗑️ Producto eliminado del stock: ${removedName}`);
 
       if (isApiConfigured()) {
@@ -2334,7 +3081,7 @@ ${summaryLines}
       if (PRODUCTS.length === 0) {
         listEl.innerHTML = `
           <div class="bg-white rounded-2xl border border-stone-200 p-8 text-center text-xs text-stone-500">
-            No tienes productos cargados en tu stock. Agrega el primero en el formulario de la izquierda.
+            Este proveedor aún no tiene productos cargados en su stock. Agrega el primero en el formulario de la izquierda.
           </div>
         `;
         return;
@@ -2409,8 +3156,7 @@ ${summaryLines}
 
     // INICIALIZACIÓN Y SINCRONIZACIÓN AUTOMÁTICA CADA 6 SEGUNDOS
     window.addEventListener('DOMContentLoaded', () => {
-      updateTopBadges();
-      syncFromCloudflareD1(true);
+      loadAccountsFromD1();
       setInterval(() => {
         if (state.role && isApiConfigured()) {
           syncFromCloudflareD1(true);
