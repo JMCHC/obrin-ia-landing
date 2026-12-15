@@ -77,51 +77,108 @@
 </head>
 <body class="bg-stone-200/90 text-espresso font-sans antialiased selection:bg-amber-200 selection:text-espresso">
 
-  <!-- BARRA SUPERIOR FLOTANTE DE CAMBIO INSTANTÁNEO ENTRE VISTAS -->
-  <div class="sticky top-0 z-50 bg-espresso text-stone-100 border-b border-stone-800 shadow-lg">
-    <div class="max-w-6xl mx-auto px-3 py-2 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2">
-        <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/30">
+  <!-- ===================================================================== -->
+  <!-- PANTALLA INICIAL: SELECCIÓN DE ROL (CLIENTE O PROVEEDOR)              -->
+  <!-- ===================================================================== -->
+  <div id="role-gate-screen" class="min-h-screen bg-bone flex items-center justify-center p-4">
+    <div class="w-full max-w-xl bg-white rounded-3xl border border-stone-200 shadow-xl p-6 sm:p-8 space-y-6">
+      <div class="text-center space-y-2">
+        <div class="w-12 h-12 rounded-2xl bg-espresso text-amber-300 flex items-center justify-center font-extrabold text-base mx-auto shadow-sm">
+          TC
+        </div>
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-amber-100 text-amber-900">
+          TomaOrden B2B · Tostaduría Cordillera
+        </span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-espresso tracking-tight">
+          ¿Cómo quieres ingresar?
+        </h1>
+        <p class="text-xs sm:text-sm text-stone-500 max-w-md mx-auto">
+          Selecciona tu perfil para acceder directamente a tu canal exclusivo de pedidos o al panel de operaciones.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <!-- Opción 1: Cliente -->
+        <button
+          type="button"
+          onclick="enterAsRole('buyer')"
+          class="group text-left bg-bone hover:bg-amber-50/80 border-2 border-stone-200 hover:border-amber-600 rounded-2xl p-5 transition-all shadow-sm hover:shadow-md flex flex-col justify-between gap-4 active:scale-[0.99]"
+        >
+          <div class="space-y-2.5">
+            <div class="w-11 h-11 rounded-xl bg-amber-700 text-white flex items-center justify-center shadow-sm">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-base font-extrabold text-espresso group-hover:text-amber-900">Ingresar como Cliente</h2>
+              <p class="text-xs text-stone-500 mt-1 leading-relaxed">
+                Accede al link exclusivo de chat directo con tu proveedor, revisa tus tarifas y haz o repite pedidos en segundos.
+              </p>
+            </div>
+          </div>
+          <span class="inline-flex items-center gap-1 text-xs font-extrabold text-amber-800">
+            <span>Entrar al chat de pedidos</span>
+            <span>→</span>
+          </span>
+        </button>
+
+        <!-- Opción 2: Proveedor -->
+        <button
+          type="button"
+          onclick="enterAsRole('supplier')"
+          class="group text-left bg-bone hover:bg-stone-100 border-2 border-stone-200 hover:border-espresso rounded-2xl p-5 transition-all shadow-sm hover:shadow-md flex flex-col justify-between gap-4 active:scale-[0.99]"
+        >
+          <div class="space-y-2.5">
+            <div class="w-11 h-11 rounded-xl bg-espresso text-amber-300 flex items-center justify-center shadow-sm">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-base font-extrabold text-espresso">Ingresar como Proveedor</h2>
+              <p class="text-xs text-stone-500 mt-1 leading-relaxed">
+                Gestiona pedidos consolidados, marca facturas SII por producto, descarga la planilla Excel, chatea y administra tu stock.
+              </p>
+            </div>
+          </div>
+          <span class="inline-flex items-center gap-1 text-xs font-extrabold text-espresso">
+            <span>Entrar al panel proveedor</span>
+            <span>→</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BARRA SUPERIOR FLOTANTE SEGÚN EL ROL ELEGIDO -->
+  <div id="top-nav-bar" class="hidden sticky top-0 z-50 bg-espresso text-stone-100 border-b border-stone-800 shadow-lg">
+    <div class="max-w-6xl mx-auto px-3 py-2 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/30 shrink-0">
           MVP En Vivo
         </span>
-        <span class="text-xs text-stone-300 hidden md:inline">
-          Sincronización inmediata en memoria · Chat + Pedidos + Check Factura SII + Planilla
+        <span id="top-role-label" class="text-xs font-semibold text-stone-200 truncate">
+          Vista Cliente · Link Chat Exclusivo
         </span>
       </div>
 
-      <div class="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end">
-        <div class="flex items-center bg-stone-800/95 p-1 rounded-xl border border-stone-700 flex-1 sm:flex-initial">
-          <button
-            id="btn-switch-buyer"
-            onclick="switchRole('buyer')"
-            class="flex-1 sm:flex-initial px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 bg-amber-600 text-white shadow-sm"
-          >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-            </svg>
-            <span>Vista Cliente (Link Chat)</span>
-            <span id="badge-buyer-unread" class="hidden px-1.5 py-0.2 text-[10px] rounded-full bg-emerald-500 text-white font-extrabold">1</span>
-          </button>
-
-          <button
-            id="btn-switch-supplier"
-            onclick="switchRole('supplier')"
-            class="flex-1 sm:flex-initial px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 text-stone-300 hover:text-white"
-          >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-            </svg>
-            <span>Vista Proveedor (Panel)</span>
-            <span id="badge-supplier-pending" class="px-1.5 py-0.2 text-[11px] rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 font-extrabold">0</span>
-          </button>
-        </div>
-
-        <!-- BOTÓN CIRCULAR SESIÓN DEL PROVEEDOR EN ESQUINA SUPERIOR DERECHA -->
+      <div class="flex items-center gap-2 shrink-0">
         <button
+          type="button"
+          onclick="returnToRoleGate()"
+          class="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 border border-stone-700 text-xs font-bold text-stone-200 hover:text-white transition-all"
+        >
+          Cambiar rol
+        </button>
+
+        <!-- BOTÓN CIRCULAR SESIÓN DEL PROVEEDOR EN ESQUINA SUPERIOR DERECHA (SOLO PROVEEDOR) -->
+        <button
+          id="btn-provider-session-circle"
           onclick="openProviderSessionModal()"
           title="Sesión Proveedor · Catálogo y Stock"
           aria-label="Sesión Proveedor · Catálogo y Stock"
-          class="relative w-10 h-10 rounded-full bg-amber-600 hover:bg-amber-500 active:scale-95 text-white ring-2 ring-stone-700 hover:ring-amber-400/80 text-xs font-extrabold transition-all flex items-center justify-center shrink-0 shadow-md"
+          class="hidden relative w-10 h-10 rounded-full bg-amber-600 hover:bg-amber-500 active:scale-95 text-white ring-2 ring-stone-700 hover:ring-amber-400/80 text-xs font-extrabold transition-all flex items-center justify-center shrink-0 shadow-md"
         >
           <span>TC</span>
           <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-500 ring-2 ring-espresso" title="Sesión activa"></span>
@@ -136,7 +193,7 @@
   <!-- ===================================================================== -->
   <!-- 1. VISTA CLIENTE (LINK EXCLUSIVO + CHAT FLUIDO + CATÁLOGO EN CAJÓN)   -->
   <!-- ===================================================================== -->
-  <main id="view-buyer" class="min-h-[calc(100vh-49px)] flex justify-center">
+  <main id="view-buyer" class="hidden min-h-[calc(100vh-49px)] flex justify-center">
     <!-- Contenedor tipo App Móvil centrada -->
     <div class="w-full max-w-lg bg-chatbg min-h-[calc(100vh-49px)] shadow-2xl border-x border-stone-300 flex flex-col justify-between relative">
 
@@ -1064,7 +1121,7 @@
 
     // 5. ESTADO GLOBAL DE LA INTERFAZ
     let state = {
-      role: 'buyer', // 'buyer' | 'supplier'
+      role: null, // null | 'buyer' | 'supplier'
       activeBuyerId: 'cafe-borra',
       supplierTab: 'orders', // 'orders' | 'spreadsheet' | 'chat'
       supplierChatClientId: 'cafe-borra',
@@ -1124,47 +1181,50 @@
     }
 
     // =====================================================================
-    // CAMBIO ENTRE VISTA CLIENTE Y VISTA PROVEEDOR
+    // ENTRADA INICIAL Y CAMBIO DE ROL (CLIENTE O PROVEEDOR)
     // =====================================================================
+    function enterAsRole(role) {
+      document.getElementById('role-gate-screen').classList.add('hidden');
+      document.getElementById('top-nav-bar').classList.remove('hidden');
+      switchRole(role);
+    }
+
+    function returnToRoleGate() {
+      state.role = null;
+      closeOrderDrawer();
+      closeAutoDispatchPreview();
+      closeProviderSessionModal();
+      document.getElementById('top-nav-bar').classList.add('hidden');
+      document.getElementById('view-buyer').classList.add('hidden');
+      document.getElementById('view-supplier').classList.add('hidden');
+      document.getElementById('role-gate-screen').classList.remove('hidden');
+    }
+
     function switchRole(role) {
       state.role = role;
       const buyerView = document.getElementById('view-buyer');
       const supplierView = document.getElementById('view-supplier');
-      const btnBuyer = document.getElementById('btn-switch-buyer');
-      const btnSupplier = document.getElementById('btn-switch-supplier');
+      const topRoleLabel = document.getElementById('top-role-label');
+      const providerCircle = document.getElementById('btn-provider-session-circle');
 
       if (role === 'buyer') {
         state.unreadForBuyer = 0;
         buyerView.classList.remove('hidden');
         supplierView.classList.add('hidden');
-        btnBuyer.className = 'flex-1 sm:flex-initial px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 bg-amber-600 text-white shadow-sm';
-        btnSupplier.className = 'flex-1 sm:flex-initial px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 text-stone-300 hover:text-white';
+        providerCircle.classList.add('hidden');
+        topRoleLabel.textContent = 'Vista Cliente · Link Chat Exclusivo';
         renderBuyerView();
       } else {
         buyerView.classList.add('hidden');
         supplierView.classList.remove('hidden');
-        btnSupplier.className = 'flex-1 sm:flex-initial px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 bg-amber-600 text-white shadow-sm';
-        btnBuyer.className = 'flex-1 sm:flex-initial px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 text-stone-300 hover:text-white';
+        providerCircle.classList.remove('hidden');
+        topRoleLabel.textContent = 'Vista Proveedor · Panel Operativo';
         renderSupplierView();
       }
       updateTopBadges();
     }
 
     function updateTopBadges() {
-      // Badge de ítems pendientes de facturar en Vista Proveedor
-      let pendingInvoiceItems = 0;
-      orders.forEach(o => o.items.forEach(i => { if (!i.invoiced) pendingInvoiceItems++; }));
-      document.getElementById('badge-supplier-pending').textContent = pendingInvoiceItems;
-
-      // Badge de mensajes no leídos en Vista Cliente
-      const buyerUnreadEl = document.getElementById('badge-buyer-unread');
-      if (state.unreadForBuyer > 0) {
-        buyerUnreadEl.textContent = state.unreadForBuyer;
-        buyerUnreadEl.classList.remove('hidden');
-      } else {
-        buyerUnreadEl.classList.add('hidden');
-      }
-
       // Badge de chat en pestaña proveedor
       const supChatBadge = document.getElementById('badge-supplier-chat');
       if (state.unreadForSupplier > 0) {
@@ -2055,7 +2115,7 @@ ${summaryLines}
 
     function openClientFromSupplier(clientId) {
       state.activeBuyerId = clientId;
-      switchRole('buyer');
+      enterAsRole('buyer');
     }
 
     function renderSupplierView() {
@@ -2340,10 +2400,9 @@ ${summaryLines}
       }).join('');
     }
 
-    // INICIALIZACIÓN
+    // INICIALIZACIÓN (ARRANCA EN LA PANTALLA DE SELECCIÓN DE ROL)
     window.addEventListener('DOMContentLoaded', () => {
       updateTopBadges();
-      renderBuyerView();
     });
   </script>
 </body>
