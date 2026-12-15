@@ -155,7 +155,7 @@
   <div id="top-nav-bar" class="hidden sticky top-0 z-50 bg-espresso text-stone-100 border-b border-stone-800 shadow-lg">
     <div class="max-w-6xl mx-auto px-3 py-2 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 min-w-0">
-        <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/30 shrink-0">
+        <span id="db-sync-badge" class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/30 shrink-0">
           MVP En Vivo
         </span>
         <span id="top-role-label" class="text-xs font-semibold text-stone-200 truncate">
@@ -194,12 +194,10 @@
   <!-- 1. VISTA CLIENTE (LINK EXCLUSIVO + CHAT FLUIDO + CATÁLOGO EN CAJÓN)   -->
   <!-- ===================================================================== -->
   <main id="view-buyer" class="hidden min-h-[calc(100vh-49px)] flex justify-center">
-    <!-- Contenedor tipo App Móvil centrada -->
     <div class="w-full max-w-lg bg-chatbg min-h-[calc(100vh-49px)] shadow-2xl border-x border-stone-300 flex flex-col justify-between relative">
 
       <!-- CABECERA DEL LINK EXCLUSIVO DEL PROVEEDOR -->
       <header class="bg-white border-b border-stone-200 px-3.5 py-3 sticky top-[49px] z-30 shadow-sm">
-        <!-- Barra URL Exclusiva + Selector de Local Cliente -->
         <div class="flex items-center justify-between gap-2 bg-bone border border-stone-200/90 rounded-xl px-2.5 py-1.5 mb-2.5">
           <div class="flex items-center gap-1.5 min-w-0">
             <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -220,7 +218,6 @@
           </button>
         </div>
 
-        <!-- Identidad del Proveedor y Selector de Local -->
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2.5 min-w-0">
             <div class="w-10 h-10 rounded-full bg-espresso text-amber-300 flex items-center justify-center font-extrabold text-sm shrink-0 shadow-sm">
@@ -235,7 +232,6 @@
             </div>
           </div>
 
-          <!-- Selector de Local Cliente -->
           <div class="shrink-0">
             <select
               id="buyer-client-selector"
@@ -250,14 +246,12 @@
         </div>
       </header>
 
-      <!-- HILO DE CONVERSACIÓN EXCLUSIVO (MENSAJES + TARJETAS DE PEDIDOS) -->
+      <!-- HILO DE CONVERSACIÓN EXCLUSIVO -->
       <div id="buyer-chat-thread" class="flex-1 px-3.5 py-4 space-y-3 overflow-y-auto pb-36">
-        <!-- Renderizado dinámicamente por JS -->
       </div>
 
-      <!-- BARRA INFERIOR DEL CHAT: BOTÓN PROMINENTE DE PEDIDO + INPUT DE MENSAJE -->
+      <!-- BARRA INFERIOR DEL CHAT -->
       <div class="sticky bottom-0 z-30 bg-white border-t border-stone-200 px-3.5 py-3 shadow-[0_-6px_20px_rgba(0,0,0,0.06)]">
-        <!-- Botón Principal Prominente -->
         <button
           onclick="openOrderDrawer()"
           class="w-full py-3 px-4 mb-2.5 rounded-2xl bg-amber-700 hover:bg-amber-800 active:scale-[0.99] text-white font-extrabold text-sm shadow-md transition-all flex items-center justify-between"
@@ -273,7 +267,6 @@
           </span>
         </button>
 
-        <!-- Input de Chat Rápido -->
         <form onsubmit="sendBuyerChatMessage(event)" class="flex items-center gap-2">
           <input
             id="buyer-chat-input"
@@ -293,11 +286,10 @@
         </form>
       </div>
 
-      <!-- CAJÓN DESLIZABLE DE CATÁLOGO Y PEDIDO RÁPIDO (DENTRO DEL LINK DEL CLIENTE) -->
+      <!-- CAJÓN DESLIZABLE DE CATÁLOGO Y PEDIDO RÁPIDO -->
       <div id="order-drawer-backdrop" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-[2px] flex items-end sm:items-center justify-center">
         <div class="bg-bone w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl h-[92vh] sm:h-[88vh] flex flex-col overflow-hidden animate-slide-up">
 
-          <!-- Cabecera Cajón de Pedido -->
           <div class="bg-white px-4 py-3.5 border-b border-stone-200 flex items-center justify-between shrink-0">
             <div>
               <div class="flex items-center gap-2">
@@ -318,10 +310,8 @@
             </button>
           </div>
 
-          <!-- Contenido Desplazable del Catálogo -->
           <div class="flex-1 overflow-y-auto px-4 pt-3.5 pb-6 space-y-3.5">
 
-            <!-- Bloque: Repetir Último Pedido en 1 Toque -->
             <div class="bg-white rounded-2xl border border-stone-200 p-3.5 shadow-sm">
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2.5">
@@ -341,21 +331,15 @@
                 </button>
               </div>
               <div id="drawer-last-order-pills" class="flex flex-wrap gap-1.5 mt-2.5 pt-2 border-t border-stone-100 text-[11px]">
-                <!-- Renderizado por JS -->
               </div>
             </div>
 
-            <!-- Filtro de Categorías -->
             <div id="drawer-category-tabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-              <!-- Renderizado por JS -->
             </div>
 
-            <!-- Tarjetas Compactas de Productos -->
             <div id="drawer-catalog-list" class="space-y-2.5">
-              <!-- Renderizado por JS -->
             </div>
 
-            <!-- Nota opcional de despacho -->
             <div class="bg-white rounded-2xl border border-stone-200 p-3.5">
               <label for="drawer-order-note" class="block text-xs font-bold text-stone-700 mb-1.5">
                 Nota de entrega o facturación (opcional)
@@ -369,7 +353,6 @@
             </div>
           </div>
 
-          <!-- Pie Fijo del Cajón: Resumen Neto + IVA 19% + Total Bruto + Enviar -->
           <div class="bg-white border-t border-stone-200 px-4 py-3.5 shadow-[0_-8px_20px_rgba(0,0,0,0.06)] shrink-0">
             <div class="grid grid-cols-3 gap-2 text-xs mb-3 bg-bone rounded-xl p-2.5 border border-stone-200/80">
               <div>
@@ -407,7 +390,6 @@
   <section id="view-supplier" class="hidden min-h-[calc(100vh-49px)] bg-bone pb-16">
     <div class="max-w-6xl mx-auto px-4 pt-5">
 
-      <!-- Cabecera del Panel Proveedor -->
       <div class="bg-white rounded-2xl border border-stone-200 p-4 sm:p-5 shadow-sm mb-5">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
@@ -421,7 +403,6 @@
             </p>
           </div>
 
-          <!-- KPIs en Tiempo Real -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
             <div class="bg-bone border border-stone-200/90 rounded-xl px-3 py-2">
               <span class="text-[11px] text-stone-500 block">Pedidos Hoy</span>
@@ -442,7 +423,6 @@
           </div>
         </div>
 
-        <!-- Navegación de 3 Pestañas del Proveedor -->
         <div class="flex items-center gap-2 border-t border-stone-100 mt-4 pt-3.5 overflow-x-auto no-scrollbar">
           <button
             id="sup-tab-btn-orders"
@@ -469,11 +449,8 @@
         </div>
       </div>
 
-      <!-- =================================================================== -->
-      <!-- PESTAÑA 1: PEDIDOS Y FACTURACIÓN (CONSOLIDADO + CHECK POR PRODUCTO) -->
-      <!-- =================================================================== -->
+      <!-- PESTAÑA 1: PEDIDOS Y FACTURACIÓN -->
       <div id="sup-panel-orders" class="space-y-5">
-        <!-- Resumen Consolidado de Producción del Día -->
         <div class="bg-white rounded-2xl border border-stone-200 p-4 sm:p-5 shadow-sm">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
             <div>
@@ -486,11 +463,9 @@
           </div>
 
           <div id="consolidated-production-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-            <!-- Tarjetas consolidadas renderizadas por JS -->
           </div>
         </div>
 
-        <!-- Pedidos Recibidos Desglosados con Recuadro de Facturación por Producto -->
         <div class="space-y-3">
           <div class="flex items-center justify-between px-1">
             <h2 class="text-base font-extrabold text-espresso">Detalle de Pedidos y Control de Facturas SII</h2>
@@ -498,14 +473,11 @@
           </div>
 
           <div id="supplier-orders-list" class="space-y-4">
-            <!-- Tarjetas de pedidos desglosados renderizadas por JS -->
           </div>
         </div>
       </div>
 
-      <!-- =================================================================== -->
-      <!-- PESTAÑA 2: PLANILLA AUTOMÁTICA (EXCEL)                              -->
-      <!-- =================================================================== -->
+      <!-- PESTAÑA 2: PLANILLA AUTOMÁTICA (EXCEL) -->
       <div id="sup-panel-spreadsheet" class="hidden space-y-4">
         <div class="bg-white rounded-2xl border border-stone-200 p-4 sm:p-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
@@ -538,7 +510,6 @@
           </div>
         </div>
 
-        <!-- Tabla Tipo Hoja de Cálculo -->
         <div class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
@@ -557,46 +528,34 @@
                 </tr>
               </thead>
               <tbody id="spreadsheet-table-body" class="divide-y divide-stone-100">
-                <!-- Filas generadas dinámicamente por JS -->
               </tbody>
               <tfoot id="spreadsheet-table-foot" class="bg-bone border-t-2 border-stone-300 font-extrabold text-espresso">
-                <!-- Totales generados dinámicamente por JS -->
               </tfoot>
             </table>
           </div>
         </div>
       </div>
 
-      <!-- =================================================================== -->
-      <!-- PESTAÑA 3: CHAT CON CLIENTES (BANDEJA DE HILOS EXCLUSIVOS)          -->
-      <!-- =================================================================== -->
+      <!-- PESTAÑA 3: CHAT CON CLIENTES -->
       <div id="sup-panel-chat" class="hidden">
         <div class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden grid grid-cols-1 md:grid-cols-3 min-h-[540px]">
 
-          <!-- Lista de Locales Clientes (Columna Izquierda) -->
           <div class="border-b md:border-b-0 md:border-r border-stone-200 bg-bone/60 flex flex-col">
             <div class="p-3.5 border-b border-stone-200 bg-white">
               <h2 class="text-sm font-extrabold text-espresso">Canales Exclusivos por Cliente</h2>
               <p class="text-[11px] text-stone-500">Cada local tiene su link privado conectado aquí</p>
             </div>
             <div id="supplier-chat-client-list" class="divide-y divide-stone-200/70">
-              <!-- Lista de clientes renderizada por JS -->
             </div>
           </div>
 
-          <!-- Ventana de Conversación Activa (2 Columnas Derecha) -->
           <div class="md:col-span-2 flex flex-col bg-chatbg">
-            <!-- Cabecera del chat seleccionado -->
             <div id="supplier-chat-header" class="bg-white px-4 py-3 border-b border-stone-200 flex items-center justify-between gap-2">
-              <!-- Renderizado por JS -->
             </div>
 
-            <!-- Mensajes del hilo -->
             <div id="supplier-chat-messages" class="flex-1 p-4 space-y-3 overflow-y-auto max-h-[400px]">
-              <!-- Renderizado por JS -->
             </div>
 
-            <!-- Formulario de Respuesta del Proveedor -->
             <form onsubmit="sendSupplierChatMessage(event)" class="bg-white p-3 border-t border-stone-200 flex items-center gap-2">
               <input
                 id="supplier-chat-input"
@@ -667,7 +626,6 @@
   <div id="provider-session-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-5">
     <div class="bg-bone w-full max-w-5xl rounded-3xl shadow-2xl border border-stone-300 h-[92vh] sm:h-[88vh] flex flex-col overflow-hidden animate-slide-up">
 
-      <!-- Cabecera de la Sesión del Proveedor -->
       <div class="bg-espresso text-white px-5 py-4 flex items-center justify-between gap-3 shrink-0">
         <div class="flex items-center gap-3 min-w-0">
           <div class="w-10 h-10 rounded-2xl bg-amber-600 text-white flex items-center justify-center font-extrabold text-sm shrink-0 shadow">
@@ -692,10 +650,8 @@
         </button>
       </div>
 
-      <!-- Cuerpo Dividido: Formulario Agregar/Editar (Izquierda) + Lista Stock Actual (Derecha) -->
       <div class="flex-1 overflow-y-auto p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
 
-        <!-- COLUMNA IZQUIERDA: FORMULARIO DE PRODUCTO -->
         <div class="lg:col-span-5 bg-white rounded-2xl border border-stone-200 p-4 shadow-sm h-fit">
           <div class="flex items-center justify-between border-b border-stone-100 pb-3 mb-3.5">
             <div>
@@ -715,7 +671,6 @@
           <form id="provider-product-form" onsubmit="saveProviderProduct(event)" class="space-y-3">
             <input type="hidden" id="prod-form-id" value="" />
 
-            <!-- Foto del Producto (Archivo local + URL + Vista Previa) -->
             <div class="bg-bone border border-stone-200 rounded-xl p-3">
               <label class="block text-xs font-extrabold text-espresso mb-2">Foto del producto</label>
               <div class="flex items-center gap-3">
@@ -741,7 +696,6 @@
               </div>
             </div>
 
-            <!-- Nombre y Formato -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
                 <label class="block text-[11px] font-bold text-stone-700 mb-1">Nombre del producto *</label>
@@ -765,7 +719,6 @@
               </div>
             </div>
 
-            <!-- Categoría y Peso Kg -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
                 <label class="block text-[11px] font-bold text-stone-700 mb-1">Categoría</label>
@@ -791,7 +744,6 @@
               </div>
             </div>
 
-            <!-- Descripción -->
             <div>
               <label class="block text-[11px] font-bold text-stone-700 mb-1">Descripción (notas de cata o detalles) *</label>
               <textarea
@@ -803,7 +755,6 @@
               ></textarea>
             </div>
 
-            <!-- Variantes -->
             <div>
               <label class="block text-[11px] font-bold text-stone-700 mb-1">Variantes (separadas por coma)</label>
               <input
@@ -815,7 +766,6 @@
               />
             </div>
 
-            <!-- Precios Netos CLP + Referencia con IVA -->
             <div class="grid grid-cols-2 gap-2.5 bg-amber-50/70 border border-amber-200/80 rounded-xl p-2.5">
               <div>
                 <label class="block text-[11px] font-extrabold text-amber-950 mb-1">Precio Neto Partner (CLP) *</label>
@@ -845,7 +795,6 @@
               </div>
             </div>
 
-            <!-- Disponibilidad en Stock -->
             <label class="flex items-center justify-between bg-bone border border-stone-200 rounded-xl px-3 py-2 cursor-pointer select-none">
               <span class="text-xs font-bold text-espresso">Disponible en stock para pedidos</span>
               <input id="prod-form-instock" type="checkbox" checked class="invoice-checkbox" />
@@ -861,7 +810,6 @@
           </form>
         </div>
 
-        <!-- COLUMNA DERECHA: LISTADO ACTUAL DE STOCK DEL PROVEEDOR -->
         <div class="lg:col-span-7 space-y-3">
           <div class="bg-white rounded-2xl border border-stone-200 px-4 py-3 flex items-center justify-between">
             <div>
@@ -874,7 +822,6 @@
           </div>
 
           <div id="provider-stock-list" class="space-y-2.5">
-            <!-- Renderizado dinámicamente por JS -->
           </div>
         </div>
 
@@ -883,11 +830,37 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- LÓGICA DE LA APLICACIÓN EN MEMORIA (SIN BASE DE DATOS)                -->
+  <!-- LÓGICA CONECTADA A CLOUDFLARE D1 (VIA WORKER API)                     -->
   <!-- ===================================================================== -->
   <script>
-    // 1. CATÁLOGO DEL PROVEEDOR (PRECIOS NETOS EN CLP SIN DECIMALES)
-    const PRODUCTS = [
+    const API_BASE_URL = 'https://tomaorden-api.christensenjosemanuel.workers.dev';
+    const SUPPLIER_ID = 'sup-cordillera';
+
+    function isApiConfigured() {
+      return API_BASE_URL && API_BASE_URL.startsWith('http');
+    }
+
+    async function apiGetState() {
+      const res = await fetch(`${API_BASE_URL}/api/state?supplierId=${encodeURIComponent(SUPPLIER_ID)}`);
+      if (!res.ok) throw new Error('Error al leer base de datos');
+      return res.json();
+    }
+
+    async function apiPost(endpoint, payload) {
+      const res = await fetch(`${API_BASE_URL}${endpoint}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok || data.ok === false) {
+        throw new Error(data.error || 'Error en servidor');
+      }
+      return data;
+    }
+
+    // DATOS DE RESPALDO EN MEMORIA
+    let PRODUCTS = [
       {
         id: 'prod-1',
         name: 'Blend Cordillera House',
@@ -955,8 +928,7 @@
       }
     ];
 
-    // 2. LOCALES CLIENTES CON SU LINK EXCLUSIVO Y LISTA DE PRECIOS ASIGNADA
-    const CLIENTS = {
+    let CLIENTS = {
       'cafe-borra': {
         id: 'cafe-borra',
         name: 'Café La Borra',
@@ -988,142 +960,13 @@
       }
     };
 
-    // 3. PEDIDOS INICIALES EN MEMORIA (CADA ÍTEM TIENE SU PROPIO ESTADO `invoiced`)
-    let orders = [
-      {
-        id: 'ORD-1041',
-        date: '14-12-2026',
-        time: '09:15',
-        clientId: 'cafe-borra',
-        clientName: 'Café La Borra',
-        commune: 'Providencia',
-        note: 'Entregar antes de las 11:00 hrs por puerta de servicio.',
-        items: [
-          {
-            lineId: 'L-101',
-            productId: 'prod-1',
-            name: 'Blend Cordillera House',
-            variant: 'Grano Entero',
-            unitLabel: 'Bolsa 1 kg',
-            kgWeight: 1,
-            qty: 4,
-            unitPriceNet: 16900,
-            invoiced: true // Ya facturado en SII
-          },
-          {
-            lineId: 'L-102',
-            productId: 'prod-2',
-            name: 'Colombia Huila Lavado',
-            variant: 'Molido Espresso',
-            unitLabel: 'Bolsa 1 kg',
-            kgWeight: 1,
-            qty: 2,
-            unitPriceNet: 19500,
-            invoiced: false // Pendiente de facturar
-          },
-          {
-            lineId: 'L-103',
-            productId: 'prod-4',
-            name: 'Bebida Avena Barista (Caja 12x1L)',
-            variant: 'Caja Estándar',
-            unitLabel: 'Caja 12 un.',
-            kgWeight: 0,
-            qty: 1,
-            unitPriceNet: 23880,
-            invoiced: false // Pendiente de facturar
-          }
-        ]
-      },
-      {
-        id: 'ORD-1042',
-        date: '14-12-2026',
-        time: '10:30',
-        clientId: 'cafe-grano',
-        clientName: 'Cafetería El Grano',
-        commune: 'Ñuñoa',
-        note: 'Tocar timbre de bodega lateral.',
-        items: [
-          {
-            lineId: 'L-104',
-            productId: 'prod-1',
-            name: 'Blend Cordillera House',
-            variant: 'Grano Entero',
-            unitLabel: 'Bolsa 1 kg',
-            kgWeight: 1,
-            qty: 3,
-            unitPriceNet: 18900,
-            invoiced: false
-          },
-          {
-            lineId: 'L-105',
-            productId: 'prod-3',
-            name: 'Brasil Cerrado Natural',
-            variant: 'Molido Espresso',
-            unitLabel: 'Bolsa 1 kg',
-            kgWeight: 1,
-            qty: 2,
-            unitPriceNet: 17500,
-            invoiced: false
-          }
-        ]
-      }
-    ];
+    let orders = [];
+    let chatThreads = { 'cafe-borra': [], 'cafe-grano': [] };
 
-    // 4. HILOS DE CHAT EXCLUSIVOS POR CLIENTE
-    let chatThreads = {
-      'cafe-borra': [
-        {
-          id: 'm-1',
-          sender: 'supplier',
-          type: 'text',
-          text: '¡Hola Camila! Bienvenida al canal directo de Tostaduría Cordillera. Aquí puedes pedir en 2 clics o escribirnos cualquier duda.',
-          time: '09:05'
-        },
-        {
-          id: 'm-2',
-          sender: 'buyer',
-          type: 'text',
-          text: 'Hola! Hoy tenemos harto flujo en barra, les mando el pedido de reposición para mañana temprano.',
-          time: '09:12'
-        },
-        {
-          id: 'm-3',
-          sender: 'buyer',
-          type: 'order',
-          orderId: 'ORD-1041',
-          time: '09:15'
-        },
-        {
-          id: 'm-4',
-          sender: 'supplier',
-          type: 'text',
-          text: 'Recibido Camila 👍 Ya pasamos a tueste los 4 kg de Blend House y los 2 kg de Colombia Espresso. Sale en la primera ruta de mañana.',
-          time: '09:22'
-        }
-      ],
-      'cafe-grano': [
-        {
-          id: 'm-5',
-          sender: 'supplier',
-          type: 'text',
-          text: 'Hola Matías, te compartimos tu link exclusivo con Tostaduría Cordillera para tus pedidos semanales.',
-          time: '10:15'
-        },
-        {
-          id: 'm-6',
-          sender: 'buyer',
-          type: 'order',
-          orderId: 'ORD-1042',
-          time: '10:30'
-        }
-      ]
-    };
-
-    // 5. ESTADO GLOBAL DE LA INTERFAZ
     let state = {
-      role: null, // null | 'buyer' | 'supplier'
+      role: null,
       activeBuyerId: 'cafe-borra',
-      supplierTab: 'orders', // 'orders' | 'spreadsheet' | 'chat'
+      supplierTab: 'orders',
       supplierChatClientId: 'cafe-borra',
       drawerCategory: 'Todos',
       selectedVariants: {},
@@ -1138,18 +981,71 @@
       state.selectedVariants[p.id] = p.variants[0];
     });
 
-    // UTILIDAD: Formatear CLP sin decimales
+    // SINCRONIZAR CON CLOUDFLARE D1
+    async function syncFromCloudflareD1(silent = false) {
+      if (!isApiConfigured()) {
+        document.getElementById('db-sync-badge').textContent = 'Modo Local';
+        return;
+      }
+
+      try {
+        const data = await apiGetState();
+        if (data.clients && Object.keys(data.clients).length > 0) {
+          CLIENTS = data.clients;
+        }
+        if (Array.isArray(data.products)) {
+          PRODUCTS = data.products;
+          PRODUCTS.forEach(p => {
+            if (!state.selectedVariants[p.id] || !p.variants.includes(state.selectedVariants[p.id])) {
+              state.selectedVariants[p.id] = p.variants[0];
+            }
+          });
+        }
+        if (Array.isArray(data.orders)) {
+          orders = data.orders;
+        }
+        if (data.chatThreads) {
+          chatThreads = data.chatThreads;
+        }
+
+        const badge = document.getElementById('db-sync-badge');
+        badge.textContent = 'D1 Conectado';
+        badge.className = 'inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 shrink-0';
+
+        if (state.role === 'buyer') {
+          renderBuyerChatThread();
+          if (!document.getElementById('order-drawer-backdrop').classList.contains('hidden')) {
+            renderDrawerCatalog();
+            updateDrawerTotals();
+          }
+        } else if (state.role === 'supplier') {
+          renderSupplierView();
+          if (!document.getElementById('provider-session-modal').classList.contains('hidden')) {
+            renderProviderStockList();
+          }
+        }
+      } catch (err) {
+        if (!silent) showToast('⚠️ No se pudo conectar con Cloudflare D1');
+      }
+    }
+
     function formatCLP(num) {
       return '$' + Math.round(num).toLocaleString('es-CL');
     }
 
-    // UTILIDAD: Obtener hora actual HH:MM
     function getCurrentTime() {
       const now = new Date();
       return now.toTimeString().slice(0, 5);
     }
 
-    // UTILIDAD: Toast flotante
+    function getCurrentDateCL() {
+      const now = new Date();
+      const dd = String(now.getDate()).padStart(2, '0');
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const yyyy = now.getFullYear();
+      return `${dd}-${mm}-${yyyy}`;
+    }
+
     function showToast(msg) {
       const container = document.getElementById('toast-container');
       const el = document.createElement('div');
@@ -1163,7 +1059,6 @@
       }, 2500);
     }
 
-    // UTILIDAD: Copiar texto compatible con iframes
     function copyTextSafe(text, toastMsg) {
       const ta = document.createElement('textarea');
       ta.value = text;
@@ -1181,12 +1076,13 @@
     }
 
     // =====================================================================
-    // ENTRADA INICIAL Y CAMBIO DE ROL (CLIENTE O PROVEEDOR)
+    // ENTRADA INICIAL Y CAMBIO DE ROL
     // =====================================================================
-    function enterAsRole(role) {
+    async function enterAsRole(role) {
       document.getElementById('role-gate-screen').classList.add('hidden');
       document.getElementById('top-nav-bar').classList.remove('hidden');
       switchRole(role);
+      await syncFromCloudflareD1();
     }
 
     function returnToRoleGate() {
@@ -1225,7 +1121,6 @@
     }
 
     function updateTopBadges() {
-      // Badge de chat en pestaña proveedor
       const supChatBadge = document.getElementById('badge-supplier-chat');
       if (state.unreadForSupplier > 0) {
         supChatBadge.textContent = state.unreadForSupplier;
@@ -1236,10 +1131,10 @@
     }
 
     // =====================================================================
-    // VISTA CLIENTE: LINK EXCLUSIVO + CHAT FLUIDO + CATÁLOGO
+    // VISTA CLIENTE
     // =====================================================================
     function getActiveClient() {
-      return CLIENTS[state.activeBuyerId];
+      return CLIENTS[state.activeBuyerId] || Object.values(CLIENTS)[0];
     }
 
     function selectBuyerClient(clientId) {
@@ -1256,6 +1151,7 @@
 
     function renderBuyerChatThread() {
       const client = getActiveClient();
+      if (!client) return;
       document.getElementById('exclusive-link-display').textContent = client.slug;
       document.getElementById('buyer-client-selector').value = client.id;
 
@@ -1328,7 +1224,7 @@
             }">
               ${!isBuyer ? '<span class="block text-[10px] font-extrabold text-amber-800 mb-0.5">Tostaduría Cordillera</span>' : ''}
               <p>${msg.text}</p>
-              <span class="block text-[10px] mt-1 text-right ${isBuyer ? 'text-stone-400' : 'text-stone-400'}">${msg.time}</span>
+              <span class="block text-[10px] mt-1 text-right text-stone-400">${msg.time}</span>
             </div>
           </div>
         `;
@@ -1338,28 +1234,41 @@
       container.scrollTop = container.scrollHeight;
     }
 
-    function sendBuyerChatMessage(e) {
+    async function sendBuyerChatMessage(e) {
       e.preventDefault();
       const input = document.getElementById('buyer-chat-input');
       const text = input.value.trim();
       if (!text) return;
 
       const client = getActiveClient();
+      const timeNow = getCurrentTime();
+      input.value = '';
+
       chatThreads[client.id].push({
         id: 'm-' + Date.now(),
         sender: 'buyer',
         type: 'text',
         text,
-        time: getCurrentTime()
+        time: timeNow
       });
-
-      input.value = '';
-      state.unreadForSupplier += 1;
-      updateTopBadges();
       renderBuyerChatThread();
+
+      if (isApiConfigured()) {
+        try {
+          await apiPost('/api/chat', {
+            supplierId: SUPPLIER_ID,
+            clientId: client.id,
+            sender: 'buyer',
+            text,
+            time: timeNow
+          });
+          await syncFromCloudflareD1(true);
+        } catch (err) {
+          showToast('⚠️ Error guardando mensaje en D1');
+        }
+      }
     }
 
-    // CAJÓN DE CATÁLOGO DENTRO DE LA VISTA CLIENTE
     function openOrderDrawer() {
       const client = getActiveClient();
       document.getElementById('drawer-pricelist-badge').textContent = client.priceListLabel;
@@ -1378,7 +1287,7 @@
     function renderDrawerLastOrder() {
       const client = getActiveClient();
       const pillsEl = document.getElementById('drawer-last-order-pills');
-      pillsEl.innerHTML = client.lastOrderItems.map(item => {
+      pillsEl.innerHTML = (client.lastOrderItems || []).map(item => {
         const prod = PRODUCTS.find(p => p.id === item.productId);
         if (!prod) return '';
         return `
@@ -1391,7 +1300,7 @@
 
     function loadLastOrderIntoCart() {
       const client = getActiveClient();
-      client.lastOrderItems.forEach(item => {
+      (client.lastOrderItems || []).forEach(item => {
         state.selectedVariants[item.productId] = item.variant;
         const key = `${item.productId}::${item.variant}`;
         state.cart[key] = (state.cart[key] || 0) + item.qty;
@@ -1502,7 +1411,6 @@
                 </div>
               </div>
 
-              <!-- Controles Grandes - y + -->
               <div class="flex items-center gap-1 bg-bone border border-stone-200 rounded-xl p-1 shrink-0">
                 <button
                   onclick="changeCartQty('${prod.id}', -1)"
@@ -1574,18 +1482,49 @@
       }
     }
 
-    function submitOrderToChatAndSupplier() {
+    async function submitOrderToChatAndSupplier() {
       const { lines, units } = getCartTotals();
       if (units === 0) return;
 
       const client = getActiveClient();
       const note = document.getElementById('drawer-order-note').value.trim();
-      const orderId = `ORD-${state.nextOrderSeq++}`;
       const timeNow = getCurrentTime();
+      const dateNow = getCurrentDateCL();
 
+      const btn = document.getElementById('btn-submit-order');
+      btn.disabled = true;
+
+      if (isApiConfigured()) {
+        try {
+          const res = await apiPost('/api/orders', {
+            supplierId: SUPPLIER_ID,
+            clientId: client.id,
+            clientName: client.name,
+            commune: client.commune,
+            date: dateNow,
+            time: timeNow,
+            note,
+            items: lines
+          });
+
+          state.cart = {};
+          document.getElementById('drawer-order-note').value = '';
+          closeOrderDrawer();
+          await syncFromCloudflareD1(true);
+          showToast(`✓ Pedido ${res.orderId} guardado en D1 y enviado al proveedor`);
+          return;
+        } catch (err) {
+          btn.disabled = false;
+          showToast('⚠️ Error enviando pedido a D1');
+          return;
+        }
+      }
+
+      // Fallback local si no hay conexión API
+      const orderId = `ORD-${state.nextOrderSeq++}`;
       const newOrder = {
         id: orderId,
-        date: '14-12-2026',
+        date: dateNow,
         time: timeNow,
         clientId: client.id,
         clientName: client.name,
@@ -1600,14 +1539,11 @@
           kgWeight: l.kgWeight,
           qty: l.qty,
           unitPriceNet: l.unitPriceNet,
-          invoiced: false // Inicia sin facturar para que el proveedor lo marque
+          invoiced: false
         }))
       };
 
-      // Agregar pedido al listado del proveedor
       orders.unshift(newOrder);
-
-      // Publicar tarjeta estructurada en el hilo exclusivo de chat del cliente
       chatThreads[client.id].push({
         id: 'm-' + Date.now(),
         sender: 'buyer',
@@ -1616,12 +1552,10 @@
         time: timeNow
       });
 
-      // Limpiar carrito y cerrar cajón
       state.cart = {};
       document.getElementById('drawer-order-note').value = '';
       closeOrderDrawer();
       renderBuyerChatThread();
-      updateTopBadges();
       showToast(`✓ Pedido ${orderId} enviado al chat y al panel del proveedor`);
     }
 
@@ -1630,7 +1564,7 @@
     }
 
     // =====================================================================
-    // VISTA PROVEEDOR: PEDIDOS + CHECK FACTURA SII + PLANILLA EXCEL + CHAT
+    // VISTA PROVEEDOR
     // =====================================================================
     function switchSupplierTab(tab) {
       state.supplierTab = tab;
@@ -1674,36 +1608,54 @@
       document.getElementById('kpi-gross').textContent = formatCLP(totalGross);
     }
 
-    // Toggle individual de "Factura emitida" al lado de cada producto
-    function toggleItemInvoiced(orderId, lineId) {
+    async function toggleItemInvoiced(orderId, lineId) {
       const order = orders.find(o => o.id === orderId);
       if (!order) return;
       const item = order.items.find(i => i.lineId === lineId);
       if (!item) return;
 
       item.invoiced = !item.invoiced;
-      updateTopBadges();
       renderSupplierView();
       showToast(
         item.invoiced
           ? `✓ Factura SII marcada: ${item.name} (${order.clientName})`
           : `Factura desmarcada: ${item.name}`
       );
+
+      if (isApiConfigured()) {
+        try {
+          await apiPost('/api/orders/toggle-item-invoiced', {
+            lineId,
+            invoiced: item.invoiced
+          });
+        } catch (err) {
+          showToast('⚠️ Error sincronizando factura con D1');
+        }
+      }
     }
 
-    // Botón opcional para marcar o desmarcar todos los ítems de un pedido
-    function toggleAllOrderItemsInvoiced(orderId) {
+    async function toggleAllOrderItemsInvoiced(orderId) {
       const order = orders.find(o => o.id === orderId);
       if (!order) return;
       const allDone = order.items.every(i => i.invoiced);
-      order.items.forEach(i => { i.invoiced = !allDone; });
-      updateTopBadges();
+      const nextState = !allDone;
+      order.items.forEach(i => { i.invoiced = nextState; });
       renderSupplierView();
-      showToast(!allDone ? `✓ Todos los productos de ${orderId} facturados` : `Facturas de ${orderId} marcadas como pendientes`);
+      showToast(nextState ? `✓ Todos los productos de ${orderId} facturados` : `Facturas de ${orderId} marcadas como pendientes`);
+
+      if (isApiConfigured()) {
+        try {
+          await apiPost('/api/orders/toggle-all-invoiced', {
+            orderId,
+            invoiced: nextState
+          });
+        } catch (err) {
+          showToast('⚠️ Error sincronizando facturas con D1');
+        }
+      }
     }
 
     function renderOrdersAndInvoicingTab() {
-      // 1. Consolidado de Producción del Día
       const map = new Map();
       orders.forEach(o => {
         o.items.forEach(i => {
@@ -1741,7 +1693,6 @@
         </div>
       `).join('');
 
-      // 2. Pedidos desglosados producto por producto con recuadro "Factura emitida"
       const listEl = document.getElementById('supplier-orders-list');
       listEl.innerHTML = orders.map(order => {
         const invoicedCount = order.items.filter(i => i.invoiced).length;
@@ -1752,7 +1703,6 @@
 
         return `
           <div class="bg-white rounded-2xl border ${allInvoiced ? 'border-emerald-300' : 'border-stone-200'} shadow-sm overflow-hidden">
-            <!-- Cabecera del Pedido -->
             <div class="bg-stone-50/90 px-4 py-3 border-b border-stone-200 flex flex-wrap items-center justify-between gap-2">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="px-2.5 py-0.5 rounded-md bg-espresso text-white text-xs font-extrabold">${order.id}</span>
@@ -1761,7 +1711,6 @@
               </div>
 
               <div class="flex items-center gap-2.5">
-                <!-- Indicador visual de progreso de facturación -->
                 <span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${
                   allInvoiced
                     ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
@@ -1779,7 +1728,6 @@
               </div>
             </div>
 
-            <!-- Lista de Productos del Pedido con Checkbox Individual -->
             <div class="divide-y divide-stone-100">
               ${order.items.map(item => {
                 const subNet = item.unitPriceNet * item.qty;
@@ -1800,7 +1748,6 @@
                       </div>
                     </div>
 
-                    <!-- RECUADRO INTERACTIVO DE FACTURA EMITIDA AL LADO DEL PRODUCTO -->
                     <label
                       class="flex items-center gap-2.5 px-3 py-2 rounded-xl border cursor-pointer select-none self-start sm:self-center transition-all ${
                         item.invoiced
@@ -1815,7 +1762,7 @@
                         onchange="toggleItemInvoiced('${order.id}', '${item.lineId}')"
                       />
                       <span class="text-xs font-extrabold">
-                        ${item.invoiced ? 'Factura emitida' : 'Factura emitida'}
+                        Factura emitida
                       </span>
                     </label>
                   </div>
@@ -1823,7 +1770,6 @@
               }).join('')}
             </div>
 
-            <!-- Pie del Pedido -->
             <div class="bg-bone px-4 py-2.5 border-t border-stone-200/80 flex flex-wrap items-center justify-between gap-2 text-xs">
               <span class="text-stone-600">${order.note ? `📝 <strong>Nota:</strong> ${order.note}` : 'Sin observaciones'}</span>
               <span class="font-extrabold text-espresso">Total Pedido Bruto: ${formatCLP(orderGross)}</span>
@@ -1833,9 +1779,6 @@
       }).join('');
     }
 
-    // =====================================================================
-    // PESTAÑA 2: PLANILLA AUTOMÁTICA (EXCEL) Y EXPORTACIÓN CSV UTF-8 BOM
-    // =====================================================================
     function getFlatSpreadsheetRows() {
       const rows = [];
       orders.forEach(order => {
@@ -1913,7 +1856,6 @@
       `;
     }
 
-    // Descarga real de CSV con UTF-8 BOM y punto y coma para Excel en español/Chile
     function downloadExcelCSV() {
       const rows = getFlatSpreadsheetRows();
       const headers = [
@@ -1948,13 +1890,12 @@
         csvLines.push(line.join(';'));
       });
 
-      // UTF-8 BOM (\uFEFF) asegura que tildes y ñ se vean perfectas al abrir directo en Excel
       const csvContent = '\uFEFF' + csvLines.join('\r\n');
       const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `Planilla_Pedidos_Tostaduria_Cordillera_14-12-2026.csv`;
+      a.download = `Planilla_Pedidos_Tostaduria_Cordillera_${getCurrentDateCL()}.csv`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -1973,7 +1914,7 @@
 
       const previewText =
 `REPORTE AUTOMÁTICO DIARIO · TOSTADURÍA CORDILLERA
-Fecha: 14-12-2026 | Pedidos activos: ${orders.length} | Líneas: ${rows.length}
+Fecha: ${getCurrentDateCL()} | Pedidos activos: ${orders.length} | Líneas: ${rows.length}
 Total Bruto del día: ${formatCLP(totalGross)} (IVA incluido)
 Ítems pendientes de factura SII: ${pendingCount}
 
@@ -1995,9 +1936,6 @@ ${summaryLines}
       copyTextSafe(txt, 'Resumen automático copiado');
     }
 
-    // =====================================================================
-    // PESTAÑA 3: CHAT CON CLIENTES EN VISTA PROVEEDOR
-    // =====================================================================
     function selectSupplierChatClient(clientId) {
       state.supplierChatClientId = clientId;
       state.unreadForSupplier = 0;
@@ -2037,6 +1975,7 @@ ${summaryLines}
       }).join('');
 
       const activeClient = CLIENTS[activeId];
+      if (!activeClient) return;
       document.getElementById('supplier-chat-header').innerHTML = `
         <div>
           <div class="flex items-center gap-2">
@@ -2089,28 +2028,40 @@ ${summaryLines}
       msgsEl.scrollTop = msgsEl.scrollHeight;
     }
 
-    function sendSupplierChatMessage(e) {
+    async function sendSupplierChatMessage(e) {
       e.preventDefault();
       const input = document.getElementById('supplier-chat-input');
       const text = input.value.trim();
       if (!text) return;
 
       const clientId = state.supplierChatClientId;
+      const timeNow = getCurrentTime();
+      input.value = '';
+
       chatThreads[clientId].push({
         id: 'm-' + Date.now(),
         sender: 'supplier',
         type: 'text',
         text,
-        time: getCurrentTime()
+        time: timeNow
       });
-
-      input.value = '';
-      if (state.activeBuyerId === clientId) {
-        state.unreadForBuyer += 1;
-      }
-      updateTopBadges();
       renderSupplierChatTab();
       showToast(`Respuesta enviada a ${CLIENTS[clientId].name}`);
+
+      if (isApiConfigured()) {
+        try {
+          await apiPost('/api/chat', {
+            supplierId: SUPPLIER_ID,
+            clientId,
+            sender: 'supplier',
+            text,
+            time: timeNow
+          });
+          await syncFromCloudflareD1(true);
+        } catch (err) {
+          showToast('⚠️ Error guardando respuesta en D1');
+        }
+      }
     }
 
     function openClientFromSupplier(clientId) {
@@ -2149,14 +2100,26 @@ ${summaryLines}
       }
     }
 
+    // Comprime imagen subida desde dispositivo para guardarla liviana en D1
     function handleProductImageUpload(event) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = function (e) {
-        currentFormImageData = e.target.result;
-        document.getElementById('prod-form-image-url').value = '';
-        renderFormPhotoPreview(currentFormImageData);
+        const img = new Image();
+        img.onload = function () {
+          const maxDim = 280;
+          const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          currentFormImageData = canvas.toDataURL('image/jpeg', 0.78);
+          document.getElementById('prod-form-image-url').value = '';
+          renderFormPhotoPreview(currentFormImageData);
+        };
+        img.src = e.target.result;
       };
       reader.readAsDataURL(file);
     }
@@ -2214,7 +2177,7 @@ ${summaryLines}
       document.getElementById('btn-cancel-edit-product').classList.remove('hidden');
     }
 
-    function saveProviderProduct(e) {
+    async function saveProviderProduct(e) {
       e.preventDefault();
       const editId = document.getElementById('prod-form-id').value;
       const name = document.getElementById('prod-form-name').value.trim();
@@ -2230,8 +2193,37 @@ ${summaryLines}
       const partnerPrice = Math.max(1, parseInt(document.getElementById('prod-form-price-partner').value, 10));
       const basePrice = Math.max(1, parseInt(document.getElementById('prod-form-price-base').value, 10));
       const inStock = document.getElementById('prod-form-instock').checked;
+      const emojiByCat = category === 'Barra y Leches' ? '🥛' : category === 'Accesorios' ? '📐' : '☕';
 
       if (!name || !unitLabel || !subtitle) return;
+
+      if (isApiConfigured()) {
+        try {
+          await apiPost('/api/products/save', {
+            id: editId || null,
+            supplierId: SUPPLIER_ID,
+            name,
+            subtitle,
+            category,
+            unitLabel,
+            kgWeight,
+            emoji: emojiByCat,
+            imageUrl: currentFormImageData,
+            inStock,
+            variants,
+            pricePartner: partnerPrice,
+            priceBase: basePrice
+          });
+          resetProductForm();
+          await syncFromCloudflareD1(true);
+          renderProviderStockList();
+          showToast(editId ? `✓ Producto actualizado en D1: ${name}` : `✓ Agregado al stock en D1: ${name}`);
+          return;
+        } catch (err) {
+          showToast('⚠️ Error guardando producto en D1');
+          return;
+        }
+      }
 
       if (editId) {
         const existing = PRODUCTS.find(p => p.id === editId);
@@ -2250,7 +2242,6 @@ ${summaryLines}
         showToast(`✓ Producto actualizado: ${name}`);
       } else {
         const newId = 'prod-' + Date.now();
-        const emojiByCat = category === 'Barra y Leches' ? '🥛' : category === 'Accesorios' ? '📐' : '☕';
         PRODUCTS.unshift({
           id: newId,
           name,
@@ -2270,17 +2261,15 @@ ${summaryLines}
 
       resetProductForm();
       renderProviderStockList();
-      // Refrescar inmediatamente el catálogo del cliente en segundo plano
       renderDrawerCatalog();
       updateDrawerTotals();
     }
 
-    function toggleProviderProductStock(productId) {
+    async function toggleProviderProductStock(productId) {
       const prod = PRODUCTS.find(p => p.id === productId);
       if (!prod) return;
       prod.inStock = prod.inStock === false ? true : false;
 
-      // Si se agota, limpiar del carrito activo del cliente
       if (!prod.inStock) {
         Object.keys(state.cart).forEach(key => {
           if (key.startsWith(`${productId}::`)) {
@@ -2293,9 +2282,20 @@ ${summaryLines}
       renderDrawerCatalog();
       updateDrawerTotals();
       showToast(prod.inStock ? `✓ En stock: ${prod.name}` : `⏸ Marcado como agotado: ${prod.name}`);
+
+      if (isApiConfigured()) {
+        try {
+          await apiPost('/api/products/toggle-stock', {
+            id: productId,
+            inStock: prod.inStock
+          });
+        } catch (err) {
+          showToast('⚠️ Error actualizando stock en D1');
+        }
+      }
     }
 
-    function deleteProviderProduct(productId) {
+    async function deleteProviderProduct(productId) {
       const idx = PRODUCTS.findIndex(p => p.id === productId);
       if (idx === -1) return;
       const removedName = PRODUCTS[idx].name;
@@ -2315,6 +2315,14 @@ ${summaryLines}
       renderDrawerCatalog();
       updateDrawerTotals();
       showToast(`🗑️ Producto eliminado del stock: ${removedName}`);
+
+      if (isApiConfigured()) {
+        try {
+          await apiPost('/api/products/delete', { id: productId });
+        } catch (err) {
+          showToast('⚠️ Error eliminando producto en D1');
+        }
+      }
     }
 
     function renderProviderStockList() {
@@ -2364,7 +2372,6 @@ ${summaryLines}
               </div>
             </div>
 
-            <!-- Acciones de Stock, Editar y Quitar -->
             <div class="flex items-center gap-1.5 self-end sm:self-center shrink-0">
               <button
                 type="button"
@@ -2400,9 +2407,15 @@ ${summaryLines}
       }).join('');
     }
 
-    // INICIALIZACIÓN (ARRANCA EN LA PANTALLA DE SELECCIÓN DE ROL)
+    // INICIALIZACIÓN Y SINCRONIZACIÓN AUTOMÁTICA CADA 6 SEGUNDOS
     window.addEventListener('DOMContentLoaded', () => {
       updateTopBadges();
+      syncFromCloudflareD1(true);
+      setInterval(() => {
+        if (state.role && isApiConfigured()) {
+          syncFromCloudflareD1(true);
+        }
+      }, 6000);
     });
   </script>
 </body>
