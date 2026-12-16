@@ -4,6 +4,38 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TakeOrder B2B · Chat Exclusivo, Pedidos y Facturación SII</title>
+  <meta name="application-name" content="TakeOrder" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="TakeOrder" />
+  <meta name="theme-color" content="#132D46" />
+  <link rel="icon" type="image/png" sizes="599x599" href="https://lh3.googleusercontent.com/pw/AP1GczPAqaQ09zWgcsMjUa28WsEq1LWBprLD_UcbjcxHQIwMBh17omu4VirjtkU10irpxyhtLQSTbWn78eB5wy0RqH2_VZe1Osh0HM71aiebYldycNsyyjQsTOw4Jx2dP5CNTZCsSqvlDSNHEw-e_DuOa2OF1g=w599-h599-s-no-gm?authuser=0" />
+  <link rel="shortcut icon" href="https://lh3.googleusercontent.com/pw/AP1GczPAqaQ09zWgcsMjUa28WsEq1LWBprLD_UcbjcxHQIwMBh17omu4VirjtkU10irpxyhtLQSTbWn78eB5wy0RqH2_VZe1Osh0HM71aiebYldycNsyyjQsTOw4Jx2dP5CNTZCsSqvlDSNHEw-e_DuOa2OF1g=w599-h599-s-no-gm?authuser=0" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://lh3.googleusercontent.com/pw/AP1GczPAqaQ09zWgcsMjUa28WsEq1LWBprLD_UcbjcxHQIwMBh17omu4VirjtkU10irpxyhtLQSTbWn78eB5wy0RqH2_VZe1Osh0HM71aiebYldycNsyyjQsTOw4Jx2dP5CNTZCsSqvlDSNHEw-e_DuOa2OF1g=w599-h599-s-no-gm?authuser=0" />
+  <link rel="apple-touch-icon" href="https://lh3.googleusercontent.com/pw/AP1GczPAqaQ09zWgcsMjUa28WsEq1LWBprLD_UcbjcxHQIwMBh17omu4VirjtkU10irpxyhtLQSTbWn78eB5wy0RqH2_VZe1Osh0HM71aiebYldycNsyyjQsTOw4Jx2dP5CNTZCsSqvlDSNHEw-e_DuOa2OF1g=w599-h599-s-no-gm?authuser=0" />
+  <link rel="manifest" id="takeorder-manifest" />
+  <script>
+    (function () {
+      const iconUrl = 'https://lh3.googleusercontent.com/pw/AP1GczPAqaQ09zWgcsMjUa28WsEq1LWBprLD_UcbjcxHQIwMBh17omu4VirjtkU10irpxyhtLQSTbWn78eB5wy0RqH2_VZe1Osh0HM71aiebYldycNsyyjQsTOw4Jx2dP5CNTZCsSqvlDSNHEw-e_DuOa2OF1g=w599-h599-s-no-gm?authuser=0';
+      const manifest = {
+        name: 'TakeOrder',
+        short_name: 'TakeOrder',
+        start_url: '.',
+        display: 'standalone',
+        background_color: '#F4F7FA',
+        theme_color: '#132D46',
+        icons: [
+          { src: iconUrl, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+          { src: iconUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
+          { src: iconUrl, sizes: '599x599', type: 'image/png', purpose: 'any maskable' }
+        ]
+      };
+      const link = document.getElementById('takeorder-manifest');
+      if (link) {
+        link.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
+      }
+    })();
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -568,6 +600,11 @@
   <div id="top-nav-bar" class="hidden sticky top-0 z-50 bg-espresso text-white border-b border-[#132D46] shadow-lg">
     <div class="max-w-6xl mx-auto px-3 py-2 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 min-w-0">
+        <img
+          src="https://lh3.googleusercontent.com/pw/AP1GczPAqaQ09zWgcsMjUa28WsEq1LWBprLD_UcbjcxHQIwMBh17omu4VirjtkU10irpxyhtLQSTbWn78eB5wy0RqH2_VZe1Osh0HM71aiebYldycNsyyjQsTOw4Jx2dP5CNTZCsSqvlDSNHEw-e_DuOa2OF1g=w599-h599-s-no-gm?authuser=0"
+          alt="TakeOrder"
+          class="w-7 h-7 rounded-lg object-cover shrink-0 shadow-sm"
+        />
         <span id="db-sync-badge" class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-[#01C38E]/20 text-[#01C38E] border border-[#01C38E]/40 shrink-0">
           MVP En Vivo
         </span>
