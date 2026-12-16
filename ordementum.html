@@ -529,7 +529,7 @@
             id="btn-save-new-client"
             class="px-5 py-2.5 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-xs font-extrabold shadow-sm"
           >
-            Crear Local y Entrar al Chat
+            Crear Local y Entrar
           </button>
         </div>
       </form>
@@ -544,7 +544,7 @@
           MVP En Vivo
         </span>
         <span id="top-role-label" class="text-xs font-semibold text-stone-200 truncate">
-          Vista Cliente · Link Chat Exclusivo
+          Vista Cliente · Proveedores por Área
         </span>
       </div>
 
@@ -576,10 +576,56 @@
   <div id="toast-container" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none w-[92%] max-w-md flex flex-col gap-2"></div>
 
   <!-- ===================================================================== -->
-  <!-- 1. VISTA CLIENTE (LINK EXCLUSIVO + CHAT FLUIDO + CATÁLOGO EN CAJÓN)   -->
+  <!-- 1. VISTA CLIENTE (DIRECTORIO POR ÁREA + CHAT EXCLUSIVO + CATÁLOGO)    -->
   <!-- ===================================================================== -->
   <main id="view-buyer" class="hidden min-h-[calc(100vh-49px)] flex justify-center">
-    <div class="w-full max-w-lg bg-chatbg min-h-[calc(100vh-49px)] shadow-2xl border-x border-stone-300 flex flex-col justify-between relative">
+
+    <!-- 1A. LISTA ORDENADA DE PROVEEDORES POR ÁREA -->
+    <div id="buyer-suppliers-directory" class="w-full max-w-3xl px-4 py-6 space-y-5">
+      <div class="bg-white rounded-3xl border border-stone-200 p-5 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-amber-100 text-amber-900">
+              Directorio Mayorista
+            </span>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-espresso mt-1">
+              Proveedores ordenados por área
+            </h1>
+            <p id="directory-client-subtitle" class="text-xs sm:text-sm text-stone-500 mt-0.5">
+              Selecciona un proveedor según su rubro para abrir el chat directo y revisar su catálogo.
+            </p>
+          </div>
+          <span id="directory-total-badge" class="self-start sm:self-center px-3 py-1 rounded-full bg-bone border border-stone-200 text-xs font-extrabold text-espresso">
+            0 proveedores
+          </span>
+        </div>
+
+        <!-- Buscador rápido -->
+        <div class="relative">
+          <input
+            id="buyer-supplier-search"
+            type="text"
+            oninput="setBuyerSupplierSearch(this.value)"
+            placeholder="Buscar proveedor por nombre, área o comuna..."
+            class="w-full bg-bone border border-stone-300 rounded-xl pl-9 pr-3.5 py-2.5 text-xs sm:text-sm text-espresso placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-600"
+          />
+          <svg class="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+          </svg>
+        </div>
+
+        <!-- Filtro por área -->
+        <div id="buyer-area-filter-tabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+        </div>
+      </div>
+
+      <!-- Contenedor de grupos ordenados por área -->
+      <div id="buyer-suppliers-grouped-list" class="space-y-5">
+      </div>
+    </div>
+
+    <!-- 1B. CANAL EXCLUSIVO DE CHAT CON EL PROVEEDOR ELEGIDO -->
+    <div id="buyer-chat-container" class="hidden w-full max-w-lg bg-chatbg min-h-[calc(100vh-49px)] shadow-2xl border-x border-stone-300 flex flex-col justify-between relative">
 
       <!-- CABECERA DEL LINK EXCLUSIVO DEL PROVEEDOR -->
       <header class="bg-white border-b border-stone-200 px-3.5 py-3 sticky top-[49px] z-30 shadow-sm">
@@ -604,8 +650,16 @@
         </div>
 
         <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <div id="buyer-supplier-avatar" class="w-10 h-10 rounded-full bg-espresso text-amber-300 flex items-center justify-center font-extrabold text-sm shrink-0 shadow-sm overflow-hidden">
+          <div class="flex items-center gap-2 min-w-0">
+            <button
+              type="button"
+              onclick="showBuyerSuppliersDirectory()"
+              title="Volver a la lista de proveedores por área"
+              class="px-2.5 py-1.5 rounded-xl bg-bone hover:bg-stone-200 border border-stone-300 text-[11px] font-extrabold text-espresso shrink-0 transition-all active:scale-95"
+            >
+              ← Áreas
+            </button>
+            <div id="buyer-supplier-avatar" class="w-9 h-9 rounded-full bg-espresso text-amber-300 flex items-center justify-center font-extrabold text-xs shrink-0 shadow-sm overflow-hidden">
               TC
             </div>
             <div class="min-w-0">
@@ -617,13 +671,13 @@
             </div>
           </div>
 
-          <!-- Lista completa de proveedores para el cliente -->
+          <!-- Selector rápido agrupado por área -->
           <div class="shrink-0">
             <select
               id="buyer-supplier-selector"
               onchange="selectBuyerSupplier(this.value)"
               aria-label="Seleccionar proveedor"
-              class="text-xs font-bold bg-amber-50 text-amber-950 border border-amber-300 rounded-xl px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-amber-600 cursor-pointer max-w-[175px]"
+              class="text-xs font-bold bg-amber-50 text-amber-950 border border-amber-300 rounded-xl px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-amber-600 cursor-pointer max-w-[155px]"
             >
             </select>
           </div>
@@ -1321,6 +1375,9 @@
       pickerRole: null,
       activeSupplierId: 'sup-cordillera',
       activeBuyerId: 'cafe-borra',
+      buyerViewMode: 'directory',
+      buyerSelectedArea: 'Todas',
+      buyerSearchQuery: '',
       supplierTab: 'orders',
       supplierChatClientId: 'cafe-borra',
       drawerCategory: 'Todos',
@@ -1341,6 +1398,47 @@
 
     function getActiveClient() {
       return CLIENTS[state.activeBuyerId] || ALL_CLIENTS_LIST.find(c => c.id === state.activeBuyerId) || Object.values(CLIENTS)[0];
+    }
+
+    function getSuppliersGroupedByArea(filterArea = 'Todas', searchQuery = '') {
+      const q = String(searchQuery || '').trim().toLowerCase();
+      const sorted = [...ALL_SUPPLIERS].sort((a, b) => {
+        const areaA = (a.category || 'General').trim();
+        const areaB = (b.category || 'General').trim();
+        const cmpArea = areaA.localeCompare(areaB, 'es', { sensitivity: 'base' });
+        if (cmpArea !== 0) return cmpArea;
+        return (a.name || '').localeCompare(b.name || '', 'es', { sensitivity: 'base' });
+      });
+
+      const groupsMap = new Map();
+      sorted.forEach(sup => {
+        const areaLabel = (sup.category || 'General').trim() || 'General';
+        const areaKey = areaLabel.toLowerCase();
+
+        if (filterArea !== 'Todas' && areaKey !== filterArea.toLowerCase()) return;
+
+        if (q) {
+          const hay = `${sup.name || ''} ${areaLabel} ${sup.commune || ''} ${sup.address || ''}`.toLowerCase();
+          if (!hay.includes(q)) return;
+        }
+
+        if (!groupsMap.has(areaKey)) {
+          groupsMap.set(areaKey, { area: areaLabel, suppliers: [] });
+        }
+        groupsMap.get(areaKey).suppliers.push(sup);
+      });
+
+      return Array.from(groupsMap.values());
+    }
+
+    function getDistinctSupplierAreas() {
+      const map = new Map();
+      ALL_SUPPLIERS.forEach(sup => {
+        const label = (sup.category || 'General').trim() || 'General';
+        const key = label.toLowerCase();
+        if (!map.has(key)) map.set(key, label);
+      });
+      return Array.from(map.values()).sort((a, b) => a.localeCompare(b, 'es', { sensitivity: 'base' }));
     }
 
     function formatCLP(num) {
@@ -1486,7 +1584,7 @@
         badge.textContent = 'Perfil Cliente';
         badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-900';
         title.textContent = 'Selecciona tu local o empresa cliente';
-        subtitle.textContent = 'Elige tu cuenta para abrir el canal directo con proveedores o registra un local nuevo.';
+        subtitle.textContent = 'Elige tu cuenta para ver la lista de proveedores por área o registra un local nuevo.';
         btnLabel.innerHTML = '<span class="w-6 h-6 rounded-lg bg-white/20 flex items-center justify-center font-extrabold text-base">+</span><span>Crear nueva cuenta de cliente</span>';
         listHeader.textContent = 'Locales y clientes registrados';
       }
@@ -1586,20 +1684,27 @@
       renderSupplierView();
     }
 
-    async function selectClientAccount(clientId) {
+    async function selectClientAccount(clientId, openDirectChat = false) {
       state.activeBuyerId = clientId;
+      state.buyerViewMode = openDirectChat ? 'chat' : 'directory';
+      state.buyerSelectedArea = 'Todas';
+      state.buyerSearchQuery = '';
+      const searchEl = document.getElementById('buyer-supplier-search');
+      if (searchEl) searchEl.value = '';
+
       await loadAccountsFromD1();
-      const client = ALL_CLIENTS_LIST.find(c => c.id === clientId);
-      if (client && client.supplierId && ALL_SUPPLIERS.some(s => s.id === client.supplierId)) {
-        state.activeSupplierId = client.supplierId;
-      } else if (ALL_SUPPLIERS.length > 0) {
+      const groups = getSuppliersGroupedByArea();
+      if (!openDirectChat && groups.length > 0 && groups[0].suppliers.length > 0) {
+        state.activeSupplierId = groups[0].suppliers[0].id;
+      } else if (ALL_SUPPLIERS.length > 0 && !ALL_SUPPLIERS.some(s => s.id === state.activeSupplierId)) {
         state.activeSupplierId = ALL_SUPPLIERS[0].id;
       }
+
       state.cart = {};
       document.getElementById('account-picker-screen').classList.add('hidden');
       document.getElementById('top-nav-bar').classList.remove('hidden');
       switchRole('buyer');
-      await syncFromCloudflareD1();
+      await syncFromCloudflareD1(true);
     }
 
     function returnToRoleGate() {
@@ -1817,7 +1922,7 @@
         e.target.reset();
         closeCreateAccountModals();
         showToast(`✓ Cliente "${createdClient.name}" creado en D1`);
-        await selectClientAccount(createdClient.id);
+        await selectClientAccount(createdClient.id, false);
       } catch (err) {
         showToast('⚠️ Error al crear cliente en D1');
       } finally {
@@ -1883,10 +1988,123 @@
     }
 
     // =====================================================================
-    // VISTA CLIENTE
+    // VISTA CLIENTE: DIRECTORIO POR ÁREA Y CHAT EXCLUSIVO
     // =====================================================================
+    function setBuyerAreaFilter(area) {
+      state.buyerSelectedArea = area;
+      renderBuyerSuppliersDirectory();
+    }
+
+    function setBuyerSupplierSearch(query) {
+      state.buyerSearchQuery = query;
+      renderBuyerSuppliersDirectory();
+    }
+
+    function showBuyerSuppliersDirectory() {
+      state.buyerViewMode = 'directory';
+      renderBuyerView();
+    }
+
+    function renderBuyerSuppliersDirectory() {
+      const client = getActiveClient();
+      const subtitleEl = document.getElementById('directory-client-subtitle');
+      if (client && subtitleEl) {
+        subtitleEl.textContent = `Conectado como ${client.name} (${client.priceListLabel}) · Elige un proveedor según su área.`;
+      }
+
+      const distinctAreas = ['Todas', ...getDistinctSupplierAreas()];
+      const tabsEl = document.getElementById('buyer-area-filter-tabs');
+      tabsEl.innerHTML = distinctAreas.map(area => {
+        const isActive = state.buyerSelectedArea.toLowerCase() === area.toLowerCase();
+        return `
+          <button
+            type="button"
+            onclick="setBuyerAreaFilter('${area.replace(/'/g, "\\'")}')"
+            class="px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all ${
+              isActive
+                ? 'bg-espresso text-white shadow-sm'
+                : 'bg-bone text-stone-600 border border-stone-200 hover:bg-stone-100'
+            }"
+          >
+            ${area}
+          </button>
+        `;
+      }).join('');
+
+      const groups = getSuppliersGroupedByArea(state.buyerSelectedArea, state.buyerSearchQuery);
+      const totalSuppliers = groups.reduce((acc, g) => acc + g.suppliers.length, 0);
+      document.getElementById('directory-total-badge').textContent =
+        `${totalSuppliers} ${totalSuppliers === 1 ? 'proveedor' : 'proveedores'}`;
+
+      const listEl = document.getElementById('buyer-suppliers-grouped-list');
+      if (groups.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-white rounded-3xl border border-stone-200 p-8 text-center text-xs sm:text-sm text-stone-500">
+            No se encontraron proveedores para esa búsqueda o área.
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = groups.map((group, groupIdx) => `
+        <div class="bg-white rounded-3xl border border-stone-200 overflow-hidden shadow-sm">
+          <div class="bg-bone px-4 sm:px-5 py-3 border-b border-stone-200 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-900 font-extrabold text-xs flex items-center justify-center shrink-0">
+                ${groupIdx + 1}
+              </span>
+              <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-espresso truncate">
+                ${group.area}
+              </h2>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-white border border-stone-200 text-[11px] font-bold text-stone-600 shrink-0">
+              ${group.suppliers.length} ${group.suppliers.length === 1 ? 'empresa' : 'empresas'}
+            </span>
+          </div>
+
+          <div class="divide-y divide-stone-100">
+            ${group.suppliers.map(sup => {
+              const initials = getInitials(sup.name);
+              const avatar = sup.logoUrl
+                ? `<img src="${sup.logoUrl}" alt="${sup.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-12 h-12 rounded-2xl object-cover border border-stone-200 shrink-0" /><div style="display:none" class="w-12 h-12 rounded-2xl bg-espresso text-amber-300 items-center justify-center font-extrabold text-sm shrink-0">${initials}</div>`
+                : `<div class="w-12 h-12 rounded-2xl bg-espresso text-amber-300 flex items-center justify-center font-extrabold text-sm shrink-0">${initials}</div>`;
+
+              return `
+                <button
+                  type="button"
+                  onclick="selectBuyerSupplier('${sup.id}')"
+                  class="w-full text-left px-4 sm:px-5 py-3.5 hover:bg-amber-50/70 transition-colors flex items-center justify-between gap-3 group"
+                >
+                  <div class="flex items-center gap-3 min-w-0">
+                    ${avatar}
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-1.5">
+                        <h3 class="text-sm sm:text-base font-extrabold text-espresso group-hover:text-amber-900 truncate">
+                          ${sup.name}
+                        </h3>
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+                      </div>
+                      <p class="text-xs text-stone-500 truncate mt-0.5">
+                        ${sup.address ? `${sup.address}${sup.commune ? `, ${sup.commune}` : ''}` : group.area}
+                        · Corte ${sup.cutOffHour || '18:00'} hrs
+                      </p>
+                    </div>
+                  </div>
+
+                  <span class="px-3 py-1.5 rounded-xl bg-amber-700 group-hover:bg-amber-800 text-white text-xs font-extrabold shrink-0 shadow-sm transition-all">
+                    Abrir chat →
+                  </span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
     async function selectBuyerSupplier(supplierId) {
       state.activeSupplierId = supplierId;
+      state.buyerViewMode = 'chat';
       state.cart = {};
       renderBuyerView();
       await syncFromCloudflareD1(true);
@@ -1921,9 +2139,14 @@
       }
 
       const supSelector = document.getElementById('buyer-supplier-selector');
-      supSelector.innerHTML = ALL_SUPPLIERS.map(s =>
-        `<option value="${s.id}" ${s.id === sup.id ? 'selected' : ''}>${s.name}</option>`
-      ).join('');
+      const groupedForSelect = getSuppliersGroupedByArea();
+      supSelector.innerHTML = groupedForSelect.map(group => `
+        <optgroup label="${group.area}">
+          ${group.suppliers.map(s =>
+            `<option value="${s.id}" ${s.id === sup.id ? 'selected' : ''}>${s.name}</option>`
+          ).join('')}
+        </optgroup>
+      `).join('');
 
       const thread = chatThreads[client.id] || [];
       const container = document.getElementById('buyer-chat-thread');
@@ -1931,7 +2154,7 @@
       const headerBanner = `
         <div class="bg-white/90 border border-stone-200/90 rounded-2xl p-3 text-center shadow-sm">
           <span class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
-            🔒 Canal Exclusivo Verificado
+            🔒 Canal Exclusivo Verificado · ${sup.category || 'Proveedor'}
           </span>
           <p class="text-xs text-stone-600 mt-1.5">
             Conectado con <strong>${sup.name}</strong> desde <strong>${client.name}</strong> (${client.priceListLabel}).
@@ -2307,7 +2530,18 @@
     }
 
     function renderBuyerView() {
-      renderBuyerChatThread();
+      const dirEl = document.getElementById('buyer-suppliers-directory');
+      const chatEl = document.getElementById('buyer-chat-container');
+
+      if (state.buyerViewMode === 'directory') {
+        dirEl.classList.remove('hidden');
+        chatEl.classList.add('hidden');
+        renderBuyerSuppliersDirectory();
+      } else {
+        dirEl.classList.add('hidden');
+        chatEl.classList.remove('hidden');
+        renderBuyerChatThread();
+      }
     }
 
     // =====================================================================
@@ -2852,6 +3086,7 @@ ${summaryLines || 'Sin movimientos registrados hoy.'}
 
     async function openClientFromSupplier(clientId) {
       state.activeBuyerId = clientId;
+      state.buyerViewMode = 'chat';
       document.getElementById('top-nav-bar').classList.remove('hidden');
       switchRole('buyer');
       await syncFromCloudflareD1(true);
