@@ -77,10 +77,10 @@
 <body class="bg-stone-200/90 text-espresso font-sans antialiased selection:bg-amber-200 selection:text-espresso">
 
   <!-- ===================================================================== -->
-  <!-- 0. PANTALLA INICIAL: SELECCIÓN DE ROL (CLIENTE O PROVEEDOR)           -->
+  <!-- 0. PANTALLA INICIAL: SELECCIÓN DE ROL (CLIENTE, PROVEEDOR O ADMIN)    -->
   <!-- ===================================================================== -->
   <div id="role-gate-screen" class="min-h-screen bg-bone flex items-center justify-center p-4">
-    <div class="w-full max-w-xl bg-white rounded-3xl border border-stone-200 shadow-xl p-6 sm:p-8 space-y-6">
+    <div class="w-full max-w-3xl bg-white rounded-3xl border border-stone-200 shadow-xl p-6 sm:p-8 space-y-6">
       <div class="text-center space-y-2">
         <div class="w-12 h-12 rounded-2xl bg-espresso text-amber-300 flex items-center justify-center font-extrabold text-base mx-auto shadow-sm">
           TO
@@ -92,11 +92,11 @@
           ¿Cómo quieres ingresar?
         </h1>
         <p class="text-xs sm:text-sm text-stone-500 max-w-md mx-auto">
-          Elige tu rol para seleccionar una cuenta existente o crear una nueva empresa en segundos.
+          Elige tu rol para seleccionar una cuenta existente, crear una nueva empresa o administrar la plataforma.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
         <!-- Opción 1: Cliente -->
         <button
           type="button"
@@ -143,6 +143,31 @@
           </div>
           <span class="inline-flex items-center gap-1 text-xs font-extrabold text-espresso">
             <span>Elegir o crear empresa proveedora</span>
+            <span>→</span>
+          </span>
+        </button>
+
+        <!-- Opción 3: Administrador -->
+        <button
+          type="button"
+          onclick="openAdminPanel()"
+          class="group text-left bg-bone hover:bg-red-50/70 border-2 border-stone-200 hover:border-red-700 rounded-2xl p-5 transition-all shadow-sm hover:shadow-md flex flex-col justify-between gap-4 active:scale-[0.99]"
+        >
+          <div class="space-y-2.5">
+            <div class="w-11 h-11 rounded-xl bg-red-800 text-white flex items-center justify-center shadow-sm">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-base font-extrabold text-espresso group-hover:text-red-900">Ingresar como Administrador</h2>
+              <p class="text-xs text-stone-500 mt-1 leading-relaxed">
+                Administra las cuentas registradas y elimina proveedores o usuarios con todos sus datos asociados.
+              </p>
+            </div>
+          </div>
+          <span class="inline-flex items-center gap-1 text-xs font-extrabold text-red-800">
+            <span>Abrir panel administrador</span>
             <span>→</span>
           </span>
         </button>
@@ -1016,6 +1041,142 @@
     </div>
   </section>
 
+  <!-- ===================================================================== -->
+  <!-- 3. VISTA ADMINISTRADOR (BORRAR PROVEEDORES Y USUARIOS CON SUS DATOS)  -->
+  <!-- ===================================================================== -->
+  <section id="view-admin" class="hidden min-h-[calc(100vh-49px)] bg-bone pb-16">
+    <div class="max-w-5xl mx-auto px-4 pt-5 space-y-5">
+
+      <!-- Cabecera Administrador -->
+      <div class="bg-white rounded-3xl border border-stone-200 p-5 shadow-sm space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-red-100 text-red-900 text-xs font-extrabold uppercase tracking-wider">
+              Panel Administrador
+            </span>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-espresso mt-1">
+              Control de Proveedores y Usuarios
+            </h1>
+            <p class="text-xs sm:text-sm text-stone-500 mt-0.5">
+              Elimina cuentas de proveedores o clientes junto con todos sus productos, pedidos, facturación SII y mensajes asociados en Cloudflare D1.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5 shrink-0">
+            <div class="bg-bone border border-stone-200/90 rounded-xl px-3 py-2">
+              <span class="text-[11px] text-stone-500 block">Proveedores</span>
+              <span id="admin-kpi-suppliers" class="text-lg font-extrabold text-espresso">0</span>
+            </div>
+            <div class="bg-bone border border-stone-200/90 rounded-xl px-3 py-2">
+              <span class="text-[11px] text-stone-500 block">Clientes</span>
+              <span id="admin-kpi-clients" class="text-lg font-extrabold text-amber-800">0</span>
+            </div>
+            <div class="bg-bone border border-stone-200/90 rounded-xl px-3 py-2">
+              <span class="text-[11px] text-stone-500 block">Total Cuentas</span>
+              <span id="admin-kpi-total" class="text-lg font-extrabold text-red-800">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Buscador -->
+        <div class="relative">
+          <input
+            id="admin-search-input"
+            type="text"
+            oninput="setAdminSearchQuery(this.value)"
+            placeholder="Buscar proveedor o cliente por nombre, RUT, rubro, correo o comuna..."
+            class="w-full bg-bone border border-stone-300 rounded-xl pl-9 pr-3.5 py-2.5 text-xs sm:text-sm text-espresso placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-red-700"
+          />
+          <svg class="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Dos columnas: Proveedores y Clientes/Usuarios -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Columna 1: Proveedores -->
+        <div class="bg-white rounded-3xl border border-stone-200 overflow-hidden shadow-sm flex flex-col">
+          <div class="bg-stone-50 px-5 py-3.5 border-b border-stone-200 flex items-center justify-between">
+            <div>
+              <h2 class="text-sm sm:text-base font-extrabold text-espresso">Empresas Proveedoras</h2>
+              <p class="text-[11px] text-stone-500">Al borrar se eliminan también su stock, pedidos y chats</p>
+            </div>
+            <span id="admin-suppliers-badge" class="px-2.5 py-0.5 rounded-full bg-white border border-stone-200 text-xs font-extrabold text-espresso">
+              0
+            </span>
+          </div>
+          <div id="admin-suppliers-list" class="divide-y divide-stone-100">
+          </div>
+        </div>
+
+        <!-- Columna 2: Clientes / Usuarios -->
+        <div class="bg-white rounded-3xl border border-stone-200 overflow-hidden shadow-sm flex flex-col">
+          <div class="bg-stone-50 px-5 py-3.5 border-b border-stone-200 flex items-center justify-between">
+            <div>
+              <h2 class="text-sm sm:text-base font-extrabold text-espresso">Clientes / Usuarios</h2>
+              <p class="text-[11px] text-stone-500">Al borrar se eliminan también sus pedidos y chats</p>
+            </div>
+            <span id="admin-clients-badge" class="px-2.5 py-0.5 rounded-full bg-white border border-stone-200 text-xs font-extrabold text-espresso">
+              0
+            </span>
+          </div>
+          <div id="admin-clients-list" class="divide-y divide-stone-100">
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MODAL: CONFIRMACIÓN DE BORRADO EN CASCADA (ADMINISTRADOR) -->
+  <div id="admin-delete-confirm-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl border border-stone-200 overflow-hidden animate-slide-up">
+      <div class="bg-red-900 text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <span class="px-2 py-0.5 rounded bg-red-700/80 text-red-100 text-[10px] font-extrabold uppercase tracking-wider">
+            Acción Irreversible
+          </span>
+          <h3 id="admin-del-modal-title" class="text-base font-extrabold mt-0.5">Eliminar Cuenta</h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeAdminDeleteModal()"
+          class="w-8 h-8 rounded-full bg-red-950/60 hover:bg-red-950 text-red-100 font-bold"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="p-5 space-y-3.5 text-xs sm:text-sm">
+        <p class="text-stone-700 leading-relaxed">
+          ¿Estás seguro de que deseas eliminar permanentemente a <strong id="admin-del-entity-name" class="text-espresso"></strong>?
+        </p>
+
+        <div id="admin-del-consequences" class="bg-red-50 border border-red-200 rounded-2xl p-3.5 text-xs text-red-950 space-y-1">
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button
+            type="button"
+            onclick="closeAdminDeleteModal()"
+            class="px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-espresso text-xs font-bold"
+          >
+            Cancelar
+          </button>
+          <button
+            type="button"
+            id="btn-confirm-admin-delete"
+            onclick="confirmAdminDelete()"
+            class="px-4 py-2.5 rounded-xl bg-red-700 hover:bg-red-800 active:scale-[0.99] text-white text-xs font-extrabold shadow-sm"
+          >
+            Sí, eliminar cuenta y datos
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL: VISTA PREVIA DE ENVÍO AUTOMÁTICO DE PLANILLA AL PROVEEDOR -->
   <div id="auto-dispatch-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-[2px] flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-xl rounded-3xl shadow-2xl overflow-hidden animate-slide-up">
@@ -1276,7 +1437,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- LÓGICA MULTI-PROVEEDOR Y MULTI-CLIENTE CONECTADA A CLOUDFLARE D1      -->
+  <!-- LÓGICA MULTI-PROVEEDOR, MULTI-CLIENTE Y ADMIN CONECTADA A D1          -->
   <!-- ===================================================================== -->
   <script>
     const API_BASE_URL = 'https://tomaorden-api.christensenjosemanuel.workers.dev';
@@ -1378,6 +1539,8 @@
       buyerViewMode: 'directory',
       buyerSelectedArea: 'Todas',
       buyerSearchQuery: '',
+      adminSearchQuery: '',
+      pendingAdminDelete: null,
       supplierTab: 'orders',
       supplierChatClientId: 'cafe-borra',
       drawerCategory: 'Todos',
@@ -1494,14 +1657,19 @@
       if (!isApiConfigured()) return;
       try {
         const data = await apiGet('/api/accounts');
-        if (Array.isArray(data.suppliers) && data.suppliers.length > 0) {
+        if (Array.isArray(data.suppliers)) {
           ALL_SUPPLIERS = data.suppliers;
         }
-        if (Array.isArray(data.clients) && data.clients.length > 0) {
+        if (Array.isArray(data.clients)) {
           ALL_CLIENTS_LIST = data.clients;
           const map = {};
           data.clients.forEach(c => { map[c.id] = c; });
           CLIENTS = map;
+        }
+        const badge = document.getElementById('db-sync-badge');
+        if (badge) {
+          badge.textContent = 'D1 Conectado';
+          badge.className = 'inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 shrink-0';
         }
       } catch (err) {
         console.warn('No se pudieron cargar cuentas desde D1:', err);
@@ -1514,12 +1682,18 @@
         return;
       }
 
+      if (state.role === 'admin') {
+        await loadAccountsFromD1();
+        renderAdminView();
+        return;
+      }
+
       try {
         const data = await apiGet(`/api/state?supplierId=${encodeURIComponent(state.activeSupplierId)}`);
-        if (Array.isArray(data.suppliers) && data.suppliers.length > 0) {
+        if (Array.isArray(data.suppliers)) {
           ALL_SUPPLIERS = data.suppliers;
         }
-        if (data.clients && Object.keys(data.clients).length > 0) {
+        if (data.clients) {
           CLIENTS = data.clients;
           ALL_CLIENTS_LIST = Object.values(data.clients);
         }
@@ -1560,7 +1734,7 @@
     }
 
     // =====================================================================
-    // SELECTOR DE ROL Y CUENTAS EXISTENTES / CREAR NUEVA
+    // SELECTOR DE ROL Y CUENTAS EXISTENTES / CREAR NUEVA / ADMIN
     // =====================================================================
     async function openAccountPicker(role) {
       state.pickerRole = role;
@@ -1594,6 +1768,17 @@
       renderAccountPickerList();
     }
 
+    async function openAdminPanel() {
+      state.adminSearchQuery = '';
+      const searchEl = document.getElementById('admin-search-input');
+      if (searchEl) searchEl.value = '';
+      document.getElementById('role-gate-screen').classList.add('hidden');
+      document.getElementById('top-nav-bar').classList.remove('hidden');
+      switchRole('admin');
+      await loadAccountsFromD1();
+      renderAdminView();
+    }
+
     function backToRoleGateFromPicker() {
       state.pickerRole = null;
       document.getElementById('account-picker-screen').classList.add('hidden');
@@ -1606,6 +1791,10 @@
 
       if (state.pickerRole === 'supplier') {
         countBadge.textContent = `${ALL_SUPPLIERS.length} ${ALL_SUPPLIERS.length === 1 ? 'empresa' : 'empresas'}`;
+        if (ALL_SUPPLIERS.length === 0) {
+          listEl.innerHTML = `<div class="col-span-full bg-bone border border-stone-200 rounded-2xl p-6 text-center text-xs text-stone-500">No hay empresas proveedoras registradas. Crea una arriba.</div>`;
+          return;
+        }
         listEl.innerHTML = ALL_SUPPLIERS.map(sup => {
           const initials = getInitials(sup.name);
           const avatar = sup.logoUrl
@@ -1636,6 +1825,10 @@
         }).join('');
       } else {
         countBadge.textContent = `${ALL_CLIENTS_LIST.length} ${ALL_CLIENTS_LIST.length === 1 ? 'local' : 'locales'}`;
+        if (ALL_CLIENTS_LIST.length === 0) {
+          listEl.innerHTML = `<div class="col-span-full bg-bone border border-stone-200 rounded-2xl p-6 text-center text-xs text-stone-500">No hay clientes registrados. Crea una cuenta arriba.</div>`;
+          return;
+        }
         listEl.innerHTML = ALL_CLIENTS_LIST.map(cli => {
           const initials = getInitials(cli.name);
           const avatar = cli.logoUrl
@@ -1713,11 +1906,206 @@
       closeAutoDispatchPreview();
       closeProviderSessionModal();
       closeCreateAccountModals();
+      closeAdminDeleteModal();
       document.getElementById('top-nav-bar').classList.add('hidden');
       document.getElementById('view-buyer').classList.add('hidden');
       document.getElementById('view-supplier').classList.add('hidden');
+      document.getElementById('view-admin').classList.add('hidden');
       document.getElementById('account-picker-screen').classList.add('hidden');
       document.getElementById('role-gate-screen').classList.remove('hidden');
+    }
+
+    // =====================================================================
+    // VISTA ADMINISTRADOR: LISTADO Y ELIMINACIÓN EN CASCADA
+    // =====================================================================
+    function setAdminSearchQuery(query) {
+      state.adminSearchQuery = query;
+      renderAdminView();
+    }
+
+    function renderAdminView() {
+      const q = String(state.adminSearchQuery || '').trim().toLowerCase();
+
+      const filteredSuppliers = ALL_SUPPLIERS.filter(sup => {
+        if (!q) return true;
+        const hay = `${sup.name || ''} ${sup.rut || ''} ${sup.category || ''} ${sup.email || ''} ${sup.commune || ''} ${sup.address || ''}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      const filteredClients = ALL_CLIENTS_LIST.filter(cli => {
+        if (!q) return true;
+        const hay = `${cli.name || ''} ${cli.rut || ''} ${cli.category || ''} ${cli.contact || ''} ${cli.email || ''} ${cli.commune || ''} ${cli.address || ''}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      document.getElementById('admin-kpi-suppliers').textContent = ALL_SUPPLIERS.length;
+      document.getElementById('admin-kpi-clients').textContent = ALL_CLIENTS_LIST.length;
+      document.getElementById('admin-kpi-total').textContent = ALL_SUPPLIERS.length + ALL_CLIENTS_LIST.length;
+
+      document.getElementById('admin-suppliers-badge').textContent = `${filteredSuppliers.length} de ${ALL_SUPPLIERS.length}`;
+      document.getElementById('admin-clients-badge').textContent = `${filteredClients.length} de ${ALL_CLIENTS_LIST.length}`;
+
+      const supListEl = document.getElementById('admin-suppliers-list');
+      if (filteredSuppliers.length === 0) {
+        supListEl.innerHTML = `<div class="p-6 text-center text-xs text-stone-500">No hay proveedores que coincidan.</div>`;
+      } else {
+        supListEl.innerHTML = filteredSuppliers.map(sup => {
+          const initials = getInitials(sup.name);
+          const avatar = sup.logoUrl
+            ? `<img src="${sup.logoUrl}" alt="${sup.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-11 h-11 rounded-xl object-cover border border-stone-200 shrink-0" /><div style="display:none" class="w-11 h-11 rounded-xl bg-espresso text-amber-300 items-center justify-center font-extrabold text-xs shrink-0">${initials}</div>`
+            : `<div class="w-11 h-11 rounded-xl bg-espresso text-amber-300 flex items-center justify-center font-extrabold text-xs shrink-0">${initials}</div>`;
+
+          return `
+            <div class="p-4 flex items-center justify-between gap-3 hover:bg-bone/60 transition-colors">
+              <div class="flex items-start gap-3 min-w-0">
+                ${avatar}
+                <div class="min-w-0">
+                  <h3 class="text-sm font-extrabold text-espresso truncate">${sup.name}</h3>
+                  <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
+                    <span class="px-2 py-0.2 rounded bg-amber-100 text-amber-900 text-[10px] font-bold">${sup.category || 'Proveedor'}</span>
+                    ${sup.rut ? `<span class="text-[11px] font-mono text-stone-500">RUT ${sup.rut}</span>` : ''}
+                  </div>
+                  <p class="text-[11px] text-stone-500 truncate mt-1">
+                    ${sup.email || ''} ${sup.commune ? `· ${sup.commune}` : ''}
+                  </p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onclick="openAdminDeleteModal('supplier', '${sup.id}')"
+                class="px-3 py-2 rounded-xl bg-red-50 hover:bg-red-700 text-red-700 hover:text-white border border-red-200 hover:border-red-700 text-xs font-extrabold transition-all shrink-0 active:scale-95"
+              >
+                Eliminar
+              </button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const cliListEl = document.getElementById('admin-clients-list');
+      if (filteredClients.length === 0) {
+        cliListEl.innerHTML = `<div class="p-6 text-center text-xs text-stone-500">No hay clientes / usuarios que coincidan.</div>`;
+      } else {
+        cliListEl.innerHTML = filteredClients.map(cli => {
+          const initials = getInitials(cli.name);
+          const avatar = cli.logoUrl
+            ? `<img src="${cli.logoUrl}" alt="${cli.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-11 h-11 rounded-xl object-cover border border-stone-200 shrink-0" /><div style="display:none" class="w-11 h-11 rounded-xl bg-amber-100 text-amber-900 items-center justify-center font-extrabold text-xs shrink-0">${initials}</div>`
+            : `<div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-900 border border-amber-200 flex items-center justify-center font-extrabold text-xs shrink-0">${initials}</div>`;
+
+          return `
+            <div class="p-4 flex items-center justify-between gap-3 hover:bg-bone/60 transition-colors">
+              <div class="flex items-start gap-3 min-w-0">
+                ${avatar}
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <h3 class="text-sm font-extrabold text-espresso truncate">${cli.name}</h3>
+                    <span class="px-1.5 py-0.2 rounded bg-stone-200 text-stone-700 text-[10px] font-bold shrink-0">${cli.priceListLabel || 'Base'}</span>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
+                    <span class="px-2 py-0.2 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-bold">${cli.category || 'Cliente'}</span>
+                    ${cli.rut ? `<span class="text-[11px] font-mono text-stone-500">RUT ${cli.rut}</span>` : ''}
+                  </div>
+                  <p class="text-[11px] text-stone-500 truncate mt-1">
+                    ${cli.contact ? `${cli.contact} · ` : ''}${cli.email || ''} ${cli.commune ? `· ${cli.commune}` : ''}
+                  </p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onclick="openAdminDeleteModal('client', '${cli.id}')"
+                class="px-3 py-2 rounded-xl bg-red-50 hover:bg-red-700 text-red-700 hover:text-white border border-red-200 hover:border-red-700 text-xs font-extrabold transition-all shrink-0 active:scale-95"
+              >
+                Eliminar
+              </button>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function openAdminDeleteModal(type, id) {
+      const entity = type === 'supplier'
+        ? ALL_SUPPLIERS.find(s => s.id === id)
+        : ALL_CLIENTS_LIST.find(c => c.id === id);
+      if (!entity) return;
+
+      state.pendingAdminDelete = { type, id, name: entity.name };
+      document.getElementById('admin-del-modal-title').textContent =
+        type === 'supplier' ? 'Eliminar Proveedor y sus Datos' : 'Eliminar Usuario / Cliente y sus Datos';
+      document.getElementById('admin-del-entity-name').textContent = entity.name;
+
+      const consequencesEl = document.getElementById('admin-del-consequences');
+      if (type === 'supplier') {
+        consequencesEl.innerHTML = `
+          <p class="font-extrabold">Se borrarán permanentemente de Cloudflare D1:</p>
+          <ul class="list-disc pl-4 space-y-0.5">
+            <li>La cuenta de la empresa proveedora</li>
+            <li>Todo su catálogo y stock de productos</li>
+            <li>Todos los pedidos y registros de facturación SII asociados</li>
+            <li>Todos los mensajes de chat con sus clientes</li>
+          </ul>
+        `;
+      } else {
+        consequencesEl.innerHTML = `
+          <p class="font-extrabold">Se borrarán permanentemente de Cloudflare D1:</p>
+          <ul class="list-disc pl-4 space-y-0.5">
+            <li>La cuenta del cliente / usuario y sus datos de despacho</li>
+            <li>Todos sus pedidos históricos y registros de facturación SII</li>
+            <li>Todos sus mensajes de chat con proveedores</li>
+          </ul>
+        `;
+      }
+
+      document.getElementById('admin-delete-confirm-modal').classList.remove('hidden');
+    }
+
+    function closeAdminDeleteModal() {
+      state.pendingAdminDelete = null;
+      document.getElementById('admin-delete-confirm-modal').classList.add('hidden');
+    }
+
+    async function confirmAdminDelete() {
+      const target = state.pendingAdminDelete;
+      if (!target) return;
+
+      const btn = document.getElementById('btn-confirm-admin-delete');
+      btn.disabled = true;
+      btn.textContent = 'Eliminando...';
+
+      try {
+        if (isApiConfigured()) {
+          const endpoint = target.type === 'supplier' ? '/api/suppliers/delete' : '/api/clients/delete';
+          await apiPost(endpoint, { id: target.id });
+        }
+
+        if (target.type === 'supplier') {
+          ALL_SUPPLIERS = ALL_SUPPLIERS.filter(s => s.id !== target.id);
+          if (state.activeSupplierId === target.id) {
+            state.activeSupplierId = ALL_SUPPLIERS[0] ? ALL_SUPPLIERS[0].id : '';
+            PRODUCTS = [];
+            orders = [];
+          }
+        } else {
+          ALL_CLIENTS_LIST = ALL_CLIENTS_LIST.filter(c => c.id !== target.id);
+          delete CLIENTS[target.id];
+          delete chatThreads[target.id];
+          orders = orders.filter(o => o.clientId !== target.id);
+          if (state.activeBuyerId === target.id) {
+            state.activeBuyerId = ALL_CLIENTS_LIST[0] ? ALL_CLIENTS_LIST[0].id : '';
+          }
+        }
+
+        closeAdminDeleteModal();
+        renderAdminView();
+        showToast(`🗑️ "${target.name}" y todos sus datos fueron eliminados`);
+      } catch (err) {
+        showToast(`⚠️ Error al eliminar en D1: ${err.message}`);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Sí, eliminar cuenta y datos';
+      }
     }
 
     // =====================================================================
@@ -1937,24 +2325,31 @@
       state.role = role;
       const buyerView = document.getElementById('view-buyer');
       const supplierView = document.getElementById('view-supplier');
+      const adminView = document.getElementById('view-admin');
       const topRoleLabel = document.getElementById('top-role-label');
       const providerCircle = document.getElementById('btn-provider-session-circle');
+
+      buyerView.classList.add('hidden');
+      supplierView.classList.add('hidden');
+      adminView.classList.add('hidden');
+      providerCircle.classList.add('hidden');
 
       if (role === 'buyer') {
         const client = getActiveClient();
         buyerView.classList.remove('hidden');
-        supplierView.classList.add('hidden');
-        providerCircle.classList.add('hidden');
         topRoleLabel.textContent = `Cliente: ${client ? client.name : 'Local'} (${client ? client.priceListLabel : ''})`;
         renderBuyerView();
-      } else {
+      } else if (role === 'supplier') {
         const sup = getActiveSupplier();
-        buyerView.classList.add('hidden');
         supplierView.classList.remove('hidden');
         providerCircle.classList.remove('hidden');
         topRoleLabel.textContent = `Proveedor: ${sup ? sup.name : 'Empresa'}`;
         updateProviderAvatars(sup);
         renderSupplierView();
+      } else if (role === 'admin') {
+        adminView.classList.remove('hidden');
+        topRoleLabel.textContent = 'Administrador · Gestión de Cuentas y Datos';
+        renderAdminView();
       }
       updateTopBadges();
     }
