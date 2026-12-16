@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TomaOrden B2B · Chat Exclusivo, Pedidos y Facturación SII</title>
+  <title>TakeOrder B2B · Chat Exclusivo, Pedidos y Facturación SII</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -82,11 +82,14 @@
   <div id="role-gate-screen" class="min-h-screen bg-bone flex items-center justify-center p-4">
     <div class="w-full max-w-3xl bg-white rounded-3xl border border-slate-200 shadow-xl p-6 sm:p-8 space-y-6">
       <div class="text-center space-y-2">
-        <div class="w-12 h-12 rounded-2xl bg-[#132D46] text-[#01C38E] flex items-center justify-center font-extrabold text-base mx-auto shadow-sm">
-          TO
-        </div>
+        <img
+          src="https://lh3.googleusercontent.com/pw/AP1GczOwUw9swQ3Ex-O94Djuw8jaiJYPKTWWBsOgp25TV5l86qlG3-JxY5uz4ycvdPwQ87fPLYaMcSDvD4zVG4YpJW0t2y9uFyAdGP83wRmj3g9tFwWA1-ryhnuQbgF47iTaaElnup1mMdYmGl2vyaPrdrUTkw=w1366-h455-s-no-gm?authuser=0"
+          alt="TakeOrder"
+          onerror="this.outerHTML='<div class=\'w-12 h-12 rounded-2xl bg-[#132D46] text-[#01C38E] flex items-center justify-center font-extrabold text-base mx-auto shadow-sm\'>TO</div>'"
+          class="h-11 sm:h-12 w-auto mx-auto object-contain"
+        />
         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#01C38E]/15 text-[#132D46]">
-          TomaOrden B2B · Plataforma Mayorista
+          TakeOrder B2B · Plataforma Mayorista
         </span>
         <h1 class="text-2xl sm:text-3xl font-extrabold text-espresso tracking-tight">
           ¿Cómo quieres ingresar?
@@ -166,7 +169,7 @@
               </p>
             </div>
           </div>
-          <span class="inline-flex items-center gap-1 text-xs font-extrabold text-espresso">
+          <span class="inline-flex items-center gap-1 text-xs font-extrabold text espresso">
             <span>Abrir panel administrador</span>
             <span>→</span>
           </span>
@@ -660,7 +663,7 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
             </svg>
             <span id="exclusive-link-display" class="text-[11px] font-mono font-semibold text-slate-700 truncate">
-              tomaorden.cl/cordillera/cafe-borra
+              takeorder.cl/cordillera/cafe-borra
             </span>
           </div>
           <button
@@ -858,7 +861,7 @@
           <div>
             <div class="flex flex-wrap items-center gap-2">
               <span class="px-2.5 py-0.5 rounded-md bg-[#01C38E]/15 text-[#132D46] text-xs font-bold">Panel Operativo Proveedor</span>
-              <span class="text-xs text-slate-500">Enlace público base: <code id="supplier-base-slug" class="font-mono text-[#132D46] font-semibold">tomaorden.cl/cordillera/...</code></span>
+              <span class="text-xs text-slate-500">Enlace público base: <code id="supplier-base-slug" class="font-mono text-[#132D46] font-semibold">takeorder.cl/cordillera/...</code></span>
             </div>
             <h1 id="supplier-header-name" class="text-xl sm:text-2xl font-extrabold text-espresso mt-1">Tostaduría Cordillera</h1>
             <p id="supplier-header-subtitle" class="text-xs sm:text-sm text-slate-500">
@@ -1492,7 +1495,7 @@
         contact: 'Camila Soto',
         priceList: 'partner',
         priceListLabel: 'Lista Partner',
-        slug: 'tomaorden.cl/cordillera/cafe-borra',
+        slug: 'takeorder.cl/cordillera/cafe-borra',
         rut: '76.891.234-5',
         category: 'Cafetería de Especialidad',
         email: 'pedidos@cafelaborra.cl',
@@ -1513,7 +1516,7 @@
         contact: 'Matías Rojas',
         priceList: 'base',
         priceListLabel: 'Lista Base',
-        slug: 'tomaorden.cl/cordillera/cafe-grano',
+        slug: 'takeorder.cl/cordillera/cafe-grano',
         rut: '77.120.456-8',
         category: 'Cafetería y Pastelería',
         email: 'contacto@cafeteriaelgrano.cl',
@@ -2295,7 +2298,7 @@
             contact,
             priceList,
             priceListLabel: priceList === 'partner' ? 'Lista Partner' : 'Lista Base',
-            slug: `tomaorden.cl/canal/${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+            slug: `takeorder.cl/canal/${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
             rut,
             category,
             email,
@@ -2511,8 +2514,8 @@
       const client = getActiveClient();
       const sup = getActiveSupplier();
       const link = sup && client
-        ? `tomaorden.cl/${sup.slug}/${client.id}`
-        : (client ? client.slug : 'tomaorden.cl');
+        ? `takeorder.cl/${sup.slug}/${client.id}`
+        : (client ? client.slug : 'takeorder.cl');
       copyTextSafe(`https://${link}`, `Link exclusivo copiado: ${link}`);
     }
 
@@ -2521,7 +2524,7 @@
       const sup = getActiveSupplier();
       if (!client || !sup) return;
 
-      const dynamicLink = `tomaorden.cl/${sup.slug}/${client.id}`;
+      const dynamicLink = `takeorder.cl/${sup.slug}/${client.id}`;
       document.getElementById('exclusive-link-display').textContent = dynamicLink;
       document.getElementById('buyer-supplier-name').textContent = sup.name;
       document.getElementById('buyer-supplier-meta').textContent = `${sup.category || 'Canal directo'} · Corte ${sup.cutOffHour || '18:00'} hrs`;
@@ -2966,7 +2969,7 @@
       const sup = getActiveSupplier();
       if (sup) {
         document.getElementById('supplier-header-name').textContent = sup.name;
-        document.getElementById('supplier-base-slug').textContent = `tomaorden.cl/${sup.slug}/...`;
+        document.getElementById('supplier-base-slug').textContent = `takeorder.cl/${sup.slug}/...`;
         document.getElementById('supplier-header-subtitle').textContent =
           `${sup.category || 'Control operativo'} · Chequeo de facturas SII y planilla automática lista para Excel.`;
       }
@@ -3388,7 +3391,7 @@ ${summaryLines || 'Sin movimientos registrados hoy.'}
 
       const activeClient = CLIENTS[activeId];
       if (!activeClient) return;
-      const dynamicLink = sup ? `tomaorden.cl/${sup.slug}/${activeClient.id}` : activeClient.slug;
+      const dynamicLink = sup ? `takeorder.cl/${sup.slug}/${activeClient.id}` : activeClient.slug;
 
       document.getElementById('supplier-chat-header').innerHTML = `
         <div>
