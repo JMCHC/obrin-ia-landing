@@ -16,11 +16,11 @@
             sans: ['Inter', 'system-ui', 'sans-serif'],
           },
           colors: {
-            bone: '#FAF8F5',
-            espresso: '#1E1916',
-            roast: '#78350F',
-            amberwarm: '#B45309',
-            chatbg: '#EFECE6'
+            bone: '#F4F7FA',
+            espresso: '#1A1E29',
+            roast: '#132D46',
+            amberwarm: '#01C38E',
+            chatbg: '#E9EEF3'
           }
         }
       }
@@ -46,7 +46,7 @@
       -webkit-appearance: none;
       width: 22px;
       height: 22px;
-      border: 2px solid #D6D3D1;
+      border: 2px solid #CBD5E1;
       border-radius: 6px;
       background-color: #FFFFFF;
       cursor: pointer;
@@ -57,41 +57,41 @@
       flex-shrink: 0;
     }
     .invoice-checkbox:hover {
-      border-color: #059669;
+      border-color: #01C38E;
     }
     .invoice-checkbox:checked {
-      background-color: #059669;
-      border-color: #059669;
+      background-color: #01C38E;
+      border-color: #01C38E;
     }
     .invoice-checkbox:checked::after {
       content: "";
       width: 6px;
       height: 11px;
-      border: solid white;
+      border: solid #1A1E29;
       border-width: 0 2.5px 2.5px 0;
       transform: rotate(45deg);
       margin-bottom: 2px;
     }
   </style>
 </head>
-<body class="bg-stone-200/90 text-espresso font-sans antialiased selection:bg-amber-200 selection:text-espresso">
+<body class="bg-slate-200/90 text-espresso font-sans antialiased selection:bg-[#01C38E]/30 selection:text-espresso">
 
   <!-- ===================================================================== -->
   <!-- 0. PANTALLA INICIAL: SELECCIÓN DE ROL (CLIENTE, PROVEEDOR O ADMIN)    -->
   <!-- ===================================================================== -->
   <div id="role-gate-screen" class="min-h-screen bg-bone flex items-center justify-center p-4">
-    <div class="w-full max-w-3xl bg-white rounded-3xl border border-stone-200 shadow-xl p-6 sm:p-8 space-y-6">
+    <div class="w-full max-w-3xl bg-white rounded-3xl border border-slate-200 shadow-xl p-6 sm:p-8 space-y-6">
       <div class="text-center space-y-2">
-        <div class="w-12 h-12 rounded-2xl bg-espresso text-amber-300 flex items-center justify-center font-extrabold text-base mx-auto shadow-sm">
+        <div class="w-12 h-12 rounded-2xl bg-[#132D46] text-[#01C38E] flex items-center justify-center font-extrabold text-base mx-auto shadow-sm">
           TO
         </div>
-        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-amber-100 text-amber-900">
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#01C38E]/15 text-[#132D46]">
           TomaOrden B2B · Plataforma Mayorista
         </span>
         <h1 class="text-2xl sm:text-3xl font-extrabold text-espresso tracking-tight">
           ¿Cómo quieres ingresar?
         </h1>
-        <p class="text-xs sm:text-sm text-stone-500 max-w-md mx-auto">
+        <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">
           Elige tu rol para seleccionar una cuenta existente, crear una nueva empresa o administrar la plataforma.
         </p>
       </div>
@@ -101,22 +101,22 @@
         <button
           type="button"
           onclick="openAccountPicker('buyer')"
-          class="group text-left bg-bone hover:bg-amber-50/80 border-2 border-stone-200 hover:border-amber-600 rounded-2xl p-5 transition-all shadow-sm hover:shadow-md flex flex-col justify-between gap-4 active:scale-[0.99]"
+          class="group text-left bg-bone hover:bg-[#01C38E]/10 border-2 border-slate-200 hover:border-[#01C38E] rounded-2xl p-5 transition-all shadow-sm hover:shadow-md flex flex-col justify-between gap-4 active:scale-[0.99]"
         >
           <div class="space-y-2.5">
-            <div class="w-11 h-11 rounded-xl bg-amber-700 text-white flex items-center justify-center shadow-sm">
+            <div class="w-11 h-11 rounded-xl bg-[#01C38E] text-[#1A1E29] flex items-center justify-center shadow-sm">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
               </svg>
             </div>
             <div>
-              <h2 class="text-base font-extrabold text-espresso group-hover:text-amber-900">Ingresar como Cliente</h2>
-              <p class="text-xs text-stone-500 mt-1 leading-relaxed">
+              <h2 class="text-base font-extrabold text-espresso group-hover:text-[#132D46]">Ingresar como Cliente</h2>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">
                 Selecciona tu local o registra tu comercio para pedir por chat directo a tus proveedores mayoristas.
               </p>
             </div>
           </div>
-          <span class="inline-flex items-center gap-1 text-xs font-extrabold text-amber-800">
+          <span class="inline-flex items-center gap-1 text-xs font-extrabold text-[#132D46] group-hover:text-[#01966d]">
             <span>Elegir o crear cuenta cliente</span>
             <span>→</span>
           </span>
@@ -126,22 +126,22 @@
         <button
           type="button"
           onclick="openAccountPicker('supplier')"
-          class="group text-left bg-bone hover:bg-stone-100 border-2 border-stone-200 hover:border-espresso rounded-2xl p-5 transition-all shadow-sm hover:shadow-md flex flex-col justify-between gap-4 active:scale-[0.99]"
+          class="group text-left bg-bone hover:bg-[#132D46]/5 border-2 border-slate-200 hover:border-[#132D46] rounded-2xl p-5 transition-all shadow-sm hover:shadow-md flex flex-col justify-between gap-4 active:scale-[0.99]"
         >
           <div class="space-y-2.5">
-            <div class="w-11 h-11 rounded-xl bg-espresso text-amber-300 flex items-center justify-center shadow-sm">
+            <div class="w-11 h-11 rounded-xl bg-[#132D46] text-[#01C38E] flex items-center justify-center shadow-sm">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
               </svg>
             </div>
             <div>
               <h2 class="text-base font-extrabold text-espresso">Ingresar como Proveedor</h2>
-              <p class="text-xs text-stone-500 mt-1 leading-relaxed">
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">
                 Selecciona tu empresa proveedora o crea una nueva para gestionar catálogo, pedidos, facturas SII y Excel.
               </p>
             </div>
           </div>
-          <span class="inline-flex items-center gap-1 text-xs font-extrabold text-espresso">
+          <span class="inline-flex items-center gap-1 text-xs font-extrabold text-[#132D46]">
             <span>Elegir o crear empresa proveedora</span>
             <span>→</span>
           </span>
@@ -151,22 +151,22 @@
         <button
           type="button"
           onclick="openAdminPanel()"
-          class="group text-left bg-bone hover:bg-red-50/70 border-2 border-stone-200 hover:border-red-700 rounded-2xl p-5 transition-all shadow-sm hover:shadow-md flex flex-col justify-between gap-4 active:scale-[0.99]"
+          class="group text-left bg-bone hover:bg-slate-100 border-2 border-slate-200 hover:border-espresso rounded-2xl p-5 transition-all shadow-sm hover:shadow-md flex flex-col justify-between gap-4 active:scale-[0.99]"
         >
           <div class="space-y-2.5">
-            <div class="w-11 h-11 rounded-xl bg-red-800 text-white flex items-center justify-center shadow-sm">
+            <div class="w-11 h-11 rounded-xl bg-espresso text-[#01C38E] flex items-center justify-center shadow-sm">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
               </svg>
             </div>
             <div>
-              <h2 class="text-base font-extrabold text-espresso group-hover:text-red-900">Ingresar como Administrador</h2>
-              <p class="text-xs text-stone-500 mt-1 leading-relaxed">
+              <h2 class="text-base font-extrabold text-espresso group-hover:text-[#132D46]">Ingresar como Administrador</h2>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">
                 Administra las cuentas registradas y elimina proveedores o usuarios con todos sus datos asociados.
               </p>
             </div>
           </div>
-          <span class="inline-flex items-center gap-1 text-xs font-extrabold text-red-800">
+          <span class="inline-flex items-center gap-1 text-xs font-extrabold text-espresso">
             <span>Abrir panel administrador</span>
             <span>→</span>
           </span>
@@ -179,16 +179,16 @@
   <!-- 0.5 SELECTOR DE CUENTAS EXISTENTES O CREACIÓN DE NUEVA CUENTA         -->
   <!-- ===================================================================== -->
   <div id="account-picker-screen" class="hidden min-h-screen bg-bone flex items-center justify-center p-4">
-    <div class="w-full max-w-2xl bg-white rounded-3xl border border-stone-200 shadow-xl p-6 sm:p-8 space-y-5">
-      <div class="flex items-start justify-between gap-3 border-b border-stone-100 pb-4">
+    <div class="w-full max-w-2xl bg-white rounded-3xl border border-slate-200 shadow-xl p-6 sm:p-8 space-y-5">
+      <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-4">
         <div>
-          <span id="picker-role-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-amber-100 text-amber-900">
+          <span id="picker-role-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#01C38E]/15 text-[#132D46]">
             Cuentas de Proveedor
           </span>
           <h1 id="picker-title" class="text-xl sm:text-2xl font-extrabold text-espresso mt-1">
             Selecciona tu empresa proveedora
           </h1>
-          <p id="picker-subtitle" class="text-xs sm:text-sm text-stone-500 mt-0.5">
+          <p id="picker-subtitle" class="text-xs sm:text-sm text-slate-500 mt-0.5">
             Elige una cuenta registrada en la base de datos o crea una nueva.
           </p>
         </div>
@@ -196,7 +196,7 @@
         <button
           type="button"
           onclick="backToRoleGateFromPicker()"
-          class="px-3 py-1.5 rounded-xl bg-bone hover:bg-stone-200 border border-stone-300 text-xs font-bold text-espresso shrink-0"
+          class="px-3 py-1.5 rounded-xl bg-bone hover:bg-slate-200 border border-slate-300 text-xs font-bold text-espresso shrink-0"
         >
           ← Volver
         </button>
@@ -207,13 +207,13 @@
         type="button"
         id="btn-open-create-account"
         onclick="openCreateAccountModal()"
-        class="w-full py-3.5 px-4 rounded-2xl bg-amber-700 hover:bg-amber-800 active:scale-[0.99] text-white font-extrabold text-xs sm:text-sm shadow-md transition-all flex items-center justify-between"
+        class="w-full py-3.5 px-4 rounded-2xl bg-[#01C38E] hover:bg-[#00ab7c] active:scale-[0.99] text-espresso font-extrabold text-xs sm:text-sm shadow-md transition-all flex items-center justify-between"
       >
         <span id="btn-create-account-label" class="flex items-center gap-2">
-          <span class="w-6 h-6 rounded-lg bg-white/20 flex items-center justify-center font-extrabold text-base">+</span>
+          <span class="w-6 h-6 rounded-lg bg-espresso/15 flex items-center justify-center font-extrabold text-base">+</span>
           <span>Crear nueva empresa proveedora</span>
         </span>
-        <span class="text-xs font-bold bg-amber-900/60 px-2.5 py-1 rounded-lg text-amber-100">
+        <span class="text-xs font-bold bg-espresso text-[#01C38E] px-2.5 py-1 rounded-lg">
           Registrar →
         </span>
       </button>
@@ -221,10 +221,10 @@
       <!-- Listado de cuentas existentes -->
       <div class="space-y-2">
         <div class="flex items-center justify-between px-1">
-          <span id="picker-list-header" class="text-xs font-extrabold uppercase tracking-wider text-stone-500">
+          <span id="picker-list-header" class="text-xs font-extrabold uppercase tracking-wider text-slate-500">
             Cuentas registradas
           </span>
-          <span id="picker-count-badge" class="text-[11px] font-bold text-stone-500">0 disponibles</span>
+          <span id="picker-count-badge" class="text-[11px] font-bold text-slate-500">0 disponibles</span>
         </div>
 
         <div id="picker-accounts-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[52vh] overflow-y-auto pr-0.5">
@@ -236,11 +236,11 @@
   <!-- ===================================================================== -->
   <!-- MODAL: CREAR NUEVO PROVEEDOR                                          -->
   <!-- ===================================================================== -->
-  <div id="create-supplier-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-5">
-    <div class="bg-bone w-full max-w-xl rounded-3xl shadow-2xl border border-stone-300 max-h-[92vh] flex flex-col overflow-hidden animate-slide-up">
-      <div class="bg-espresso text-white px-5 py-4 flex items-center justify-between shrink-0">
+  <div id="create-supplier-modal" class="hidden fixed inset-0 z-50 bg-espresso/75 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-bone w-full max-w-xl rounded-3xl shadow-2xl border border-slate-300 max-h-[92vh] flex flex-col overflow-hidden animate-slide-up">
+      <div class="bg-[#132D46] text-white px-5 py-4 flex items-center justify-between shrink-0">
         <div>
-          <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 text-[10px] font-bold uppercase tracking-wider">
+          <span class="px-2 py-0.5 rounded bg-[#01C38E]/20 text-[#01C38E] border border-[#01C38E]/40 text-[10px] font-bold uppercase tracking-wider">
             Alta de Empresa Proveedora
           </span>
           <h2 class="text-base sm:text-lg font-extrabold mt-0.5">Crear Cuenta de Proveedor</h2>
@@ -248,7 +248,7 @@
         <button
           type="button"
           onclick="closeCreateAccountModals()"
-          class="w-9 h-9 rounded-full bg-stone-800 hover:bg-stone-700 text-stone-200 flex items-center justify-center font-bold"
+          class="w-9 h-9 rounded-full bg-espresso/60 hover:bg-espresso text-white flex items-center justify-center font-bold"
         >
           ✕
         </button>
@@ -256,14 +256,14 @@
 
       <form onsubmit="submitNewSupplier(event)" class="flex-1 overflow-y-auto p-5 space-y-3.5">
         <!-- Logo / Imagen de empresa -->
-        <div class="bg-white border border-stone-200 rounded-2xl p-3.5">
+        <div class="bg-white border border-slate-200 rounded-2xl p-3.5">
           <label class="block text-xs font-extrabold text-espresso mb-2">Logo o imagen de la empresa</label>
           <div class="flex items-center gap-3">
-            <div id="new-sup-logo-preview" class="w-16 h-16 rounded-2xl bg-espresso text-amber-300 border border-stone-300 flex items-center justify-center overflow-hidden shrink-0 font-extrabold text-lg shadow-sm">
+            <div id="new-sup-logo-preview" class="w-16 h-16 rounded-2xl bg-[#132D46] text-[#01C38E] border border-slate-300 flex items-center justify-center overflow-hidden shrink-0 font-extrabold text-lg shadow-sm">
               PR
             </div>
             <div class="flex-1 min-w-0 space-y-1.5">
-              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-espresso hover:bg-stone-800 text-white text-[11px] font-bold cursor-pointer transition-all">
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#132D46] hover:bg-espresso text-white text-[11px] font-bold cursor-pointer transition-all">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                 </svg>
@@ -275,7 +275,7 @@
                 type="text"
                 oninput="handleEntityLogoUrl(this.value, 'supplier')"
                 placeholder="O pega URL del logo (https://...)"
-                class="w-full bg-bone border border-stone-300 rounded-lg px-2.5 py-1.5 text-[11px] text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+                class="w-full bg-bone border border-slate-300 rounded-lg px-2.5 py-1.5 text-[11px] text-espresso focus:outline-none focus:ring-2 focus:ring-[#01C38E]"
               />
             </div>
           </div>
@@ -283,89 +283,89 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-[11px] font-bold text-stone-700 mb-1">Nombre de la empresa *</label>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">Nombre de la empresa *</label>
             <input
               id="new-sup-name"
               type="text"
               required
               oninput="updateSupplierInitialsPreview(this.value)"
               placeholder="Ej: Panadería Artesanal Sur"
-              class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+              class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-[#01C38E]"
             />
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-stone-700 mb-1">RUT empresa (para facturas SII)</label>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">RUT empresa (para facturas SII)</label>
             <input
               id="new-sup-rut"
               type="text"
               placeholder="Ej: 77.123.456-7"
-              class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+              class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-[#01C38E]"
             />
           </div>
         </div>
 
         <div>
-          <label class="block text-[11px] font-bold text-stone-700 mb-1">¿Qué vende o a qué área pertenece? *</label>
+          <label class="block text-[11px] font-bold text-slate-700 mb-1">¿Qué vende o a qué área pertenece? *</label>
           <input
             id="new-sup-category"
             type="text"
             required
             placeholder="Ej: Panadería y Bollería Mayorista / Tostaduría / Lácteos / Abarrotes"
-            class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+            class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-[#01C38E]"
           />
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div class="sm:col-span-2">
-            <label class="block text-[11px] font-bold text-stone-700 mb-1">Dirección comercial / planta *</label>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">Dirección comercial / planta *</label>
             <input
               id="new-sup-address"
               type="text"
               required
               placeholder="Ej: Av. Santa Rosa 2450, Bodega 3"
-              class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+              class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-[#01C38E]"
             />
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-stone-700 mb-1">Comuna *</label>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">Comuna *</label>
             <input
               id="new-sup-commune"
               type="text"
               required
               placeholder="Ej: Santiago"
-              class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+              class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-[#01C38E]"
             />
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
-            <label class="block text-[11px] font-bold text-stone-700 mb-1">Correo de pedidos *</label>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">Correo de pedidos *</label>
             <input
               id="new-sup-email"
               type="email"
               required
               placeholder="ventas@empresa.cl"
-              class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+              class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-[#01C38E]"
             />
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-stone-700 mb-1">Teléfono / WhatsApp *</label>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">Teléfono / WhatsApp *</label>
             <input
               id="new-sup-phone"
               type="tel"
               required
               placeholder="+56 9 8765 4321"
-              class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+              class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-[#01C38E]"
             />
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-stone-700 mb-1">Hora corte despacho</label>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">Hora corte despacho</label>
             <input
               id="new-sup-cutoff"
               type="time"
               value="18:00"
-              class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+              class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-[#01C38E]"
             />
           </div>
         </div>
@@ -374,14 +374,14 @@
           <button
             type="button"
             onclick="closeCreateAccountModals()"
-            class="px-4 py-2.5 rounded-xl bg-white border border-stone-300 text-xs font-bold text-stone-700 hover:bg-stone-100"
+            class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100"
           >
             Cancelar
           </button>
           <button
             type="submit"
             id="btn-save-new-supplier"
-            class="px-5 py-2.5 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-xs font-extrabold shadow-sm"
+            class="px-5 py-2.5 rounded-xl bg-[#01C38E] hover:bg-[#00ab7c] text-espresso text-xs font-extrabold shadow-sm"
           >
             Crear Empresa y Entrar
           </button>
@@ -393,11 +393,11 @@
   <!-- ===================================================================== -->
   <!-- MODAL: CREAR NUEVO CLIENTE                                            -->
   <!-- ===================================================================== -->
-  <div id="create-client-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-5">
-    <div class="bg-bone w-full max-w-xl rounded-3xl shadow-2xl border border-stone-300 max-h-[92vh] flex flex-col overflow-hidden animate-slide-up">
-      <div class="bg-espresso text-white px-5 py-4 flex items-center justify-between shrink-0">
+  <div id="create-client-modal" class="hidden fixed inset-0 z-50 bg-espresso/75 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-bone w-full max-w-xl rounded-3xl shadow-2xl border border-slate-300 max-h-[92vh] flex flex-col overflow-hidden animate-slide-up">
+      <div class="bg-[#132D46] text-white px-5 py-4 flex items-center justify-between shrink-0">
         <div>
-          <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold uppercase tracking-wider">
+          <span class="px-2 py-0.5 rounded bg-[#01C38E]/20 text-[#01C38E] border border-[#01C38E]/40 text-[10px] font-bold uppercase tracking-wider">
             Alta de Local / Cliente
           </span>
           <h2 class="text-base sm:text-lg font-extrabold mt-0.5">Crear Cuenta de Cliente</h2>
@@ -405,7 +405,7 @@
         <button
           type="button"
           onclick="closeCreateAccountModals()"
-          class="w-9 h-9 rounded-full bg-stone-800 hover:bg-stone-700 text-stone-200 flex items-center justify-center font-bold"
+          class="w-9 h-9 rounded-full bg-espresso/60 hover:bg-espresso text-white flex items-center justify-center font-bold"
         >
           ✕
         </button>
@@ -413,14 +413,14 @@
 
       <form onsubmit="submitNewClient(event)" class="flex-1 overflow-y-auto p-5 space-y-3.5">
         <!-- Logo / Imagen del local -->
-        <div class="bg-white border border-stone-200 rounded-2xl p-3.5">
+        <div class="bg-white border border-slate-200 rounded-2xl p-3.5">
           <label class="block text-xs font-extrabold text-espresso mb-2">Logo o foto del local</label>
           <div class="flex items-center gap-3">
-            <div id="new-cli-logo-preview" class="w-16 h-16 rounded-2xl bg-amber-100 text-amber-900 border border-amber-300 flex items-center justify-center overflow-hidden shrink-0 font-extrabold text-lg shadow-sm">
+            <div id="new-cli-logo-preview" class="w-16 h-16 rounded-2xl bg-[#132D46] text-[#01C38E] border border-slate-300 flex items-center justify-center overflow-hidden shrink-0 font-extrabold text-lg shadow-sm">
               CL
             </div>
             <div class="flex-1 min-w-0 space-y-1.5">
-              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-espresso hover:bg-stone-800 text-white text-[11px] font-bold cursor-pointer transition-all">
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#132D46] hover:bg-espresso text-white text-[11px] font-bold cursor-pointer transition-all">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                 </svg>
@@ -432,7 +432,7 @@
                 type="text"
                 oninput="handleEntityLogoUrl(this.value, 'client')"
                 placeholder="O pega URL del logo (https://...)"
-                class="w-full bg-bone border border-stone-300 rounded-lg px-2.5 py-1.5 text-[11px] text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+                class="w-full bg-bone border border-slate-300 rounded-lg px-2.5 py-1.5 text-[11px] text-espresso focus:outline-none focus:ring-2 focus:ring-[#01C38E]"
               />
             </div>
           </div>
@@ -440,101 +440,101 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-[11px] font-bold text-stone-700 mb-1">Nombre empresa / local *</label>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">Nombre empresa / local *</label>
             <input
               id="new-cli-name"
               type="text"
               required
               oninput="updateClientInitialsPreview(this.value)"
               placeholder="Ej: Café Altura Vitacura"
-              class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+              class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-[#01C38E]"
             />
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-stone-700 mb-1">RUT empresa (para facturación SII)</label>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">RUT empresa (para facturación SII)</label>
             <input
               id="new-cli-rut"
               type="text"
               placeholder="Ej: 76.543.210-9"
-              class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+              class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-[#01C38E]"
             />
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-[11px] font-bold text-stone-700 mb-1">Rubro / ¿Qué vende o área? *</label>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">Rubro / ¿Qué vende o área? *</label>
             <input
               id="new-cli-category"
               type="text"
               required
               placeholder="Ej: Cafetería / Restaurante / Minimarket"
-              class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+              class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-[#01C38E]"
             />
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-stone-700 mb-1">Persona encargada / contacto *</label>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">Persona encargada / contacto *</label>
             <input
               id="new-cli-contact"
               type="text"
               required
               placeholder="Ej: Sofía Méndez"
-              class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+              class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-[#01C38E]"
             />
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-[11px] font-bold text-stone-700 mb-1">Correo electrónico *</label>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">Correo electrónico *</label>
             <input
               id="new-cli-email"
               type="email"
               required
               placeholder="compras@tulocal.cl"
-              class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+              class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-[#01C38E]"
             />
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-stone-700 mb-1">Número de teléfono / WhatsApp *</label>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">Número de teléfono / WhatsApp *</label>
             <input
               id="new-cli-phone"
               type="tel"
               required
               placeholder="+56 9 9123 4567"
-              class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+              class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-[#01C38E]"
             />
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div class="sm:col-span-2">
-            <label class="block text-[11px] font-bold text-stone-700 mb-1">Dirección de despacho *</label>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">Dirección de despacho *</label>
             <input
               id="new-cli-address"
               type="text"
               required
               placeholder="Ej: Av. Vitacura 4320, Local 2"
-              class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+              class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-[#01C38E]"
             />
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-stone-700 mb-1">Comuna *</label>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">Comuna *</label>
             <input
               id="new-cli-commune"
               type="text"
               required
               placeholder="Ej: Vitacura"
-              class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+              class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-[#01C38E]"
             />
           </div>
         </div>
 
-        <div class="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-3">
-          <label class="block text-[11px] font-extrabold text-stone-800 mb-1">Lista de precios asignada</label>
+        <div class="bg-[#01C38E]/10 border border-[#01C38E]/30 rounded-2xl p-3">
+          <label class="block text-[11px] font-extrabold text-[#132D46] mb-1">Lista de precios asignada</label>
           <select
             id="new-cli-pricelist"
-            class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs font-bold text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+            class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold text-espresso focus:outline-none focus:ring-2 focus:ring-[#01C38E]"
           >
             <option value="base">Lista Base</option>
             <option value="partner">Lista Partner (Descuento)</option>
@@ -545,14 +545,14 @@
           <button
             type="button"
             onclick="closeCreateAccountModals()"
-            class="px-4 py-2.5 rounded-xl bg-white border border-stone-300 text-xs font-bold text-stone-700 hover:bg-stone-100"
+            class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100"
           >
             Cancelar
           </button>
           <button
             type="submit"
             id="btn-save-new-client"
-            class="px-5 py-2.5 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-xs font-extrabold shadow-sm"
+            class="px-5 py-2.5 rounded-xl bg-[#01C38E] hover:bg-[#00ab7c] text-espresso text-xs font-extrabold shadow-sm"
           >
             Crear Local y Entrar
           </button>
@@ -562,13 +562,13 @@
   </div>
 
   <!-- BARRA SUPERIOR FLOTANTE SEGÚN EL ROL ELEGIDO -->
-  <div id="top-nav-bar" class="hidden sticky top-0 z-50 bg-espresso text-stone-100 border-b border-stone-800 shadow-lg">
+  <div id="top-nav-bar" class="hidden sticky top-0 z-50 bg-espresso text-white border-b border-[#132D46] shadow-lg">
     <div class="max-w-6xl mx-auto px-3 py-2 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 min-w-0">
-        <span id="db-sync-badge" class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/30 shrink-0">
+        <span id="db-sync-badge" class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-[#01C38E]/20 text-[#01C38E] border border-[#01C38E]/40 shrink-0">
           MVP En Vivo
         </span>
-        <span id="top-role-label" class="text-xs font-semibold text-stone-200 truncate">
+        <span id="top-role-label" class="text-xs font-semibold text-slate-200 truncate">
           Vista Cliente · Proveedores por Área
         </span>
       </div>
@@ -577,7 +577,7 @@
         <button
           type="button"
           onclick="returnToRoleGate()"
-          class="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 border border-stone-700 text-xs font-bold text-stone-200 hover:text-white transition-all"
+          class="px-3 py-1.5 rounded-lg bg-[#132D46] hover:bg-[#1a3c5e] border border-slate-700 text-xs font-bold text-white transition-all"
         >
           Cambiar cuenta / rol
         </button>
@@ -588,10 +588,10 @@
           onclick="openProviderSessionModal()"
           title="Sesión Proveedor · Catálogo y Stock"
           aria-label="Sesión Proveedor · Catálogo y Stock"
-          class="hidden relative w-10 h-10 rounded-full bg-amber-600 hover:bg-amber-500 active:scale-95 text-white ring-2 ring-stone-700 hover:ring-amber-400/80 text-xs font-extrabold transition-all flex items-center justify-center shrink-0 shadow-md overflow-hidden"
+          class="hidden relative w-10 h-10 rounded-full bg-[#132D46] hover:bg-[#1a3c5e] active:scale-95 text-[#01C38E] ring-2 ring-[#01C38E]/50 hover:ring-[#01C38E] text-xs font-extrabold transition-all flex items-center justify-center shrink-0 shadow-md overflow-hidden"
         >
           <span id="top-provider-avatar-content">TC</span>
-          <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-500 ring-2 ring-espresso" title="Sesión activa"></span>
+          <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-[#01C38E] ring-2 ring-espresso" title="Sesión activa"></span>
         </button>
       </div>
     </div>
@@ -607,20 +607,20 @@
 
     <!-- 1A. LISTA ORDENADA DE PROVEEDORES POR ÁREA -->
     <div id="buyer-suppliers-directory" class="w-full max-w-3xl px-4 py-6 space-y-5">
-      <div class="bg-white rounded-3xl border border-stone-200 p-5 shadow-sm space-y-4">
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-amber-100 text-amber-900">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#01C38E]/15 text-[#132D46]">
               Directorio Mayorista
             </span>
             <h1 class="text-xl sm:text-2xl font-extrabold text-espresso mt-1">
               Proveedores ordenados por área
             </h1>
-            <p id="directory-client-subtitle" class="text-xs sm:text-sm text-stone-500 mt-0.5">
+            <p id="directory-client-subtitle" class="text-xs sm:text-sm text-slate-500 mt-0.5">
               Selecciona un proveedor según su rubro para abrir el chat directo y revisar su catálogo.
             </p>
           </div>
-          <span id="directory-total-badge" class="self-start sm:self-center px-3 py-1 rounded-full bg-bone border border-stone-200 text-xs font-extrabold text-espresso">
+          <span id="directory-total-badge" class="self-start sm:self-center px-3 py-1 rounded-full bg-bone border border-slate-200 text-xs font-extrabold text-[#132D46]">
             0 proveedores
           </span>
         </div>
@@ -632,9 +632,9 @@
             type="text"
             oninput="setBuyerSupplierSearch(this.value)"
             placeholder="Buscar proveedor por nombre, área o comuna..."
-            class="w-full bg-bone border border-stone-300 rounded-xl pl-9 pr-3.5 py-2.5 text-xs sm:text-sm text-espresso placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-600"
+            class="w-full bg-bone border border-slate-300 rounded-xl pl-9 pr-3.5 py-2.5 text-xs sm:text-sm text-espresso placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#01C38E]"
           />
-          <svg class="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
           </svg>
         </div>
@@ -650,22 +650,22 @@
     </div>
 
     <!-- 1B. CANAL EXCLUSIVO DE CHAT CON EL PROVEEDOR ELEGIDO -->
-    <div id="buyer-chat-container" class="hidden w-full max-w-lg bg-chatbg min-h-[calc(100vh-49px)] shadow-2xl border-x border-stone-300 flex flex-col justify-between relative">
+    <div id="buyer-chat-container" class="hidden w-full max-w-lg bg-chatbg min-h-[calc(100vh-49px)] shadow-2xl border-x border-slate-300 flex flex-col justify-between relative">
 
       <!-- CABECERA DEL LINK EXCLUSIVO DEL PROVEEDOR -->
-      <header class="bg-white border-b border-stone-200 px-3.5 py-3 sticky top-[49px] z-30 shadow-sm">
-        <div class="flex items-center justify-between gap-2 bg-bone border border-stone-200/90 rounded-xl px-2.5 py-1.5 mb-2.5">
+      <header class="bg-white border-b border-slate-200 px-3.5 py-3 sticky top-[49px] z-30 shadow-sm">
+        <div class="flex items-center justify-between gap-2 bg-bone border border-slate-200/90 rounded-xl px-2.5 py-1.5 mb-2.5">
           <div class="flex items-center gap-1.5 min-w-0">
-            <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <svg class="w-3.5 h-3.5 text-[#01C38E] shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
             </svg>
-            <span id="exclusive-link-display" class="text-[11px] font-mono font-semibold text-stone-700 truncate">
+            <span id="exclusive-link-display" class="text-[11px] font-mono font-semibold text-slate-700 truncate">
               tomaorden.cl/cordillera/cafe-borra
             </span>
           </div>
           <button
             onclick="copyCurrentBuyerLink()"
-            class="px-2 py-1 rounded-lg bg-white hover:bg-stone-100 border border-stone-200 text-[11px] font-bold text-espresso shrink-0 flex items-center gap-1 transition-all active:scale-95"
+            class="px-2 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-[11px] font-bold text-[#132D46] shrink-0 flex items-center gap-1 transition-all active:scale-95"
           >
             <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
@@ -680,19 +680,19 @@
               type="button"
               onclick="showBuyerSuppliersDirectory()"
               title="Volver a la lista de proveedores por área"
-              class="px-2.5 py-1.5 rounded-xl bg-bone hover:bg-stone-200 border border-stone-300 text-[11px] font-extrabold text-espresso shrink-0 transition-all active:scale-95"
+              class="px-2.5 py-1.5 rounded-xl bg-bone hover:bg-slate-200 border border-slate-300 text-[11px] font-extrabold text-[#132D46] shrink-0 transition-all active:scale-95"
             >
               ← Áreas
             </button>
-            <div id="buyer-supplier-avatar" class="w-9 h-9 rounded-full bg-espresso text-amber-300 flex items-center justify-center font-extrabold text-xs shrink-0 shadow-sm overflow-hidden">
+            <div id="buyer-supplier-avatar" class="w-9 h-9 rounded-full bg-[#132D46] text-[#01C38E] flex items-center justify-center font-extrabold text-xs shrink-0 shadow-sm overflow-hidden">
               TC
             </div>
             <div class="min-w-0">
               <div class="flex items-center gap-1.5">
                 <h1 id="buyer-supplier-name" class="text-sm font-extrabold text-espresso truncate">Tostaduría Cordillera</h1>
-                <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0" title="En línea"></span>
+                <span class="w-2 h-2 rounded-full bg-[#01C38E] shrink-0" title="En línea"></span>
               </div>
-              <p id="buyer-supplier-meta" class="text-[11px] text-stone-500 truncate">Canal directo · Corte despacho 18:00 hrs</p>
+              <p id="buyer-supplier-meta" class="text-[11px] text-slate-500 truncate">Canal directo · Corte despacho 18:00 hrs</p>
             </div>
           </div>
 
@@ -702,7 +702,7 @@
               id="buyer-supplier-selector"
               onchange="selectBuyerSupplier(this.value)"
               aria-label="Seleccionar proveedor"
-              class="text-xs font-bold bg-amber-50 text-amber-950 border border-amber-300 rounded-xl px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-amber-600 cursor-pointer max-w-[155px]"
+              class="text-xs font-bold bg-bone text-[#132D46] border border-slate-300 rounded-xl px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-[#01C38E] cursor-pointer max-w-[155px]"
             >
             </select>
           </div>
@@ -714,18 +714,18 @@
       </div>
 
       <!-- BARRA INFERIOR DEL CHAT -->
-      <div class="sticky bottom-0 z-30 bg-white border-t border-stone-200 px-3.5 py-3 shadow-[0_-6px_20px_rgba(0,0,0,0.06)]">
+      <div class="sticky bottom-0 z-30 bg-white border-t border-slate-200 px-3.5 py-3 shadow-[0_-6px_20px_rgba(26,30,41,0.06)]">
         <button
           onclick="openOrderDrawer()"
-          class="w-full py-3 px-4 mb-2.5 rounded-2xl bg-amber-700 hover:bg-amber-800 active:scale-[0.99] text-white font-extrabold text-sm shadow-md transition-all flex items-center justify-between"
+          class="w-full py-3 px-4 mb-2.5 rounded-2xl bg-[#01C38E] hover:bg-[#00ab7c] active:scale-[0.99] text-espresso font-extrabold text-sm shadow-md transition-all flex items-center justify-between"
         >
           <span class="flex items-center gap-2">
-            <svg class="w-5 h-5 text-amber-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <svg class="w-5 h-5 text-[#132D46]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
             </svg>
             <span>Hacer / Repetir Pedido</span>
           </span>
-          <span class="text-xs font-bold bg-amber-900/60 px-2.5 py-1 rounded-lg text-amber-100">
+          <span class="text-xs font-bold bg-espresso text-[#01C38E] px-2.5 py-1 rounded-lg">
             Ver catálogo →
           </span>
         </button>
@@ -735,12 +735,12 @@
             id="buyer-chat-input"
             type="text"
             placeholder="Escribe un mensaje a tu proveedor..."
-            class="flex-1 bg-bone border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm text-espresso placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-600"
+            class="flex-1 bg-bone border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-espresso placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#01C38E]"
           />
           <button
             type="submit"
             aria-label="Enviar mensaje"
-            class="w-11 h-11 rounded-xl bg-espresso hover:bg-stone-800 active:scale-95 text-white flex items-center justify-center shrink-0 transition-all shadow-sm"
+            class="w-11 h-11 rounded-xl bg-[#132D46] hover:bg-espresso active:scale-95 text-white flex items-center justify-center shrink-0 transition-all shadow-sm"
           >
             <svg class="w-5 h-5 translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
@@ -750,24 +750,24 @@
       </div>
 
       <!-- CAJÓN DESLIZABLE DE CATÁLOGO Y PEDIDO RÁPIDO -->
-      <div id="order-drawer-backdrop" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-[2px] flex items-end sm:items-center justify-center">
+      <div id="order-drawer-backdrop" class="hidden fixed inset-0 z-50 bg-espresso/70 backdrop-blur-[2px] flex items-end sm:items-center justify-center">
         <div class="bg-bone w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl h-[92vh] sm:h-[88vh] flex flex-col overflow-hidden animate-slide-up">
 
-          <div class="bg-white px-4 py-3.5 border-b border-stone-200 flex items-center justify-between shrink-0">
+          <div class="bg-white px-4 py-3.5 border-b border-slate-200 flex items-center justify-between shrink-0">
             <div>
               <div class="flex items-center gap-2">
                 <h2 class="text-base font-extrabold text-espresso">Nuevo Pedido Mayorista</h2>
-                <span id="drawer-pricelist-badge" class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[11px] font-bold">
+                <span id="drawer-pricelist-badge" class="px-2 py-0.5 rounded-md bg-[#01C38E]/15 text-[#132D46] text-[11px] font-bold">
                   Lista Partner
                 </span>
               </div>
-              <p id="drawer-client-subtitle" class="text-xs text-stone-500 mt-0.5">
+              <p id="drawer-client-subtitle" class="text-xs text-slate-500 mt-0.5">
                 Café La Borra · Despacho mañana AM
               </p>
             </div>
             <button
               onclick="closeOrderDrawer()"
-              class="w-9 h-9 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 flex items-center justify-center font-bold"
+              class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center font-bold"
             >
               ✕
             </button>
@@ -775,25 +775,25 @@
 
           <div class="flex-1 overflow-y-auto px-4 pt-3.5 pb-6 space-y-3.5">
 
-            <div class="bg-white rounded-2xl border border-stone-200 p-3.5 shadow-sm">
+            <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm">
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2.5">
-                  <div class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-extrabold text-sm shrink-0">
+                  <div class="w-8 h-8 rounded-xl bg-[#01C38E]/15 text-[#132D46] flex items-center justify-center font-extrabold text-sm shrink-0">
                     ↻
                   </div>
                   <div>
                     <h3 class="text-xs sm:text-sm font-extrabold text-espresso">Repetir último pedido en 1 toque</h3>
-                    <p id="drawer-last-order-meta" class="text-[11px] text-stone-500">Pedido anterior habitual</p>
+                    <p id="drawer-last-order-meta" class="text-[11px] text-slate-500">Pedido anterior habitual</p>
                   </div>
                 </div>
                 <button
                   onclick="loadLastOrderIntoCart()"
-                  class="px-3 py-2 rounded-xl bg-espresso hover:bg-stone-800 active:scale-95 text-white text-xs font-bold transition-all shrink-0"
+                  class="px-3 py-2 rounded-xl bg-[#132D46] hover:bg-espresso active:scale-95 text-white text-xs font-bold transition-all shrink-0"
                 >
                   Cargar todo
                 </button>
               </div>
-              <div id="drawer-last-order-pills" class="flex flex-wrap gap-1.5 mt-2.5 pt-2 border-t border-stone-100 text-[11px]">
+              <div id="drawer-last-order-pills" class="flex flex-wrap gap-1.5 mt-2.5 pt-2 border-t border-slate-100 text-[11px]">
               </div>
             </div>
 
@@ -803,32 +803,32 @@
             <div id="drawer-catalog-list" class="space-y-2.5">
             </div>
 
-            <div class="bg-white rounded-2xl border border-stone-200 p-3.5">
-              <label for="drawer-order-note" class="block text-xs font-bold text-stone-700 mb-1.5">
+            <div class="bg-white rounded-2xl border border-slate-200 p-3.5">
+              <label for="drawer-order-note" class="block text-xs font-bold text-slate-700 mb-1.5">
                 Nota de entrega o facturación (opcional)
               </label>
               <input
                 id="drawer-order-note"
                 type="text"
                 placeholder="Ej: Entregar antes de las 11:00 por puerta lateral"
-                class="w-full bg-bone border border-stone-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+                class="w-full bg-bone border border-slate-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-[#01C38E]"
               />
             </div>
           </div>
 
-          <div class="bg-white border-t border-stone-200 px-4 py-3.5 shadow-[0_-8px_20px_rgba(0,0,0,0.06)] shrink-0">
-            <div class="grid grid-cols-3 gap-2 text-xs mb-3 bg-bone rounded-xl p-2.5 border border-stone-200/80">
+          <div class="bg-white border-t border-slate-200 px-4 py-3.5 shadow-[0_-8px_20px_rgba(26,30,41,0.06)] shrink-0">
+            <div class="grid grid-cols-3 gap-2 text-xs mb-3 bg-bone rounded-xl p-2.5 border border-slate-200/80">
               <div>
-                <span class="text-stone-500 block text-[11px]">Subtotal Neto</span>
+                <span class="text-slate-500 block text-[11px]">Subtotal Neto</span>
                 <span id="drawer-net" class="font-bold text-espresso text-sm">$0</span>
               </div>
               <div>
-                <span class="text-stone-500 block text-[11px]">IVA (19%)</span>
+                <span class="text-slate-500 block text-[11px]">IVA (19%)</span>
                 <span id="drawer-iva" class="font-bold text-espresso text-sm">$0</span>
               </div>
               <div class="text-right">
-                <span class="text-stone-500 block text-[11px]">Total Bruto</span>
-                <span id="drawer-gross" class="font-extrabold text-amber-800 text-base">$0</span>
+                <span class="text-slate-500 block text-[11px]">Total Bruto</span>
+                <span id="drawer-gross" class="font-extrabold text-[#132D46] text-base">$0</span>
               </div>
             </div>
 
@@ -836,10 +836,10 @@
               id="btn-submit-order"
               onclick="submitOrderToChatAndSupplier()"
               disabled
-              class="w-full py-3.5 rounded-2xl font-extrabold text-sm transition-all flex items-center justify-center gap-2 bg-stone-200 text-stone-400 cursor-not-allowed"
+              class="w-full py-3.5 rounded-2xl font-extrabold text-sm transition-all flex items-center justify-center gap-2 bg-slate-200 text-slate-400 cursor-not-allowed"
             >
               <span>Enviar Pedido al Proveedor</span>
-              <span id="drawer-total-units" class="px-2 py-0.5 text-xs rounded-full bg-white/20">0</span>
+              <span id="drawer-total-units" class="px-2 py-0.5 text-xs rounded-full bg-white/30">0</span>
             </button>
           </div>
         </div>
@@ -853,74 +853,74 @@
   <section id="view-supplier" class="hidden min-h-[calc(100vh-49px)] bg-bone pb-16">
     <div class="max-w-6xl mx-auto px-4 pt-5">
 
-      <div class="bg-white rounded-2xl border border-stone-200 p-4 sm:p-5 shadow-sm mb-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm mb-5">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-900 text-xs font-bold">Panel Operativo Proveedor</span>
-              <span class="text-xs text-stone-500">Enlace público base: <code id="supplier-base-slug" class="font-mono text-espresso font-semibold">tomaorden.cl/cordillera/...</code></span>
+              <span class="px-2.5 py-0.5 rounded-md bg-[#01C38E]/15 text-[#132D46] text-xs font-bold">Panel Operativo Proveedor</span>
+              <span class="text-xs text-slate-500">Enlace público base: <code id="supplier-base-slug" class="font-mono text-[#132D46] font-semibold">tomaorden.cl/cordillera/...</code></span>
             </div>
             <h1 id="supplier-header-name" class="text-xl sm:text-2xl font-extrabold text-espresso mt-1">Tostaduría Cordillera</h1>
-            <p id="supplier-header-subtitle" class="text-xs sm:text-sm text-stone-500">
+            <p id="supplier-header-subtitle" class="text-xs sm:text-sm text-slate-500">
               Control de producción diaria, chequeo de facturas emitidas en el SII y planilla automática lista para Excel.
             </p>
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <div class="bg-bone border border-stone-200/90 rounded-xl px-3 py-2">
-              <span class="text-[11px] text-stone-500 block">Pedidos Hoy</span>
+            <div class="bg-bone border border-slate-200/90 rounded-xl px-3 py-2">
+              <span class="text-[11px] text-slate-500 block">Pedidos Hoy</span>
               <span id="kpi-orders" class="text-lg font-extrabold text-espresso">0</span>
             </div>
-            <div class="bg-bone border border-stone-200/90 rounded-xl px-3 py-2">
-              <span class="text-[11px] text-stone-500 block">Volumen / Peso</span>
-              <span id="kpi-kg" class="text-lg font-extrabold text-amber-800">0 kg</span>
+            <div class="bg-bone border border-slate-200/90 rounded-xl px-3 py-2">
+              <span class="text-[11px] text-slate-500 block">Volumen / Peso</span>
+              <span id="kpi-kg" class="text-lg font-extrabold text-[#132D46]">0 kg</span>
             </div>
-            <div class="bg-bone border border-stone-200/90 rounded-xl px-3 py-2">
-              <span class="text-[11px] text-stone-500 block">Facturas SII</span>
-              <span id="kpi-invoiced" class="text-lg font-extrabold text-emerald-700">0/0</span>
+            <div class="bg-bone border border-slate-200/90 rounded-xl px-3 py-2">
+              <span class="text-[11px] text-slate-500 block">Facturas SII</span>
+              <span id="kpi-invoiced" class="text-lg font-extrabold text-[#01966d]">0/0</span>
             </div>
-            <div class="bg-bone border border-stone-200/90 rounded-xl px-3 py-2">
-              <span class="text-[11px] text-stone-500 block">Total Bruto</span>
+            <div class="bg-bone border border-slate-200/90 rounded-xl px-3 py-2">
+              <span class="text-[11px] text-slate-500 block">Total Bruto</span>
               <span id="kpi-gross" class="text-lg font-extrabold text-espresso">$0</span>
             </div>
           </div>
         </div>
 
-        <div class="flex items-center gap-2 border-t border-stone-100 mt-4 pt-3.5 overflow-x-auto no-scrollbar">
+        <div class="flex items-center gap-2 border-t border-slate-100 mt-4 pt-3.5 overflow-x-auto no-scrollbar">
           <button
             id="sup-tab-btn-orders"
             onclick="switchSupplierTab('orders')"
-            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap bg-espresso text-white shadow-sm flex items-center gap-2"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap bg-[#132D46] text-white shadow-sm flex items-center gap-2"
           >
             <span>📦 Pedidos y Facturación</span>
           </button>
           <button
             id="sup-tab-btn-spreadsheet"
             onclick="switchSupplierTab('spreadsheet')"
-            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-stone-600 hover:bg-stone-100 flex items-center gap-2"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-slate-600 hover:bg-slate-100 flex items-center gap-2"
           >
             <span>📊 Planilla Automática (Excel)</span>
           </button>
           <button
             id="sup-tab-btn-chat"
             onclick="switchSupplierTab('chat')"
-            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-stone-600 hover:bg-stone-100 flex items-center gap-2"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-slate-600 hover:bg-slate-100 flex items-center gap-2"
           >
             <span>💬 Chat con Clientes</span>
-            <span id="badge-supplier-chat" class="hidden px-1.5 py-0.2 text-[10px] rounded-full bg-emerald-600 text-white font-extrabold">1</span>
+            <span id="badge-supplier-chat" class="hidden px-1.5 py-0.2 text-[10px] rounded-full bg-[#01C38E] text-espresso font-extrabold">1</span>
           </button>
         </div>
       </div>
 
       <!-- PESTAÑA 1: PEDIDOS Y FACTURACIÓN -->
       <div id="sup-panel-orders" class="space-y-5">
-        <div class="bg-white rounded-2xl border border-stone-200 p-4 sm:p-5 shadow-sm">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
             <div>
               <h2 class="text-base font-extrabold text-espresso">🔥 Consolidado de Producción del Día</h2>
-              <p class="text-xs text-stone-500">Suma automática de kilos y unidades a preparar según los pedidos activos.</p>
+              <p class="text-xs text-slate-500">Suma automática de kilos y unidades a preparar según los pedidos activos.</p>
             </div>
-            <span id="supplier-dispatch-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200 self-start sm:self-auto">
+            <span id="supplier-dispatch-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-[#01C38E]/15 text-[#132D46] border border-[#01C38E]/30 self-start sm:self-auto">
               Despacho: Mañana AM
             </span>
           </div>
@@ -932,7 +932,7 @@
         <div class="space-y-3">
           <div class="flex items-center justify-between px-1">
             <h2 class="text-base font-extrabold text-espresso">Detalle de Pedidos y Control de Facturas SII</h2>
-            <span class="text-xs text-stone-500">Marca cada casilla al emitir el ítem en el SII</span>
+            <span class="text-xs text-slate-500">Marca cada casilla al emitir el ítem en el SII</span>
           </div>
 
           <div id="supplier-orders-list" class="space-y-4">
@@ -942,10 +942,10 @@
 
       <!-- PESTAÑA 2: PLANILLA AUTOMÁTICA (EXCEL) -->
       <div id="sup-panel-spreadsheet" class="hidden space-y-4">
-        <div class="bg-white rounded-2xl border border-stone-200 p-4 sm:p-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <h2 class="text-base font-extrabold text-espresso">Planilla Automática de Pedidos y Facturación</h2>
-            <p class="text-xs text-stone-500 mt-0.5">
+            <p class="text-xs text-slate-500 mt-0.5">
               Se actualiza sola con cada pedido o check de factura. Lista para descargar en Excel o recibir automáticamente al cierre del día.
             </p>
           </div>
@@ -953,9 +953,9 @@
           <div class="flex flex-wrap items-center gap-2.5">
             <button
               onclick="openAutoDispatchPreview()"
-              class="px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-espresso text-xs font-bold transition-all flex items-center gap-2 border border-stone-300"
+              class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#132D46] text-xs font-bold transition-all flex items-center gap-2 border border-slate-300"
             >
-              <svg class="w-4 h-4 text-amber-800" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <svg class="w-4 h-4 text-[#132D46]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
               </svg>
               <span>Simular Envío Automático al Proveedor</span>
@@ -963,7 +963,7 @@
 
             <button
               onclick="downloadExcelCSV()"
-              class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 active:scale-[0.99] text-white text-xs font-extrabold shadow-sm transition-all flex items-center gap-2"
+              class="px-4 py-2.5 rounded-xl bg-[#01C38E] hover:bg-[#00ab7c] active:scale-[0.99] text-espresso text-xs font-extrabold shadow-sm transition-all flex items-center gap-2"
             >
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
@@ -973,11 +973,11 @@
           </div>
         </div>
 
-        <div class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
               <thead>
-                <tr class="bg-stone-100 border-b border-stone-200 text-stone-700 font-extrabold uppercase tracking-wider text-[11px]">
+                <tr class="bg-slate-100 border-b border-slate-200 text-slate-700 font-extrabold uppercase tracking-wider text-[11px]">
                   <th class="py-3 px-3 whitespace-nowrap">Fecha</th>
                   <th class="py-3 px-3 whitespace-nowrap">Cliente</th>
                   <th class="py-3 px-3 whitespace-nowrap">Producto</th>
@@ -990,9 +990,9 @@
                   <th class="py-3 px-3 text-center whitespace-nowrap">Estado Factura</th>
                 </tr>
               </thead>
-              <tbody id="spreadsheet-table-body" class="divide-y divide-stone-100">
+              <tbody id="spreadsheet-table-body" class="divide-y divide-slate-100">
               </tbody>
-              <tfoot id="spreadsheet-table-foot" class="bg-bone border-t-2 border-stone-300 font-extrabold text-espresso">
+              <tfoot id="spreadsheet-table-foot" class="bg-bone border-t-2 border-slate-300 font-extrabold text-espresso">
               </tfoot>
             </table>
           </div>
@@ -1001,34 +1001,34 @@
 
       <!-- PESTAÑA 3: CHAT CON CLIENTES -->
       <div id="sup-panel-chat" class="hidden">
-        <div class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden grid grid-cols-1 md:grid-cols-3 min-h-[540px]">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden grid grid-cols-1 md:grid-cols-3 min-h-[540px]">
 
-          <div class="border-b md:border-b-0 md:border-r border-stone-200 bg-bone/60 flex flex-col">
-            <div class="p-3.5 border-b border-stone-200 bg-white">
+          <div class="border-b md:border-b-0 md:border-r border-slate-200 bg-bone/60 flex flex-col">
+            <div class="p-3.5 border-b border-slate-200 bg-white">
               <h2 class="text-sm font-extrabold text-espresso">Canales Exclusivos por Cliente</h2>
-              <p class="text-[11px] text-stone-500">Cada local tiene su link privado conectado aquí</p>
+              <p class="text-[11px] text-slate-500">Cada local tiene su link privado conectado aquí</p>
             </div>
-            <div id="supplier-chat-client-list" class="divide-y divide-stone-200/70">
+            <div id="supplier-chat-client-list" class="divide-y divide-slate-200/70">
             </div>
           </div>
 
           <div class="md:col-span-2 flex flex-col bg-chatbg">
-            <div id="supplier-chat-header" class="bg-white px-4 py-3 border-b border-stone-200 flex items-center justify-between gap-2">
+            <div id="supplier-chat-header" class="bg-white px-4 py-3 border-b border-slate-200 flex items-center justify-between gap-2">
             </div>
 
             <div id="supplier-chat-messages" class="flex-1 p-4 space-y-3 overflow-y-auto max-h-[400px]">
             </div>
 
-            <form onsubmit="sendSupplierChatMessage(event)" class="bg-white p-3 border-t border-stone-200 flex items-center gap-2">
+            <form onsubmit="sendSupplierChatMessage(event)" class="bg-white p-3 border-t border-slate-200 flex items-center gap-2">
               <input
                 id="supplier-chat-input"
                 type="text"
                 placeholder="Responder al local (se verá al instante en la Vista Cliente)..."
-                class="flex-1 bg-bone border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+                class="flex-1 bg-bone border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-espresso focus:outline-none focus:ring-2 focus:ring-[#01C38E]"
               />
               <button
                 type="submit"
-                class="px-4 py-2.5 rounded-xl bg-espresso hover:bg-stone-800 active:scale-95 text-white text-xs font-extrabold transition-all shrink-0"
+                class="px-4 py-2.5 rounded-xl bg-[#132D46] hover:bg-espresso active:scale-95 text-white text-xs font-extrabold transition-all shrink-0"
               >
                 Enviar Respuesta
               </button>
@@ -1048,32 +1048,32 @@
     <div class="max-w-5xl mx-auto px-4 pt-5 space-y-5">
 
       <!-- Cabecera Administrador -->
-      <div class="bg-white rounded-3xl border border-stone-200 p-5 shadow-sm space-y-4">
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-4">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
-            <span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-red-100 text-red-900 text-xs font-extrabold uppercase tracking-wider">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-espresso text-[#01C38E] text-xs font-extrabold uppercase tracking-wider">
               Panel Administrador
             </span>
             <h1 class="text-xl sm:text-2xl font-extrabold text-espresso mt-1">
               Control de Proveedores y Usuarios
             </h1>
-            <p class="text-xs sm:text-sm text-stone-500 mt-0.5">
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
               Elimina cuentas de proveedores o clientes junto con todos sus productos, pedidos, facturación SII y mensajes asociados en Cloudflare D1.
             </p>
           </div>
 
           <div class="grid grid-cols-3 gap-2.5 shrink-0">
-            <div class="bg-bone border border-stone-200/90 rounded-xl px-3 py-2">
-              <span class="text-[11px] text-stone-500 block">Proveedores</span>
+            <div class="bg-bone border border-slate-200/90 rounded-xl px-3 py-2">
+              <span class="text-[11px] text-slate-500 block">Proveedores</span>
               <span id="admin-kpi-suppliers" class="text-lg font-extrabold text-espresso">0</span>
             </div>
-            <div class="bg-bone border border-stone-200/90 rounded-xl px-3 py-2">
-              <span class="text-[11px] text-stone-500 block">Clientes</span>
-              <span id="admin-kpi-clients" class="text-lg font-extrabold text-amber-800">0</span>
+            <div class="bg-bone border border-slate-200/90 rounded-xl px-3 py-2">
+              <span class="text-[11px] text-slate-500 block">Clientes</span>
+              <span id="admin-kpi-clients" class="text-lg font-extrabold text-[#132D46]">0</span>
             </div>
-            <div class="bg-bone border border-stone-200/90 rounded-xl px-3 py-2">
-              <span class="text-[11px] text-stone-500 block">Total Cuentas</span>
-              <span id="admin-kpi-total" class="text-lg font-extrabold text-red-800">0</span>
+            <div class="bg-bone border border-slate-200/90 rounded-xl px-3 py-2">
+              <span class="text-[11px] text-slate-500 block">Total Cuentas</span>
+              <span id="admin-kpi-total" class="text-lg font-extrabold text-[#01966d]">0</span>
             </div>
           </div>
         </div>
@@ -1085,9 +1085,9 @@
             type="text"
             oninput="setAdminSearchQuery(this.value)"
             placeholder="Buscar proveedor o cliente por nombre, RUT, rubro, correo o comuna..."
-            class="w-full bg-bone border border-stone-300 rounded-xl pl-9 pr-3.5 py-2.5 text-xs sm:text-sm text-espresso placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-red-700"
+            class="w-full bg-bone border border-slate-300 rounded-xl pl-9 pr-3.5 py-2.5 text-xs sm:text-sm text-espresso placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#01C38E]"
           />
-          <svg class="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
           </svg>
         </div>
@@ -1096,32 +1096,32 @@
       <!-- Dos columnas: Proveedores y Clientes/Usuarios -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <!-- Columna 1: Proveedores -->
-        <div class="bg-white rounded-3xl border border-stone-200 overflow-hidden shadow-sm flex flex-col">
-          <div class="bg-stone-50 px-5 py-3.5 border-b border-stone-200 flex items-center justify-between">
+        <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm flex flex-col">
+          <div class="bg-slate-50 px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
             <div>
               <h2 class="text-sm sm:text-base font-extrabold text-espresso">Empresas Proveedoras</h2>
-              <p class="text-[11px] text-stone-500">Al borrar se eliminan también su stock, pedidos y chats</p>
+              <p class="text-[11px] text-slate-500">Al borrar se eliminan también su stock, pedidos y chats</p>
             </div>
-            <span id="admin-suppliers-badge" class="px-2.5 py-0.5 rounded-full bg-white border border-stone-200 text-xs font-extrabold text-espresso">
+            <span id="admin-suppliers-badge" class="px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-xs font-extrabold text-espresso">
               0
             </span>
           </div>
-          <div id="admin-suppliers-list" class="divide-y divide-stone-100">
+          <div id="admin-suppliers-list" class="divide-y divide-slate-100">
           </div>
         </div>
 
         <!-- Columna 2: Clientes / Usuarios -->
-        <div class="bg-white rounded-3xl border border-stone-200 overflow-hidden shadow-sm flex flex-col">
-          <div class="bg-stone-50 px-5 py-3.5 border-b border-stone-200 flex items-center justify-between">
+        <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm flex flex-col">
+          <div class="bg-slate-50 px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
             <div>
               <h2 class="text-sm sm:text-base font-extrabold text-espresso">Clientes / Usuarios</h2>
-              <p class="text-[11px] text-stone-500">Al borrar se eliminan también sus pedidos y chats</p>
+              <p class="text-[11px] text-slate-500">Al borrar se eliminan también sus pedidos y chats</p>
             </div>
-            <span id="admin-clients-badge" class="px-2.5 py-0.5 rounded-full bg-white border border-stone-200 text-xs font-extrabold text-espresso">
+            <span id="admin-clients-badge" class="px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-xs font-extrabold text-espresso">
               0
             </span>
           </div>
-          <div id="admin-clients-list" class="divide-y divide-stone-100">
+          <div id="admin-clients-list" class="divide-y divide-slate-100">
           </div>
         </div>
       </div>
@@ -1130,8 +1130,8 @@
   </section>
 
   <!-- MODAL: CONFIRMACIÓN DE BORRADO EN CASCADA (ADMINISTRADOR) -->
-  <div id="admin-delete-confirm-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-[2px] flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl border border-stone-200 overflow-hidden animate-slide-up">
+  <div id="admin-delete-confirm-modal" class="hidden fixed inset-0 z-50 bg-espresso/75 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl border border-slate-200 overflow-hidden animate-slide-up">
       <div class="bg-red-900 text-white px-5 py-4 flex items-center justify-between">
         <div>
           <span class="px-2 py-0.5 rounded bg-red-700/80 text-red-100 text-[10px] font-extrabold uppercase tracking-wider">
@@ -1149,7 +1149,7 @@
       </div>
 
       <div class="p-5 space-y-3.5 text-xs sm:text-sm">
-        <p class="text-stone-700 leading-relaxed">
+        <p class="text-slate-700 leading-relaxed">
           ¿Estás seguro de que deseas eliminar permanentemente a <strong id="admin-del-entity-name" class="text-espresso"></strong>?
         </p>
 
@@ -1160,7 +1160,7 @@
           <button
             type="button"
             onclick="closeAdminDeleteModal()"
-            class="px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-espresso text-xs font-bold"
+            class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-espresso text-xs font-bold"
           >
             Cancelar
           </button>
@@ -1178,39 +1178,39 @@
   </div>
 
   <!-- MODAL: VISTA PREVIA DE ENVÍO AUTOMÁTICO DE PLANILLA AL PROVEEDOR -->
-  <div id="auto-dispatch-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-[2px] flex items-center justify-center p-4">
+  <div id="auto-dispatch-modal" class="hidden fixed inset-0 z-50 bg-espresso/75 backdrop-blur-[2px] flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-xl rounded-3xl shadow-2xl overflow-hidden animate-slide-up">
-      <div class="px-5 py-4 border-b border-stone-200 flex items-center justify-between">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
         <div>
-          <span id="auto-dispatch-cutoff-badge" class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 text-[10px] font-extrabold uppercase">Automatización Cierre 18:00 hrs</span>
+          <span id="auto-dispatch-cutoff-badge" class="px-2 py-0.5 rounded bg-[#01C38E]/15 text-[#132D46] text-[10px] font-extrabold uppercase">Automatización Cierre 18:00 hrs</span>
           <h3 class="text-base font-extrabold text-espresso mt-1">Envío Automático al Proveedor (Correo + WhatsApp)</h3>
         </div>
-        <button onclick="closeAutoDispatchPreview()" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold">✕</button>
+        <button onclick="closeAutoDispatchPreview()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">✕</button>
       </div>
 
       <div class="p-5 space-y-3 max-h-[75vh] overflow-y-auto">
-        <p class="text-xs text-stone-600">
+        <p class="text-xs text-slate-600">
           Así recibe <strong id="auto-dispatch-supplier-name">Tostaduría Cordillera</strong> todos los días su resumen consolidado y el archivo Excel adjunto sin tener que digitar nada:
         </p>
 
-        <div class="bg-bone border border-stone-200 rounded-2xl p-4 space-y-2 text-xs">
-          <div class="flex flex-wrap justify-between gap-2 text-stone-500 border-b border-stone-200 pb-2">
+        <div class="bg-bone border border-slate-200 rounded-2xl p-4 space-y-2 text-xs">
+          <div class="flex flex-wrap justify-between gap-2 text-slate-500 border-b border-slate-200 pb-2">
             <span id="auto-dispatch-recipient"><strong>Para:</strong> ventas@tostaduriacordillera.cl · WhatsApp +56 9 8765 4321</span>
             <span><strong>Adjunto:</strong> planilla_pedidos.csv</span>
           </div>
-          <pre id="auto-dispatch-preview-text" class="whitespace-pre-wrap font-sans text-stone-800 leading-relaxed pt-1"></pre>
+          <pre id="auto-dispatch-preview-text" class="whitespace-pre-wrap font-sans text-slate-800 leading-relaxed pt-1"></pre>
         </div>
 
         <div class="flex items-center justify-end gap-2 pt-2">
           <button
             onclick="copyAutoDispatchSummary()"
-            class="px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-espresso text-xs font-bold"
+            class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-espresso text-xs font-bold"
           >
             Copiar Resumen
           </button>
           <button
             onclick="downloadExcelCSV(); closeAutoDispatchPreview();"
-            class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold"
+            class="px-4 py-2.5 rounded-xl bg-[#01C38E] hover:bg-[#00ab7c] text-espresso text-xs font-extrabold"
           >
             Descargar CSV Adjunto
           </button>
@@ -1222,20 +1222,20 @@
   <!-- ===================================================================== -->
   <!-- MODAL: SESIÓN DEL PROVEEDOR · GESTIÓN DE STOCK, FOTOS Y PRECIOS       -->
   <!-- ===================================================================== -->
-  <div id="provider-session-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-5">
-    <div class="bg-bone w-full max-w-5xl rounded-3xl shadow-2xl border border-stone-300 h-[92vh] sm:h-[88vh] flex flex-col overflow-hidden animate-slide-up">
+  <div id="provider-session-modal" class="hidden fixed inset-0 z-50 bg-espresso/75 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-bone w-full max-w-5xl rounded-3xl shadow-2xl border border-slate-300 h-[92vh] sm:h-[88vh] flex flex-col overflow-hidden animate-slide-up">
 
-      <div class="bg-espresso text-white px-5 py-4 flex items-center justify-between gap-3 shrink-0">
+      <div class="bg-[#132D46] text-white px-5 py-4 flex items-center justify-between gap-3 shrink-0">
         <div class="flex items-center gap-3 min-w-0">
-          <div id="modal-provider-avatar" class="w-10 h-10 rounded-2xl bg-amber-600 text-white flex items-center justify-center font-extrabold text-sm shrink-0 shadow overflow-hidden">
+          <div id="modal-provider-avatar" class="w-10 h-10 rounded-2xl bg-espresso text-[#01C38E] flex items-center justify-center font-extrabold text-sm shrink-0 shadow overflow-hidden">
             TC
           </div>
           <div class="min-w-0">
             <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold uppercase tracking-wider">
+              <span class="px-2 py-0.5 rounded bg-[#01C38E]/20 text-[#01C38E] border border-[#01C38E]/40 text-[10px] font-bold uppercase tracking-wider">
                 Sesión Activa
               </span>
-              <span id="modal-provider-email" class="text-xs text-stone-400 truncate">ventas@tostaduriacordillera.cl</span>
+              <span id="modal-provider-email" class="text-xs text-slate-300 truncate">ventas@tostaduriacordillera.cl</span>
             </div>
             <h2 id="modal-provider-title" class="text-base sm:text-lg font-extrabold truncate">Sesión del Proveedor: Gestión de Stock y Catálogo</h2>
           </div>
@@ -1243,7 +1243,7 @@
 
         <button
           onclick="closeProviderSessionModal()"
-          class="w-9 h-9 rounded-full bg-stone-800 hover:bg-stone-700 text-stone-200 flex items-center justify-center font-bold shrink-0"
+          class="w-9 h-9 rounded-full bg-espresso/60 hover:bg-espresso text-white flex items-center justify-center font-bold shrink-0"
         >
           ✕
         </button>
@@ -1251,17 +1251,17 @@
 
       <div class="flex-1 overflow-y-auto p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
 
-        <div class="lg:col-span-5 bg-white rounded-2xl border border-stone-200 p-4 shadow-sm h-fit">
-          <div class="flex items-center justify-between border-b border-stone-100 pb-3 mb-3.5">
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm h-fit">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-3.5">
             <div>
               <h3 id="stock-form-title" class="text-sm font-extrabold text-espresso">➕ Agregar Producto al Stock</h3>
-              <p class="text-[11px] text-stone-500">Se actualiza al instante en el catálogo de tus clientes</p>
+              <p class="text-[11px] text-slate-500">Se actualiza al instante en el catálogo de tus clientes</p>
             </div>
             <button
               id="btn-cancel-edit-product"
               type="button"
               onclick="resetProductForm()"
-              class="hidden px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-[11px] font-bold text-stone-700"
+              class="hidden px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[11px] font-bold text-slate-700"
             >
               Cancelar edición
             </button>
@@ -1270,14 +1270,14 @@
           <form id="provider-product-form" onsubmit="saveProviderProduct(event)" class="space-y-3">
             <input type="hidden" id="prod-form-id" value="" />
 
-            <div class="bg-bone border border-stone-200 rounded-xl p-3">
+            <div class="bg-bone border border-slate-200 rounded-xl p-3">
               <label class="block text-xs font-extrabold text-espresso mb-2">Foto del producto</label>
               <div class="flex items-center gap-3">
-                <div id="prod-photo-preview" class="w-16 h-16 rounded-xl bg-white border border-stone-300 flex items-center justify-center overflow-hidden shrink-0 text-2xl shadow-sm">
+                <div id="prod-photo-preview" class="w-16 h-16 rounded-xl bg-white border border-slate-300 flex items-center justify-center overflow-hidden shrink-0 text-2xl shadow-sm">
                   📦
                 </div>
                 <div class="flex-1 min-w-0 space-y-1.5">
-                  <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-espresso hover:bg-stone-800 text-white text-[11px] font-bold cursor-pointer transition-all">
+                  <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#132D46] hover:bg-espresso text-white text-[11px] font-bold cursor-pointer transition-all">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                     </svg>
@@ -1289,7 +1289,7 @@
                     type="text"
                     oninput="handleProductImageUrlInput(this.value)"
                     placeholder="O pega URL de foto (https://...)"
-                    class="w-full bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 text-[11px] text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+                    class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-[11px] text-espresso focus:outline-none focus:ring-2 focus:ring-[#01C38E]"
                   />
                 </div>
               </div>
@@ -1297,30 +1297,30 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
-                <label class="block text-[11px] font-bold text-stone-700 mb-1">Nombre del producto *</label>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Nombre del producto *</label>
                 <input
                   id="prod-form-name"
                   type="text"
                   required
                   placeholder="Ej: Etiopía Sidamo / Pan Masa Madre"
-                  class="w-full bg-bone border border-stone-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+                  class="w-full bg-bone border border-slate-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-[#01C38E]"
                 />
               </div>
               <div>
-                <label class="block text-[11px] font-bold text-stone-700 mb-1">Formato / Unidad *</label>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Formato / Unidad *</label>
                 <input
                   id="prod-form-unit"
                   type="text"
                   required
                   placeholder="Ej: Bolsa 1 kg / Caja 10 un."
-                  class="w-full bg-bone border border-stone-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+                  class="w-full bg-bone border border-slate-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-[#01C38E]"
                 />
               </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
-                <label class="block text-[11px] font-bold text-stone-700 mb-1">Categoría *</label>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Categoría *</label>
                 <input
                   id="prod-form-category"
                   type="text"
@@ -1328,7 +1328,7 @@
                   required
                   value="Café en Grano/Molido"
                   placeholder="Ej: Panadería / Lácteos"
-                  class="w-full bg-bone border border-stone-300 rounded-xl px-3 py-2 text-xs font-semibold text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+                  class="w-full bg-bone border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold text-espresso focus:outline-none focus:ring-2 focus:ring-[#01C38E]"
                 />
                 <datalist id="product-categories-datalist">
                   <option value="Café en Grano/Molido"></option>
@@ -1339,43 +1339,43 @@
                 </datalist>
               </div>
               <div>
-                <label class="block text-[11px] font-bold text-stone-700 mb-1">Peso por unidad (kg, opcional)</label>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Peso por unidad (kg, opcional)</label>
                 <input
                   id="prod-form-kg"
                   type="number"
                   step="0.1"
                   min="0"
                   value="1"
-                  class="w-full bg-bone border border-stone-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+                  class="w-full bg-bone border border-slate-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-[#01C38E]"
                 />
               </div>
             </div>
 
             <div>
-              <label class="block text-[11px] font-bold text-stone-700 mb-1">Descripción (características o detalles) *</label>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Descripción (características o detalles) *</label>
               <textarea
                 id="prod-form-desc"
                 rows="2"
                 required
                 placeholder="Ej: Notas florales, jazmín y durazno maduro · Tueste medio"
-                class="w-full bg-bone border border-stone-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+                class="w-full bg-bone border border-slate-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-[#01C38E]"
               ></textarea>
             </div>
 
             <div>
-              <label class="block text-[11px] font-bold text-stone-700 mb-1">Variantes (separadas por coma)</label>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Variantes (separadas por coma)</label>
               <input
                 id="prod-form-variants"
                 type="text"
                 value="Estándar"
                 placeholder="Ej: Grano Entero, Molido Espresso"
-                class="w-full bg-bone border border-stone-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+                class="w-full bg-bone border border-slate-300 rounded-xl px-3 py-2 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-[#01C38E]"
               />
             </div>
 
-            <div class="grid grid-cols-2 gap-2.5 bg-amber-50/70 border border-amber-200/80 rounded-xl p-2.5">
+            <div class="grid grid-cols-2 gap-2.5 bg-[#01C38E]/10 border border-[#01C38E]/30 rounded-xl p-2.5">
               <div>
-                <label class="block text-[11px] font-extrabold text-amber-950 mb-1">Precio Neto Partner (CLP) *</label>
+                <label class="block text-[11px] font-extrabold text-[#132D46] mb-1">Precio Neto Partner (CLP) *</label>
                 <input
                   id="prod-form-price-partner"
                   type="number"
@@ -1383,12 +1383,12 @@
                   required
                   oninput="updateFormIvaPreview()"
                   placeholder="17900"
-                  class="w-full bg-white border border-amber-300 rounded-lg px-2.5 py-1.5 text-xs font-bold text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+                  class="w-full bg-white border border-[#01C38E]/50 rounded-lg px-2.5 py-1.5 text-xs font-bold text-espresso focus:outline-none focus:ring-2 focus:ring-[#01C38E]"
                 />
-                <span id="preview-partner-gross" class="block text-[10px] text-amber-900 mt-1">Con IVA: $0</span>
+                <span id="preview-partner-gross" class="block text-[10px] text-[#132D46] mt-1">Con IVA: $0</span>
               </div>
               <div>
-                <label class="block text-[11px] font-extrabold text-stone-800 mb-1">Precio Neto Base (CLP) *</label>
+                <label class="block text-[11px] font-extrabold text-slate-800 mb-1">Precio Neto Base (CLP) *</label>
                 <input
                   id="prod-form-price-base"
                   type="number"
@@ -1396,13 +1396,13 @@
                   required
                   oninput="updateFormIvaPreview()"
                   placeholder="19900"
-                  class="w-full bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 text-xs font-bold text-espresso focus:outline-none focus:ring-2 focus:ring-amber-600"
+                  class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold text-espresso focus:outline-none focus:ring-2 focus:ring-[#01C38E]"
                 />
-                <span id="preview-base-gross" class="block text-[10px] text-stone-600 mt-1">Con IVA: $0</span>
+                <span id="preview-base-gross" class="block text-[10px] text-slate-600 mt-1">Con IVA: $0</span>
               </div>
             </div>
 
-            <label class="flex items-center justify-between bg-bone border border-stone-200 rounded-xl px-3 py-2 cursor-pointer select-none">
+            <label class="flex items-center justify-between bg-bone border border-slate-200 rounded-xl px-3 py-2 cursor-pointer select-none">
               <span class="text-xs font-bold text-espresso">Disponible en stock para pedidos</span>
               <input id="prod-form-instock" type="checkbox" checked class="invoice-checkbox" />
             </label>
@@ -1410,7 +1410,7 @@
             <button
               id="btn-submit-product-form"
               type="submit"
-              class="w-full py-3 rounded-xl bg-amber-700 hover:bg-amber-800 active:scale-[0.99] text-white text-xs font-extrabold shadow-sm transition-all"
+              class="w-full py-3 rounded-xl bg-[#01C38E] hover:bg-[#00ab7c] active:scale-[0.99] text-espresso text-xs font-extrabold shadow-sm transition-all"
             >
               Guardar y Publicar en Stock
             </button>
@@ -1418,12 +1418,12 @@
         </div>
 
         <div class="lg:col-span-7 space-y-3">
-          <div class="bg-white rounded-2xl border border-stone-200 px-4 py-3 flex items-center justify-between">
+          <div class="bg-white rounded-2xl border border-slate-200 px-4 py-3 flex items-center justify-between">
             <div>
               <h3 class="text-sm font-extrabold text-espresso">Catálogo y Stock Actual</h3>
-              <p class="text-[11px] text-stone-500">Activa/pausa stock, edita precios o elimina productos</p>
+              <p class="text-[11px] text-slate-500">Activa/pausa stock, edita precios o elimina productos</p>
             </div>
-            <span id="provider-stock-count-badge" class="px-2.5 py-1 rounded-full bg-bone border border-stone-200 text-xs font-extrabold text-espresso">
+            <span id="provider-stock-count-badge" class="px-2.5 py-1 rounded-full bg-bone border border-slate-200 text-xs font-extrabold text-[#132D46]">
               0 productos
             </span>
           </div>
@@ -1624,7 +1624,7 @@
     function showToast(msg) {
       const container = document.getElementById('toast-container');
       const el = document.createElement('div');
-      el.className = 'bg-espresso text-white border border-stone-700 px-4 py-2.5 rounded-xl shadow-lg text-xs font-semibold flex items-center justify-between transition-all duration-300';
+      el.className = 'bg-espresso text-white border border-[#132D46] px-4 py-2.5 rounded-xl shadow-lg text-xs font-semibold flex items-center justify-between transition-all duration-300';
       el.textContent = msg;
       container.appendChild(el);
       setTimeout(() => {
@@ -1669,7 +1669,7 @@
         const badge = document.getElementById('db-sync-badge');
         if (badge) {
           badge.textContent = 'D1 Conectado';
-          badge.className = 'inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 shrink-0';
+          badge.className = 'inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-[#01C38E]/20 text-[#01C38E] border border-[#01C38E]/40 shrink-0';
         }
       } catch (err) {
         console.warn('No se pudieron cargar cuentas desde D1:', err);
@@ -1714,7 +1714,7 @@
 
         const badge = document.getElementById('db-sync-badge');
         badge.textContent = 'D1 Conectado';
-        badge.className = 'inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 shrink-0';
+        badge.className = 'inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-[#01C38E]/20 text-[#01C38E] border border-[#01C38E]/40 shrink-0';
 
         if (state.role === 'buyer') {
           renderBuyerView();
@@ -1749,17 +1749,17 @@
 
       if (role === 'supplier') {
         badge.textContent = 'Perfil Proveedor';
-        badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-amber-100 text-amber-900';
+        badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#132D46]/10 text-[#132D46]';
         title.textContent = 'Selecciona tu empresa proveedora';
         subtitle.textContent = 'Ingresa a una empresa existente para gestionar stock y pedidos o crea una nueva.';
-        btnLabel.innerHTML = '<span class="w-6 h-6 rounded-lg bg-white/20 flex items-center justify-center font-extrabold text-base">+</span><span>Crear nueva empresa proveedora</span>';
+        btnLabel.innerHTML = '<span class="w-6 h-6 rounded-lg bg-espresso/15 flex items-center justify-center font-extrabold text-base">+</span><span>Crear nueva empresa proveedora</span>';
         listHeader.textContent = 'Empresas proveedoras registradas';
       } else {
         badge.textContent = 'Perfil Cliente';
-        badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-900';
+        badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#01C38E]/15 text-[#132D46]';
         title.textContent = 'Selecciona tu local o empresa cliente';
         subtitle.textContent = 'Elige tu cuenta para ver la lista de proveedores por área o registra un local nuevo.';
-        btnLabel.innerHTML = '<span class="w-6 h-6 rounded-lg bg-white/20 flex items-center justify-center font-extrabold text-base">+</span><span>Crear nueva cuenta de cliente</span>';
+        btnLabel.innerHTML = '<span class="w-6 h-6 rounded-lg bg-espresso/15 flex items-center justify-center font-extrabold text-base">+</span><span>Crear nueva cuenta de cliente</span>';
         listHeader.textContent = 'Locales y clientes registrados';
       }
 
@@ -1792,31 +1792,31 @@
       if (state.pickerRole === 'supplier') {
         countBadge.textContent = `${ALL_SUPPLIERS.length} ${ALL_SUPPLIERS.length === 1 ? 'empresa' : 'empresas'}`;
         if (ALL_SUPPLIERS.length === 0) {
-          listEl.innerHTML = `<div class="col-span-full bg-bone border border-stone-200 rounded-2xl p-6 text-center text-xs text-stone-500">No hay empresas proveedoras registradas. Crea una arriba.</div>`;
+          listEl.innerHTML = `<div class="col-span-full bg-bone border border-slate-200 rounded-2xl p-6 text-center text-xs text-slate-500">No hay empresas proveedoras registradas. Crea una arriba.</div>`;
           return;
         }
         listEl.innerHTML = ALL_SUPPLIERS.map(sup => {
           const initials = getInitials(sup.name);
           const avatar = sup.logoUrl
-            ? `<img src="${sup.logoUrl}" alt="${sup.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-12 h-12 rounded-2xl object-cover border border-stone-200 shrink-0" /><div style="display:none" class="w-12 h-12 rounded-2xl bg-espresso text-amber-300 items-center justify-center font-extrabold text-sm shrink-0">${initials}</div>`
-            : `<div class="w-12 h-12 rounded-2xl bg-espresso text-amber-300 flex items-center justify-center font-extrabold text-sm shrink-0">${initials}</div>`;
+            ? `<img src="${sup.logoUrl}" alt="${sup.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-12 h-12 rounded-2xl object-cover border border-slate-200 shrink-0" /><div style="display:none" class="w-12 h-12 rounded-2xl bg-[#132D46] text-[#01C38E] items-center justify-center font-extrabold text-sm shrink-0">${initials}</div>`
+            : `<div class="w-12 h-12 rounded-2xl bg-[#132D46] text-[#01C38E] flex items-center justify-center font-extrabold text-sm shrink-0">${initials}</div>`;
 
           return `
             <button
               type="button"
               onclick="selectSupplierAccount('${sup.id}')"
-              class="text-left bg-bone hover:bg-amber-50/80 border-2 border-stone-200 hover:border-espresso rounded-2xl p-4 transition-all shadow-sm hover:shadow-md flex items-start gap-3 active:scale-[0.99]"
+              class="text-left bg-bone hover:bg-[#132D46]/5 border-2 border-slate-200 hover:border-[#132D46] rounded-2xl p-4 transition-all shadow-sm hover:shadow-md flex items-start gap-3 active:scale-[0.99]"
             >
               ${avatar}
               <div class="min-w-0 flex-1">
                 <h3 class="text-sm font-extrabold text-espresso truncate">${sup.name}</h3>
-                <span class="inline-block mt-0.5 px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-bold">
+                <span class="inline-block mt-0.5 px-2 py-0.5 rounded bg-[#01C38E]/15 text-[#132D46] text-[10px] font-bold">
                   ${sup.category || 'Proveedor Mayorista'}
                 </span>
-                <p class="text-[11px] text-stone-500 truncate mt-1">
+                <p class="text-[11px] text-slate-500 truncate mt-1">
                   ${sup.address ? `${sup.address}${sup.commune ? `, ${sup.commune}` : ''}` : sup.email}
                 </p>
-                <p class="text-[10px] font-semibold text-stone-400 mt-0.5 truncate">
+                <p class="text-[10px] font-semibold text-slate-400 mt-0.5 truncate">
                   Corte ${sup.cutOffHour || '18:00'} hrs · ${sup.whatsappPhone || sup.email}
                 </p>
               </div>
@@ -1826,34 +1826,34 @@
       } else {
         countBadge.textContent = `${ALL_CLIENTS_LIST.length} ${ALL_CLIENTS_LIST.length === 1 ? 'local' : 'locales'}`;
         if (ALL_CLIENTS_LIST.length === 0) {
-          listEl.innerHTML = `<div class="col-span-full bg-bone border border-stone-200 rounded-2xl p-6 text-center text-xs text-stone-500">No hay clientes registrados. Crea una cuenta arriba.</div>`;
+          listEl.innerHTML = `<div class="col-span-full bg-bone border border-slate-200 rounded-2xl p-6 text-center text-xs text-slate-500">No hay clientes registrados. Crea una cuenta arriba.</div>`;
           return;
         }
         listEl.innerHTML = ALL_CLIENTS_LIST.map(cli => {
           const initials = getInitials(cli.name);
           const avatar = cli.logoUrl
-            ? `<img src="${cli.logoUrl}" alt="${cli.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-12 h-12 rounded-2xl object-cover border border-stone-200 shrink-0" /><div style="display:none" class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-900 items-center justify-center font-extrabold text-sm shrink-0">${initials}</div>`
-            : `<div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-900 border border-amber-200 flex items-center justify-center font-extrabold text-sm shrink-0">${initials}</div>`;
+            ? `<img src="${cli.logoUrl}" alt="${cli.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-12 h-12 rounded-2xl object-cover border border-slate-200 shrink-0" /><div style="display:none" class="w-12 h-12 rounded-2xl bg-[#132D46] text-[#01C38E] items-center justify-center font-extrabold text-sm shrink-0">${initials}</div>`
+            : `<div class="w-12 h-12 rounded-2xl bg-[#132D46] text-[#01C38E] flex items-center justify-center font-extrabold text-sm shrink-0">${initials}</div>`;
 
           return `
             <button
               type="button"
               onclick="selectClientAccount('${cli.id}')"
-              class="text-left bg-bone hover:bg-amber-50/80 border-2 border-stone-200 hover:border-amber-600 rounded-2xl p-4 transition-all shadow-sm hover:shadow-md flex items-start gap-3 active:scale-[0.99]"
+              class="text-left bg-bone hover:bg-[#01C38E]/10 border-2 border-slate-200 hover:border-[#01C38E] rounded-2xl p-4 transition-all shadow-sm hover:shadow-md flex items-start gap-3 active:scale-[0.99]"
             >
               ${avatar}
               <div class="min-w-0 flex-1">
                 <div class="flex items-center justify-between gap-1">
                   <h3 class="text-sm font-extrabold text-espresso truncate">${cli.name}</h3>
-                  <span class="px-1.5 py-0.2 rounded bg-stone-200 text-stone-700 text-[10px] font-bold shrink-0">${cli.priceListLabel}</span>
+                  <span class="px-1.5 py-0.2 rounded bg-slate-200 text-slate-700 text-[10px] font-bold shrink-0">${cli.priceListLabel}</span>
                 </div>
-                <span class="inline-block mt-0.5 px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-bold">
+                <span class="inline-block mt-0.5 px-2 py-0.5 rounded bg-[#01C38E]/15 text-[#132D46] border border-[#01C38E]/30 text-[10px] font-bold">
                   ${cli.category || 'Local Comercial'}
                 </span>
-                <p class="text-[11px] text-stone-500 truncate mt-1">
+                <p class="text-[11px] text-slate-500 truncate mt-1">
                   ${cli.address}, ${cli.commune}
                 </p>
-                <p class="text-[10px] font-semibold text-stone-400 mt-0.5 truncate">
+                <p class="text-[10px] font-semibold text-slate-400 mt-0.5 truncate">
                   ${cli.email || cli.contact} ${cli.phone ? `· ${cli.phone}` : ''}
                 </p>
               </div>
@@ -1947,13 +1947,13 @@
 
       const supListEl = document.getElementById('admin-suppliers-list');
       if (filteredSuppliers.length === 0) {
-        supListEl.innerHTML = `<div class="p-6 text-center text-xs text-stone-500">No hay proveedores que coincidan.</div>`;
+        supListEl.innerHTML = `<div class="p-6 text-center text-xs text-slate-500">No hay proveedores que coincidan.</div>`;
       } else {
         supListEl.innerHTML = filteredSuppliers.map(sup => {
           const initials = getInitials(sup.name);
           const avatar = sup.logoUrl
-            ? `<img src="${sup.logoUrl}" alt="${sup.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-11 h-11 rounded-xl object-cover border border-stone-200 shrink-0" /><div style="display:none" class="w-11 h-11 rounded-xl bg-espresso text-amber-300 items-center justify-center font-extrabold text-xs shrink-0">${initials}</div>`
-            : `<div class="w-11 h-11 rounded-xl bg-espresso text-amber-300 flex items-center justify-center font-extrabold text-xs shrink-0">${initials}</div>`;
+            ? `<img src="${sup.logoUrl}" alt="${sup.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-11 h-11 rounded-xl object-cover border border-slate-200 shrink-0" /><div style="display:none" class="w-11 h-11 rounded-xl bg-[#132D46] text-[#01C38E] items-center justify-center font-extrabold text-xs shrink-0">${initials}</div>`
+            : `<div class="w-11 h-11 rounded-xl bg-[#132D46] text-[#01C38E] flex items-center justify-center font-extrabold text-xs shrink-0">${initials}</div>`;
 
           return `
             <div class="p-4 flex items-center justify-between gap-3 hover:bg-bone/60 transition-colors">
@@ -1962,10 +1962,10 @@
                 <div class="min-w-0">
                   <h3 class="text-sm font-extrabold text-espresso truncate">${sup.name}</h3>
                   <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
-                    <span class="px-2 py-0.2 rounded bg-amber-100 text-amber-900 text-[10px] font-bold">${sup.category || 'Proveedor'}</span>
-                    ${sup.rut ? `<span class="text-[11px] font-mono text-stone-500">RUT ${sup.rut}</span>` : ''}
+                    <span class="px-2 py-0.2 rounded bg-[#01C38E]/15 text-[#132D46] text-[10px] font-bold">${sup.category || 'Proveedor'}</span>
+                    ${sup.rut ? `<span class="text-[11px] font-mono text-slate-500">RUT ${sup.rut}</span>` : ''}
                   </div>
-                  <p class="text-[11px] text-stone-500 truncate mt-1">
+                  <p class="text-[11px] text-slate-500 truncate mt-1">
                     ${sup.email || ''} ${sup.commune ? `· ${sup.commune}` : ''}
                   </p>
                 </div>
@@ -1985,13 +1985,13 @@
 
       const cliListEl = document.getElementById('admin-clients-list');
       if (filteredClients.length === 0) {
-        cliListEl.innerHTML = `<div class="p-6 text-center text-xs text-stone-500">No hay clientes / usuarios que coincidan.</div>`;
+        cliListEl.innerHTML = `<div class="p-6 text-center text-xs text-slate-500">No hay clientes / usuarios que coincidan.</div>`;
       } else {
         cliListEl.innerHTML = filteredClients.map(cli => {
           const initials = getInitials(cli.name);
           const avatar = cli.logoUrl
-            ? `<img src="${cli.logoUrl}" alt="${cli.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-11 h-11 rounded-xl object-cover border border-stone-200 shrink-0" /><div style="display:none" class="w-11 h-11 rounded-xl bg-amber-100 text-amber-900 items-center justify-center font-extrabold text-xs shrink-0">${initials}</div>`
-            : `<div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-900 border border-amber-200 flex items-center justify-center font-extrabold text-xs shrink-0">${initials}</div>`;
+            ? `<img src="${cli.logoUrl}" alt="${cli.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-11 h-11 rounded-xl object-cover border border-slate-200 shrink-0" /><div style="display:none" class="w-11 h-11 rounded-xl bg-[#132D46] text-[#01C38E] items-center justify-center font-extrabold text-xs shrink-0">${initials}</div>`
+            : `<div class="w-11 h-11 rounded-xl bg-[#132D46] text-[#01C38E] flex items-center justify-center font-extrabold text-xs shrink-0">${initials}</div>`;
 
           return `
             <div class="p-4 flex items-center justify-between gap-3 hover:bg-bone/60 transition-colors">
@@ -2000,13 +2000,13 @@
                 <div class="min-w-0">
                   <div class="flex items-center gap-1.5">
                     <h3 class="text-sm font-extrabold text-espresso truncate">${cli.name}</h3>
-                    <span class="px-1.5 py-0.2 rounded bg-stone-200 text-stone-700 text-[10px] font-bold shrink-0">${cli.priceListLabel || 'Base'}</span>
+                    <span class="px-1.5 py-0.2 rounded bg-slate-200 text-slate-700 text-[10px] font-bold shrink-0">${cli.priceListLabel || 'Base'}</span>
                   </div>
                   <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
-                    <span class="px-2 py-0.2 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-bold">${cli.category || 'Cliente'}</span>
-                    ${cli.rut ? `<span class="text-[11px] font-mono text-stone-500">RUT ${cli.rut}</span>` : ''}
+                    <span class="px-2 py-0.2 rounded bg-[#01C38E]/15 text-[#132D46] border border-[#01C38E]/30 text-[10px] font-bold">${cli.category || 'Cliente'}</span>
+                    ${cli.rut ? `<span class="text-[11px] font-mono text-slate-500">RUT ${cli.rut}</span>` : ''}
                   </div>
-                  <p class="text-[11px] text-stone-500 truncate mt-1">
+                  <p class="text-[11px] text-slate-500 truncate mt-1">
                     ${cli.contact ? `${cli.contact} · ` : ''}${cli.email || ''} ${cli.commune ? `· ${cli.commune}` : ''}
                   </p>
                 </div>
@@ -2417,8 +2417,8 @@
             onclick="setBuyerAreaFilter('${area.replace(/'/g, "\\'")}')"
             class="px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all ${
               isActive
-                ? 'bg-espresso text-white shadow-sm'
-                : 'bg-bone text-stone-600 border border-stone-200 hover:bg-stone-100'
+                ? 'bg-[#132D46] text-white shadow-sm'
+                : 'bg-bone text-slate-600 border border-slate-200 hover:bg-slate-100'
             }"
           >
             ${area}
@@ -2434,7 +2434,7 @@
       const listEl = document.getElementById('buyer-suppliers-grouped-list');
       if (groups.length === 0) {
         listEl.innerHTML = `
-          <div class="bg-white rounded-3xl border border-stone-200 p-8 text-center text-xs sm:text-sm text-stone-500">
+          <div class="bg-white rounded-3xl border border-slate-200 p-8 text-center text-xs sm:text-sm text-slate-500">
             No se encontraron proveedores para esa búsqueda o área.
           </div>
         `;
@@ -2442,51 +2442,51 @@
       }
 
       listEl.innerHTML = groups.map((group, groupIdx) => `
-        <div class="bg-white rounded-3xl border border-stone-200 overflow-hidden shadow-sm">
-          <div class="bg-bone px-4 sm:px-5 py-3 border-b border-stone-200 flex items-center justify-between gap-2">
+        <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm">
+          <div class="bg-bone px-4 sm:px-5 py-3 border-b border-slate-200 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 min-w-0">
-              <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-900 font-extrabold text-xs flex items-center justify-center shrink-0">
+              <span class="w-6 h-6 rounded-lg bg-[#132D46] text-[#01C38E] font-extrabold text-xs flex items-center justify-center shrink-0">
                 ${groupIdx + 1}
               </span>
               <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-espresso truncate">
                 ${group.area}
               </h2>
             </div>
-            <span class="px-2.5 py-0.5 rounded-full bg-white border border-stone-200 text-[11px] font-bold text-stone-600 shrink-0">
+            <span class="px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-[11px] font-bold text-slate-600 shrink-0">
               ${group.suppliers.length} ${group.suppliers.length === 1 ? 'empresa' : 'empresas'}
             </span>
           </div>
 
-          <div class="divide-y divide-stone-100">
+          <div class="divide-y divide-slate-100">
             ${group.suppliers.map(sup => {
               const initials = getInitials(sup.name);
               const avatar = sup.logoUrl
-                ? `<img src="${sup.logoUrl}" alt="${sup.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-12 h-12 rounded-2xl object-cover border border-stone-200 shrink-0" /><div style="display:none" class="w-12 h-12 rounded-2xl bg-espresso text-amber-300 items-center justify-center font-extrabold text-sm shrink-0">${initials}</div>`
-                : `<div class="w-12 h-12 rounded-2xl bg-espresso text-amber-300 flex items-center justify-center font-extrabold text-sm shrink-0">${initials}</div>`;
+                ? `<img src="${sup.logoUrl}" alt="${sup.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-12 h-12 rounded-2xl object-cover border border-slate-200 shrink-0" /><div style="display:none" class="w-12 h-12 rounded-2xl bg-[#132D46] text-[#01C38E] items-center justify-center font-extrabold text-sm shrink-0">${initials}</div>`
+                : `<div class="w-12 h-12 rounded-2xl bg-[#132D46] text-[#01C38E] flex items-center justify-center font-extrabold text-sm shrink-0">${initials}</div>`;
 
               return `
                 <button
                   type="button"
                   onclick="selectBuyerSupplier('${sup.id}')"
-                  class="w-full text-left px-4 sm:px-5 py-3.5 hover:bg-amber-50/70 transition-colors flex items-center justify-between gap-3 group"
+                  class="w-full text-left px-4 sm:px-5 py-3.5 hover:bg-[#01C38E]/10 transition-colors flex items-center justify-between gap-3 group"
                 >
                   <div class="flex items-center gap-3 min-w-0">
                     ${avatar}
                     <div class="min-w-0">
                       <div class="flex items-center gap-1.5">
-                        <h3 class="text-sm sm:text-base font-extrabold text-espresso group-hover:text-amber-900 truncate">
+                        <h3 class="text-sm sm:text-base font-extrabold text-espresso group-hover:text-[#132D46] truncate">
                           ${sup.name}
                         </h3>
-                        <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+                        <span class="w-2 h-2 rounded-full bg-[#01C38E] shrink-0"></span>
                       </div>
-                      <p class="text-xs text-stone-500 truncate mt-0.5">
+                      <p class="text-xs text-slate-500 truncate mt-0.5">
                         ${sup.address ? `${sup.address}${sup.commune ? `, ${sup.commune}` : ''}` : group.area}
                         · Corte ${sup.cutOffHour || '18:00'} hrs
                       </p>
                     </div>
                   </div>
 
-                  <span class="px-3 py-1.5 rounded-xl bg-amber-700 group-hover:bg-amber-800 text-white text-xs font-extrabold shrink-0 shadow-sm transition-all">
+                  <span class="px-3 py-1.5 rounded-xl bg-[#01C38E] group-hover:bg-[#00ab7c] text-espresso text-xs font-extrabold shrink-0 shadow-sm transition-all">
                     Abrir chat →
                   </span>
                 </button>
@@ -2547,11 +2547,11 @@
       const container = document.getElementById('buyer-chat-thread');
 
       const headerBanner = `
-        <div class="bg-white/90 border border-stone-200/90 rounded-2xl p-3 text-center shadow-sm">
-          <span class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+        <div class="bg-white/95 border border-slate-200/90 rounded-2xl p-3 text-center shadow-sm">
+          <span class="inline-flex items-center gap-1 text-[11px] font-bold text-[#132D46] bg-[#01C38E]/15 px-2.5 py-0.5 rounded-full border border-[#01C38E]/30">
             🔒 Canal Exclusivo Verificado · ${sup.category || 'Proveedor'}
           </span>
-          <p class="text-xs text-stone-600 mt-1.5">
+          <p class="text-xs text-slate-600 mt-1.5">
             Conectado con <strong>${sup.name}</strong> desde <strong>${client.name}</strong> (${client.priceListLabel}).
           </p>
         </div>
@@ -2569,32 +2569,32 @@
 
           return `
             <div class="flex justify-end">
-              <div class="w-[88%] bg-white border-2 border-amber-500/40 rounded-2xl rounded-tr-sm shadow-sm overflow-hidden">
-                <div class="bg-amber-50 px-3.5 py-2 border-b border-amber-200/70 flex items-center justify-between">
+              <div class="w-[88%] bg-white border-2 border-[#01C38E]/60 rounded-2xl rounded-tr-sm shadow-sm overflow-hidden">
+                <div class="bg-[#132D46] px-3.5 py-2 border-b border-slate-200 flex items-center justify-between">
                   <div class="flex items-center gap-1.5">
-                    <span class="text-xs font-extrabold text-espresso">📦 Pedido ${order.id}</span>
-                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${allInvoiced ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-200/70 text-amber-950'}">
+                    <span class="text-xs font-extrabold text-white">📦 Pedido ${order.id}</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${allInvoiced ? 'bg-[#01C38E] text-espresso' : 'bg-white/15 text-[#01C38E]'}">
                       ${allInvoiced ? '✓ Facturado SII' : `Factura SII: ${invoicedCount}/${order.items.length}`}
                     </span>
                   </div>
-                  <span class="text-[11px] text-stone-500">${msg.time}</span>
+                  <span class="text-[11px] text-slate-300">${msg.time}</span>
                 </div>
                 <div class="p-3 space-y-1.5 text-xs">
                   ${order.items.map(item => `
                     <div class="flex items-center justify-between gap-2">
-                      <span class="text-stone-800">
+                      <span class="text-slate-800">
                         <strong class="text-espresso">${item.qty}x</strong> ${item.name}
-                        <span class="text-stone-500">(${item.variant})</span>
+                        <span class="text-slate-500">(${item.variant})</span>
                       </span>
                       <span class="font-bold text-espresso shrink-0">${formatCLP(item.unitPriceNet * item.qty)}</span>
                     </div>
                   `).join('')}
 
-                  ${order.note ? `<p class="text-[11px] text-stone-500 bg-bone px-2.5 py-1.5 rounded-lg mt-1">Nota: ${order.note}</p>` : ''}
+                  ${order.note ? `<p class="text-[11px] text-slate-500 bg-bone px-2.5 py-1.5 rounded-lg mt-1">Nota: ${order.note}</p>` : ''}
 
-                  <div class="pt-2 mt-2 border-t border-stone-100 flex items-center justify-between">
-                    <span class="text-[11px] text-stone-500">Neto ${formatCLP(net)} + IVA ${formatCLP(iva)}</span>
-                    <span class="text-sm font-extrabold text-amber-800">Total ${formatCLP(gross)}</span>
+                  <div class="pt-2 mt-2 border-t border-slate-100 flex items-center justify-between">
+                    <span class="text-[11px] text-slate-500">Neto ${formatCLP(net)} + IVA ${formatCLP(iva)}</span>
+                    <span class="text-sm font-extrabold text-[#132D46]">Total ${formatCLP(gross)}</span>
                   </div>
                 </div>
               </div>
@@ -2607,12 +2607,12 @@
           <div class="flex ${isBuyer ? 'justify-end' : 'justify-start'}">
             <div class="max-w-[82%] px-3.5 py-2.5 rounded-2xl shadow-sm text-xs sm:text-sm leading-relaxed ${
               isBuyer
-                ? 'bg-espresso text-white rounded-tr-sm'
-                : 'bg-white text-espresso border border-stone-200 rounded-tl-sm'
+                ? 'bg-[#132D46] text-white rounded-tr-sm'
+                : 'bg-white text-espresso border border-slate-200 rounded-tl-sm'
             }">
-              ${!isBuyer ? `<span class="block text-[10px] font-extrabold text-amber-800 mb-0.5">${sup.name}</span>` : ''}
+              ${!isBuyer ? `<span class="block text-[10px] font-extrabold text-[#01966d] mb-0.5">${sup.name}</span>` : ''}
               <p>${msg.text}</p>
-              <span class="block text-[10px] mt-1 text-right text-stone-400">${msg.time}</span>
+              <span class="block text-[10px] mt-1 text-right ${isBuyer ? 'text-slate-300' : 'text-slate-400'}">${msg.time}</span>
             </div>
           </div>
         `;
@@ -2683,14 +2683,14 @@
       );
 
       if (validItems.length === 0) {
-        pillsEl.innerHTML = `<span class="text-stone-400">Aún no hay pedidos anteriores con este proveedor.</span>`;
+        pillsEl.innerHTML = `<span class="text-slate-400">Aún no hay pedidos anteriores con este proveedor.</span>`;
         return;
       }
 
       pillsEl.innerHTML = validItems.map(item => {
         const prod = PRODUCTS.find(p => p.id === item.productId);
         return `
-          <span class="px-2 py-0.5 rounded-md bg-bone border border-stone-200 text-stone-700 font-medium">
+          <span class="px-2 py-0.5 rounded-md bg-bone border border-slate-200 text-slate-700 font-medium">
             <strong class="text-espresso">${item.qty}x</strong> ${prod.name} (${item.variant})
           </span>
         `;
@@ -2722,7 +2722,7 @@
           <button
             onclick="setDrawerCategory('${c}')"
             class="px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all ${
-              active ? 'bg-espresso text-white' : 'bg-white text-stone-600 border border-stone-200 hover:bg-stone-100'
+              active ? 'bg-[#132D46] text-white' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
             }"
           >
             ${c}
@@ -2762,7 +2762,7 @@
 
       if (filtered.length === 0) {
         container.innerHTML = `
-          <div class="bg-white rounded-2xl border border-stone-200 p-6 text-center text-xs text-stone-500">
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 text-center text-xs text-slate-500">
             Este proveedor aún no tiene productos publicados en esta categoría.
           </div>
         `;
@@ -2775,8 +2775,8 @@
         const unitNet = prod.prices[client.priceList] ?? prod.prices.base;
 
         const thumbHtml = prod.imageUrl
-          ? `<img src="${prod.imageUrl}" alt="${prod.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-12 h-12 rounded-xl object-cover border border-stone-200 shrink-0" /><div style="display:none" class="w-12 h-12 rounded-xl bg-amber-50 border border-amber-200/70 items-center justify-center text-xl shrink-0">${prod.emoji || '📦'}</div>`
-          : `<div class="w-12 h-12 rounded-xl bg-amber-50 border border-amber-200/70 flex items-center justify-center text-xl shrink-0">${prod.emoji || '📦'}</div>`;
+          ? `<img src="${prod.imageUrl}" alt="${prod.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-12 h-12 rounded-xl object-cover border border-slate-200 shrink-0" /><div style="display:none" class="w-12 h-12 rounded-xl bg-bone border border-slate-200 items-center justify-center text-xl shrink-0">${prod.emoji || '📦'}</div>`
+          : `<div class="w-12 h-12 rounded-xl bg-bone border border-slate-200 flex items-center justify-center text-xl shrink-0">${prod.emoji || '📦'}</div>`;
 
         const variantButtons = prod.variants.length > 1
           ? `<div class="flex flex-wrap gap-1.5 mt-2">
@@ -2788,8 +2788,8 @@
                     onclick="selectProductVariant('${prod.id}', '${v}')"
                     class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all ${
                       isSel
-                        ? 'bg-amber-900 text-white border-amber-900'
-                        : 'bg-bone text-stone-700 border-stone-200 hover:border-stone-300'
+                        ? 'bg-[#132D46] text-white border-[#132D46]'
+                        : 'bg-bone text-slate-700 border-slate-200 hover:border-slate-300'
                     }"
                   >
                     ${v}${vQty > 0 ? ` (${vQty})` : ''}
@@ -2800,25 +2800,25 @@
           : '';
 
         return `
-          <div class="bg-white rounded-2xl border ${qty > 0 ? 'border-amber-500 ring-1 ring-amber-400/40' : 'border-stone-200'} p-3 shadow-sm">
+          <div class="bg-white rounded-2xl border ${qty > 0 ? 'border-[#01C38E] ring-1 ring-[#01C38E]/50' : 'border-slate-200'} p-3 shadow-sm">
             <div class="flex items-start justify-between gap-2.5">
               <div class="flex items-start gap-2.5 min-w-0">
                 ${thumbHtml}
                 <div class="min-w-0">
                   <h4 class="text-sm font-extrabold text-espresso leading-tight">${prod.name}</h4>
-                  <p class="text-[11px] text-stone-500 line-clamp-2 mt-0.5">${prod.subtitle}</p>
+                  <p class="text-[11px] text-slate-500 line-clamp-2 mt-0.5">${prod.subtitle}</p>
                   <div class="mt-1 flex items-center gap-1.5">
                     <span class="text-sm font-extrabold text-espresso">${formatCLP(unitNet)}</span>
-                    <span class="text-[10px] font-semibold text-stone-500">+ IVA / ${prod.unitLabel}</span>
+                    <span class="text-[10px] font-semibold text-slate-500">+ IVA / ${prod.unitLabel}</span>
                   </div>
                 </div>
               </div>
 
-              <div class="flex items-center gap-1 bg-bone border border-stone-200 rounded-xl p-1 shrink-0">
+              <div class="flex items-center gap-1 bg-bone border border-slate-200 rounded-xl p-1 shrink-0">
                 <button
                   onclick="changeCartQty('${prod.id}', -1)"
                   aria-label="Restar"
-                  class="w-9 h-9 rounded-lg bg-white border border-stone-200 text-espresso hover:bg-stone-100 active:scale-95 font-extrabold text-lg flex items-center justify-center"
+                  class="w-9 h-9 rounded-lg bg-white border border-slate-200 text-espresso hover:bg-slate-100 active:scale-95 font-extrabold text-lg flex items-center justify-center"
                 >
                   −
                 </button>
@@ -2826,7 +2826,7 @@
                 <button
                   onclick="changeCartQty('${prod.id}', 1)"
                   aria-label="Sumar"
-                  class="w-9 h-9 rounded-lg bg-espresso text-white hover:bg-stone-800 active:scale-95 font-extrabold text-lg flex items-center justify-center"
+                  class="w-9 h-9 rounded-lg bg-[#132D46] text-white hover:bg-espresso active:scale-95 font-extrabold text-lg flex items-center justify-center"
                 >
                   +
                 </button>
@@ -2878,10 +2878,10 @@
       const btn = document.getElementById('btn-submit-order');
       if (units > 0) {
         btn.disabled = false;
-        btn.className = 'w-full py-3.5 rounded-2xl font-extrabold text-sm transition-all flex items-center justify-center gap-2 bg-amber-700 hover:bg-amber-800 active:scale-[0.99] text-white shadow-lg cursor-pointer';
+        btn.className = 'w-full py-3.5 rounded-2xl font-extrabold text-sm transition-all flex items-center justify-center gap-2 bg-[#01C38E] hover:bg-[#00ab7c] active:scale-[0.99] text-espresso shadow-lg cursor-pointer';
       } else {
         btn.disabled = true;
-        btn.className = 'w-full py-3.5 rounded-2xl font-extrabold text-sm transition-all flex items-center justify-center gap-2 bg-stone-200 text-stone-400 cursor-not-allowed';
+        btn.className = 'w-full py-3.5 rounded-2xl font-extrabold text-sm transition-all flex items-center justify-center gap-2 bg-slate-200 text-slate-400 cursor-not-allowed';
       }
     }
 
@@ -2953,10 +2953,10 @@
         const btn = document.getElementById(`sup-tab-btn-${t}`);
         if (t === tab) {
           panel.classList.remove('hidden');
-          btn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap bg-espresso text-white shadow-sm flex items-center gap-2';
+          btn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap bg-[#132D46] text-white shadow-sm flex items-center gap-2';
         } else {
           panel.classList.add('hidden');
-          btn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-stone-600 hover:bg-stone-100 flex items-center gap-2';
+          btn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-slate-600 hover:bg-slate-100 flex items-center gap-2';
         }
       });
       renderSupplierView();
@@ -3062,24 +3062,24 @@
       const prodGrid = document.getElementById('consolidated-production-grid');
       if (map.size === 0) {
         prodGrid.innerHTML = `
-          <div class="col-span-full bg-bone border border-stone-200 rounded-xl p-4 text-xs text-stone-500 text-center">
+          <div class="col-span-full bg-bone border border-slate-200 rounded-xl p-4 text-xs text-slate-500 text-center">
             Aún no hay pedidos activos hoy para este proveedor.
           </div>
         `;
       } else {
         prodGrid.innerHTML = Array.from(map.values()).map(row => `
-          <div class="bg-bone border border-stone-200/90 rounded-xl p-3 flex items-center justify-between gap-2">
+          <div class="bg-bone border border-slate-200/90 rounded-xl p-3 flex items-center justify-between gap-2">
             <div class="min-w-0">
               <p class="text-xs sm:text-sm font-extrabold text-espresso truncate">${row.name}</p>
-              <span class="inline-block mt-1 px-2 py-0.5 rounded bg-espresso text-white text-[10px] font-bold">
+              <span class="inline-block mt-1 px-2 py-0.5 rounded bg-[#132D46] text-white text-[10px] font-bold">
                 ${row.variant}
               </span>
             </div>
             <div class="text-right shrink-0">
-              <span class="text-base sm:text-lg font-extrabold text-amber-800 block leading-none">
-                ${row.totalQty} <span class="text-xs font-bold text-stone-600">un.</span>
+              <span class="text-base sm:text-lg font-extrabold text-[#132D46] block leading-none">
+                ${row.totalQty} <span class="text-xs font-bold text-slate-600">un.</span>
               </span>
-              <span class="text-[11px] text-stone-500">
+              <span class="text-[11px] text-slate-500">
                 ${row.kgWeight > 0 ? `${row.totalQty * row.kgWeight} kg total` : row.unitLabel}
               </span>
             </div>
@@ -3090,7 +3090,7 @@
       const listEl = document.getElementById('supplier-orders-list');
       if (orders.length === 0) {
         listEl.innerHTML = `
-          <div class="bg-white rounded-2xl border border-stone-200 p-8 text-center text-xs text-stone-500">
+          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-xs text-slate-500">
             No hay pedidos recibidos todavía. Agrega productos en tu botón superior derecho y comparte tu canal con clientes.
           </div>
         `;
@@ -3105,47 +3105,47 @@
         const orderGross = orderNet + Math.round(orderNet * 0.19);
 
         return `
-          <div class="bg-white rounded-2xl border ${allInvoiced ? 'border-emerald-300' : 'border-stone-200'} shadow-sm overflow-hidden">
-            <div class="bg-stone-50/90 px-4 py-3 border-b border-stone-200 flex flex-wrap items-center justify-between gap-2">
+          <div class="bg-white rounded-2xl border ${allInvoiced ? 'border-[#01C38E]' : 'border-slate-200'} shadow-sm overflow-hidden">
+            <div class="bg-slate-50/90 px-4 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-md bg-espresso text-white text-xs font-extrabold">${order.id}</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-[#132D46] text-white text-xs font-extrabold">${order.id}</span>
                 <h3 class="text-sm sm:text-base font-extrabold text-espresso">${order.clientName}</h3>
-                <span class="text-xs text-stone-500">· ${order.commune} · ${order.time} hrs</span>
+                <span class="text-xs text-slate-500">· ${order.commune} · ${order.time} hrs</span>
               </div>
 
               <div class="flex items-center gap-2.5">
                 <span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${
                   allInvoiced
-                    ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
-                    : 'bg-amber-100 text-amber-900 border border-amber-300'
+                    ? 'bg-[#01C38E]/20 text-[#132D46] border border-[#01C38E]/50'
+                    : 'bg-slate-200/80 text-[#132D46] border border-slate-300'
                 }">
                   ${allInvoiced ? '✓' : '⏳'} ${invoicedCount}/${totalCount} productos facturados
                 </span>
 
                 <button
                   onclick="toggleAllOrderItemsInvoiced('${order.id}')"
-                  class="px-3 py-1 rounded-lg bg-white hover:bg-stone-100 border border-stone-300 text-xs font-bold text-espresso transition-all"
+                  class="px-3 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-xs font-bold text-[#132D46] transition-all"
                 >
                   ${allInvoiced ? 'Desmarcar todo' : 'Marcar todo facturado'}
                 </button>
               </div>
             </div>
 
-            <div class="divide-y divide-stone-100">
+            <div class="divide-y divide-slate-100">
               ${order.items.map(item => {
                 const subNet = item.unitPriceNet * item.qty;
                 return `
-                  <div class="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${item.invoiced ? 'bg-emerald-50/35' : 'bg-white'} transition-colors">
+                  <div class="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${item.invoiced ? 'bg-[#01C38E]/10' : 'bg-white'} transition-colors">
                     <div class="flex items-start sm:items-center gap-3">
-                      <span class="w-8 h-8 rounded-lg bg-bone border border-stone-200 flex items-center justify-center text-xs font-extrabold text-espresso shrink-0">
+                      <span class="w-8 h-8 rounded-lg bg-bone border border-slate-200 flex items-center justify-center text-xs font-extrabold text-espresso shrink-0">
                         ${item.qty}x
                       </span>
                       <div>
                         <div class="flex flex-wrap items-center gap-1.5">
                           <span class="text-sm font-extrabold text-espresso">${item.name}</span>
-                          <span class="px-2 py-0.5 rounded bg-stone-100 text-stone-700 text-[11px] font-semibold">${item.variant}</span>
+                          <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-semibold">${item.variant}</span>
                         </div>
-                        <p class="text-xs text-stone-500 mt-0.5">
+                        <p class="text-xs text-slate-500 mt-0.5">
                           ${item.unitLabel} · Unitario Neto: ${formatCLP(item.unitPriceNet)} · Subtotal Neto: <strong class="text-espresso">${formatCLP(subNet)}</strong>
                         </p>
                       </div>
@@ -3154,8 +3154,8 @@
                     <label
                       class="flex items-center gap-2.5 px-3 py-2 rounded-xl border cursor-pointer select-none self-start sm:self-center transition-all ${
                         item.invoiced
-                          ? 'bg-emerald-50 border-emerald-300 text-emerald-900'
-                          : 'bg-bone border-stone-300 hover:border-emerald-500 text-stone-700'
+                          ? 'bg-[#01C38E]/15 border-[#01C38E]/50 text-[#132D46]'
+                          : 'bg-bone border-slate-300 hover:border-[#01C38E] text-slate-700'
                       }"
                     >
                       <input
@@ -3173,8 +3173,8 @@
               }).join('')}
             </div>
 
-            <div class="bg-bone px-4 py-2.5 border-t border-stone-200/80 flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span class="text-stone-600">${order.note ? `📝 <strong>Nota:</strong> ${order.note}` : 'Sin observaciones'}</span>
+            <div class="bg-bone px-4 py-2.5 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="text-slate-600">${order.note ? `📝 <strong>Nota:</strong> ${order.note}` : 'Sin observaciones'}</span>
               <span class="font-extrabold text-espresso">Total Pedido Bruto: ${formatCLP(orderGross)}</span>
             </div>
           </div>
@@ -3224,20 +3224,20 @@
 
         return `
           <tr class="hover:bg-bone/80 transition-colors">
-            <td class="py-2.5 px-3 whitespace-nowrap text-stone-600">${r.date}</td>
+            <td class="py-2.5 px-3 whitespace-nowrap text-slate-600">${r.date}</td>
             <td class="py-2.5 px-3 whitespace-nowrap font-bold text-espresso">${r.clientName}</td>
             <td class="py-2.5 px-3 whitespace-nowrap font-semibold text-espresso">${r.productName}</td>
-            <td class="py-2.5 px-3 whitespace-nowrap text-stone-600">${r.variant}</td>
+            <td class="py-2.5 px-3 whitespace-nowrap text-slate-600">${r.variant}</td>
             <td class="py-2.5 px-3 text-right font-bold text-espresso">${r.qty}</td>
-            <td class="py-2.5 px-3 text-right text-stone-700">${formatCLP(r.unitPriceNet)}</td>
+            <td class="py-2.5 px-3 text-right text-slate-700">${formatCLP(r.unitPriceNet)}</td>
             <td class="py-2.5 px-3 text-right font-semibold text-espresso">${formatCLP(r.subtotalNet)}</td>
-            <td class="py-2.5 px-3 text-right text-stone-600">${formatCLP(r.iva)}</td>
+            <td class="py-2.5 px-3 text-right text-slate-600">${formatCLP(r.iva)}</td>
             <td class="py-2.5 px-3 text-right font-extrabold text-espresso">${formatCLP(r.totalGross)}</td>
             <td class="py-2.5 px-3 text-center whitespace-nowrap">
               <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${
                 r.invoiced
-                  ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
-                  : 'bg-amber-100 text-amber-900 border border-amber-300'
+                  ? 'bg-[#01C38E]/20 text-[#132D46] border border-[#01C38E]/50'
+                  : 'bg-slate-200 text-slate-700 border border-slate-300'
               }">
                 ${r.invoiced ? '✓ Emitida' : 'Pendiente'}
               </span>
@@ -3248,11 +3248,11 @@
 
       tfoot.innerHTML = `
         <tr>
-          <td colspan="6" class="py-3 px-3 text-right uppercase text-[11px] tracking-wider text-stone-600">Totales Planilla (${rows.length} líneas):</td>
+          <td colspan="6" class="py-3 px-3 text-right uppercase text-[11px] tracking-wider text-slate-600">Totales Planilla (${rows.length} líneas):</td>
           <td class="py-3 px-3 text-right">${formatCLP(sumNet)}</td>
           <td class="py-3 px-3 text-right">${formatCLP(sumIva)}</td>
-          <td class="py-3 px-3 text-right text-amber-900 text-sm">${formatCLP(sumGross)}</td>
-          <td class="py-3 px-3 text-center text-[11px] text-emerald-800">
+          <td class="py-3 px-3 text-right text-[#132D46] text-sm">${formatCLP(sumGross)}</td>
+          <td class="py-3 px-3 text-center text-[11px] text-[#01966d]">
             ${rows.filter(r => r.invoiced).length}/${rows.length} Emitidas
           </td>
         </tr>
@@ -3371,17 +3371,17 @@ ${summaryLines || 'Sin movimientos registrados hoy.'}
           <button
             onclick="selectSupplierChatClient('${c.id}')"
             class="w-full text-left p-3.5 transition-colors flex items-start justify-between gap-2 ${
-              isSelected ? 'bg-amber-50/90 border-l-4 border-amber-700' : 'hover:bg-white'
+              isSelected ? 'bg-[#01C38E]/10 border-l-4 border-[#01C38E]' : 'hover:bg-white'
             }"
           >
             <div class="min-w-0">
               <div class="flex items-center gap-1.5">
                 <span class="text-xs sm:text-sm font-extrabold text-espresso truncate">${c.name}</span>
-                <span class="text-[10px] font-bold px-1.5 py-0.2 rounded bg-stone-200 text-stone-700">${c.priceListLabel}</span>
+                <span class="text-[10px] font-bold px-1.5 py-0.2 rounded bg-slate-200 text-slate-700">${c.priceListLabel}</span>
               </div>
-              <p class="text-xs text-stone-500 truncate mt-1">${lastPreview}</p>
+              <p class="text-xs text-slate-500 truncate mt-1">${lastPreview}</p>
             </div>
-            <span class="text-[10px] text-stone-400 shrink-0">${lastMsg ? lastMsg.time : ''}</span>
+            <span class="text-[10px] text-slate-400 shrink-0">${lastMsg ? lastMsg.time : ''}</span>
           </button>
         `;
       }).join('');
@@ -3394,13 +3394,13 @@ ${summaryLines || 'Sin movimientos registrados hoy.'}
         <div>
           <div class="flex items-center gap-2">
             <h3 class="text-sm font-extrabold text-espresso">${activeClient.name}</h3>
-            <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-bold">${activeClient.priceListLabel}</span>
+            <span class="px-2 py-0.5 rounded bg-[#01C38E]/15 text-[#132D46] text-[10px] font-bold">${activeClient.priceListLabel}</span>
           </div>
-          <p class="text-[11px] text-stone-500">${activeClient.address}, ${activeClient.commune} · ${activeClient.phone || activeClient.email || dynamicLink}</p>
+          <p class="text-[11px] text-slate-500">${activeClient.address}, ${activeClient.commune} · ${activeClient.phone || activeClient.email || dynamicLink}</p>
         </div>
         <button
           onclick="openClientFromSupplier('${activeClient.id}')"
-          class="px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-espresso text-xs font-bold shrink-0"
+          class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#132D46] text-xs font-bold shrink-0"
         >
           Abrir como cliente →
         </button>
@@ -3416,9 +3416,9 @@ ${summaryLines || 'Sin movimientos registrados hoy.'}
           const gross = net + Math.round(net * 0.19);
           return `
             <div class="flex justify-start">
-              <div class="bg-white border border-amber-300 rounded-2xl p-3 shadow-sm max-w-[80%] text-xs">
-                <div class="font-extrabold text-amber-900 mb-1">📦 Pedido Recibido: ${order.id} (${msg.time})</div>
-                <p class="text-stone-700">${order.items.map(i => `${i.qty}x ${i.name} (${i.variant})`).join(', ')}</p>
+              <div class="bg-white border border-[#01C38E]/60 rounded-2xl p-3 shadow-sm max-w-[80%] text-xs">
+                <div class="font-extrabold text-[#132D46] mb-1">📦 Pedido Recibido: ${order.id} (${msg.time})</div>
+                <p class="text-slate-700">${order.items.map(i => `${i.qty}x ${i.name} (${i.variant})`).join(', ')}</p>
                 <p class="font-extrabold text-espresso mt-1.5">Total Bruto: ${formatCLP(gross)}</p>
               </div>
             </div>
@@ -3430,11 +3430,11 @@ ${summaryLines || 'Sin movimientos registrados hoy.'}
           <div class="flex ${isSupplier ? 'justify-end' : 'justify-start'}">
             <div class="max-w-[80%] px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm shadow-sm ${
               isSupplier
-                ? 'bg-espresso text-white rounded-tr-sm'
-                : 'bg-white text-espresso border border-stone-200 rounded-tl-sm'
+                ? 'bg-[#132D46] text-white rounded-tr-sm'
+                : 'bg-white text-espresso border border-slate-200 rounded-tl-sm'
             }">
               <p>${msg.text}</p>
-              <span class="block text-[10px] text-stone-400 text-right mt-1">${msg.time}</span>
+              <span class="block text-[10px] ${isSupplier ? 'text-slate-300' : 'text-slate-400'} text-right mt-1">${msg.time}</span>
             </div>
           </div>
         `;
@@ -3699,7 +3699,7 @@ ${summaryLines || 'Sin movimientos registrados hoy.'}
 
       if (PRODUCTS.length === 0) {
         listEl.innerHTML = `
-          <div class="bg-white rounded-2xl border border-stone-200 p-8 text-center text-xs text-stone-500">
+          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-xs text-slate-500">
             Este proveedor aún no tiene productos cargados en su stock. Agrega el primero en el formulario de la izquierda.
           </div>
         `;
@@ -3709,29 +3709,29 @@ ${summaryLines || 'Sin movimientos registrados hoy.'}
       listEl.innerHTML = PRODUCTS.map(prod => {
         const available = prod.inStock !== false;
         const thumb = prod.imageUrl
-          ? `<img src="${prod.imageUrl}" alt="${prod.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-14 h-14 rounded-xl object-cover border border-stone-200 shrink-0" /><div style="display:none" class="w-14 h-14 rounded-xl bg-amber-50 border border-amber-200 items-center justify-center text-2xl shrink-0">${prod.emoji || '📦'}</div>`
-          : `<div class="w-14 h-14 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-2xl shrink-0">${prod.emoji || '📦'}</div>`;
+          ? `<img src="${prod.imageUrl}" alt="${prod.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-14 h-14 rounded-xl object-cover border border-slate-200 shrink-0" /><div style="display:none" class="w-14 h-14 rounded-xl bg-bone border border-slate-200 items-center justify-center text-2xl shrink-0">${prod.emoji || '📦'}</div>`
+          : `<div class="w-14 h-14 rounded-xl bg-bone border border-slate-200 flex items-center justify-center text-2xl shrink-0">${prod.emoji || '📦'}</div>`;
 
         return `
-          <div class="bg-white rounded-2xl border ${available ? 'border-stone-200' : 'border-stone-200 opacity-65 bg-stone-50'} p-3.5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="bg-white rounded-2xl border ${available ? 'border-slate-200' : 'border-slate-200 opacity-65 bg-slate-50'} p-3.5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="flex items-start gap-3 min-w-0">
               ${thumb}
               <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-1.5">
                   <h4 class="text-sm font-extrabold text-espresso truncate">${prod.name}</h4>
-                  <span class="px-2 py-0.5 rounded bg-bone border border-stone-200 text-[10px] font-bold text-stone-700">${prod.unitLabel}</span>
+                  <span class="px-2 py-0.5 rounded bg-bone border border-slate-200 text-[10px] font-bold text-slate-700">${prod.unitLabel}</span>
                   <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${
-                    available ? 'bg-emerald-100 text-emerald-800' : 'bg-stone-200 text-stone-600'
+                    available ? 'bg-[#01C38E]/20 text-[#132D46]' : 'bg-slate-200 text-slate-600'
                   }">
                     ${available ? 'En stock' : 'Agotado'}
                   </span>
                 </div>
-                <p class="text-xs text-stone-500 line-clamp-2 mt-0.5">${prod.subtitle}</p>
+                <p class="text-xs text-slate-500 line-clamp-2 mt-0.5">${prod.subtitle}</p>
                 <div class="flex flex-wrap items-center gap-2 mt-1.5 text-[11px]">
-                  <span class="font-extrabold text-amber-900 bg-amber-50 px-2 py-0.5 rounded border border-amber-200/80">
+                  <span class="font-extrabold text-[#132D46] bg-[#01C38E]/15 px-2 py-0.5 rounded border border-[#01C38E]/30">
                     Partner: ${formatCLP(prod.prices.partner)} + IVA
                   </span>
-                  <span class="font-bold text-stone-700 bg-bone px-2 py-0.5 rounded border border-stone-200">
+                  <span class="font-bold text-slate-700 bg-bone px-2 py-0.5 rounded border border-slate-200">
                     Base: ${formatCLP(prod.prices.base)} + IVA
                   </span>
                 </div>
@@ -3744,8 +3744,8 @@ ${summaryLines || 'Sin movimientos registrados hoy.'}
                 onclick="toggleProviderProductStock('${prod.id}')"
                 class="px-2.5 py-1.5 rounded-xl border text-[11px] font-bold transition-all ${
                   available
-                    ? 'bg-emerald-50 border-emerald-200 text-emerald-800 hover:bg-emerald-100'
-                    : 'bg-white border-stone-300 text-stone-700 hover:bg-stone-100'
+                    ? 'bg-[#01C38E]/15 border-[#01C38E]/40 text-[#132D46] hover:bg-[#01C38E]/25'
+                    : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-100'
                 }"
               >
                 ${available ? 'Pausar' : 'Activar'}
@@ -3754,7 +3754,7 @@ ${summaryLines || 'Sin movimientos registrados hoy.'}
               <button
                 type="button"
                 onclick="editProviderProduct('${prod.id}')"
-                class="px-2.5 py-1.5 rounded-xl bg-bone hover:bg-stone-200 border border-stone-300 text-espresso text-[11px] font-bold transition-all"
+                class="px-2.5 py-1.5 rounded-xl bg-bone hover:bg-slate-200 border border-slate-300 text-[#132D46] text-[11px] font-bold transition-all"
               >
                 Editar
               </button>
