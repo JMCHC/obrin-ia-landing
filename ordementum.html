@@ -201,7 +201,7 @@
               </p>
             </div>
           </div>
-          <span class="inline-flex items-center gap-1 text-xs font-extrabold text espresso">
+          <span class="inline-flex items-center gap-1 text-xs font-extrabold text-espresso">
             <span>Abrir panel administrador</span>
             <span>→</span>
           </span>
@@ -720,9 +720,10 @@
               type="button"
               onclick="showBuyerSuppliersDirectory()"
               title="Volver a la lista de proveedores por área"
-              class="px-2.5 py-1.5 rounded-xl bg-bone hover:bg-slate-200 border border-slate-300 text-[11px] font-extrabold text-[#132D46] shrink-0 transition-all active:scale-95"
+              class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-bone hover:bg-slate-200 border border-slate-300 text-[11px] font-extrabold text-[#132D46] shrink-0 transition-all active:scale-95"
             >
-              ← Áreas
+              <span>← Áreas</span>
+              <span id="badge-buyer-back-unread" class="hidden min-w-[18px] h-[18px] px-1 rounded-full bg-[#01C38E] text-espresso text-[10px] font-extrabold items-center justify-center shadow-sm">0</span>
             </button>
             <div id="buyer-supplier-avatar" class="w-9 h-9 rounded-full bg-[#132D46] text-[#01C38E] flex items-center justify-center font-extrabold text-xs shrink-0 shadow-sm overflow-hidden">
               TC
@@ -947,7 +948,7 @@
             class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-slate-600 hover:bg-slate-100 flex items-center gap-2"
           >
             <span>💬 Chat con Clientes</span>
-            <span id="badge-supplier-chat" class="hidden px-1.5 py-0.2 text-[10px] rounded-full bg-[#01C38E] text-espresso font-extrabold">1</span>
+            <span id="badge-supplier-chat" class="hidden min-w-[20px] h-5 px-1.5 rounded-full bg-[#01C38E] text-espresso text-[11px] font-extrabold items-center justify-center shadow-sm">0</span>
           </button>
         </div>
       </div>
@@ -1505,6 +1506,65 @@
       return data;
     }
 
+    // =====================================================================
+    // AUDIO DE NOTIFICACIÓN (WEB AUDIO API SIN ARCHIVOS EXTERNOS)
+    // =====================================================================
+    let sharedAudioCtx = null;
+
+    function unlockAudioContext() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!sharedAudioCtx) {
+          sharedAudioCtx = new AudioCtx();
+        }
+        if (sharedAudioCtx.state === 'suspended') {
+          sharedAudioCtx.resume();
+        }
+      } catch (e) {}
+    }
+
+    ['click', 'touchstart', 'keydown'].forEach(evt => {
+      window.addEventListener(evt, unlockAudioContext, { passive: true });
+    });
+
+    function playNotificationSound() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!sharedAudioCtx) {
+          sharedAudioCtx = new AudioCtx();
+        }
+        if (sharedAudioCtx.state === 'suspended') {
+          sharedAudioCtx.resume();
+        }
+
+        const now = sharedAudioCtx.currentTime;
+        const notes = [880, 1174.66]; // Timbre suave de dos notas (La5 -> Re6)
+        notes.forEach((freq, idx) => {
+          const osc = sharedAudioCtx.createOscillator();
+          const gain = sharedAudioCtx.createGain();
+          const start = now + idx * 0.11;
+          const duration = 0.28;
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, start);
+
+          gain.gain.setValueAtTime(0.0001, start);
+          gain.gain.exponentialRampToValueAtTime(0.18, start + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+
+          osc.connect(gain);
+          gain.connect(sharedAudioCtx.destination);
+
+          osc.start(start);
+          osc.stop(start + duration + 0.02);
+        });
+      } catch (e) {
+        // Silenciar si el navegador aún no permite audio
+      }
+    }
+
     // DIRECTORIO GLOBAL DE PROVEEDORES Y CLIENTES
     let ALL_SUPPLIERS = [
       {
@@ -1571,6 +1631,12 @@
     let orders = [];
     let chatThreads = {};
 
+    // SEGUIMIENTO DE MENSAJES VISTOS Y NO LEÍDOS
+    let seenMessageIds = new Set();
+    let initializedContexts = new Set();
+    let unreadByClientForSupplier = {}; // { [clientId]: count }
+    let unreadBySupplierForBuyer = {}; // { [supplierId]: count }
+
     let state = {
       role: null,
       pickerRole: null,
@@ -1588,6 +1654,93 @@
       cart: {},
       unreadForSupplier: 0
     };
+
+    function getTotalUnreadForSupplier() {
+      return Object.values(unreadByClientForSupplier).reduce((sum, n) => sum + (n || 0), 0);
+    }
+
+    function getTotalUnreadOtherSuppliersForBuyer() {
+      return Object.entries(unreadBySupplierForBuyer).reduce((sum, [supId, n]) => {
+        if (state.buyerViewMode === 'chat' && supId === state.activeSupplierId) return sum;
+        return sum + (n || 0);
+      }, 0);
+    }
+
+    function processIncomingMessagesTracking(supplierId, threadsObj) {
+      if (!threadsObj) return false;
+      let shouldNotify = false;
+
+      if (state.role === 'supplier') {
+        const ctxKey = `supplier::${supplierId}`;
+        const isFirstLoad = !initializedContexts.has(ctxKey);
+
+        Object.entries(threadsObj).forEach(([clientId, msgs]) => {
+          if (!Array.isArray(msgs)) return;
+          let newBuyerMsgsCount = 0;
+
+          msgs.forEach(msg => {
+            const msgKey = `${supplierId}::${clientId}::${msg.id}`;
+            if (!seenMessageIds.has(msgKey)) {
+              seenMessageIds.add(msgKey);
+              if (!isFirstLoad && msg.sender === 'buyer') {
+                newBuyerMsgsCount += 1;
+              }
+            }
+          });
+
+          if (!isFirstLoad && newBuyerMsgsCount > 0) {
+            shouldNotify = true;
+            const isViewingThisChatNow =
+              state.supplierTab === 'chat' &&
+              state.supplierChatClientId === clientId &&
+              !document.hidden;
+
+            if (!isViewingThisChatNow) {
+              unreadByClientForSupplier[clientId] =
+                (unreadByClientForSupplier[clientId] || 0) + newBuyerMsgsCount;
+            }
+          }
+        });
+
+        initializedContexts.add(ctxKey);
+        state.unreadForSupplier = getTotalUnreadForSupplier();
+        updateTopBadges();
+      } else if (state.role === 'buyer') {
+        const buyerId = state.activeBuyerId;
+        const ctxKey = `buyer::${supplierId}::${buyerId}`;
+        const isFirstLoad = !initializedContexts.has(ctxKey);
+        const msgs = Array.isArray(threadsObj[buyerId]) ? threadsObj[buyerId] : [];
+        let newSupplierMsgsCount = 0;
+
+        msgs.forEach(msg => {
+          const msgKey = `${supplierId}::${buyerId}::${msg.id}`;
+          if (!seenMessageIds.has(msgKey)) {
+            seenMessageIds.add(msgKey);
+            if (!isFirstLoad && msg.sender === 'supplier') {
+              newSupplierMsgsCount += 1;
+            }
+          }
+        });
+
+        if (!isFirstLoad && newSupplierMsgsCount > 0) {
+          shouldNotify = true;
+          const isViewingThisChatNow =
+            state.buyerViewMode === 'chat' &&
+            state.activeSupplierId === supplierId &&
+            !document.hidden;
+
+          if (!isViewingThisChatNow) {
+            unreadBySupplierForBuyer[supplierId] =
+              (unreadBySupplierForBuyer[supplierId] || 0) + newSupplierMsgsCount;
+          }
+        }
+
+        initializedContexts.add(ctxKey);
+        updateBuyerBackBadge();
+      }
+
+      return shouldNotify;
+    }
 
     function getInitials(name) {
       const parts = String(name || 'TO').trim().split(/\s+/);
@@ -1729,7 +1882,8 @@
       }
 
       try {
-        const data = await apiGet(`/api/state?supplierId=${encodeURIComponent(state.activeSupplierId)}`);
+        const activeSupId = state.activeSupplierId;
+        const data = await apiGet(`/api/state?supplierId=${encodeURIComponent(activeSupId)}`);
         if (Array.isArray(data.suppliers)) {
           ALL_SUPPLIERS = data.suppliers;
         }
@@ -1750,6 +1904,28 @@
         }
         if (data.chatThreads) {
           chatThreads = data.chatThreads;
+        }
+
+        let playSoundNow = processIncomingMessagesTracking(activeSupId, data.chatThreads);
+
+        // Si estamos en Vista Cliente, revisar también mensajes nuevos de otros proveedores
+        if (state.role === 'buyer' && ALL_SUPPLIERS.length > 1) {
+          const otherSuppliers = ALL_SUPPLIERS.filter(s => s.id !== activeSupId).slice(0, 8);
+          await Promise.all(
+            otherSuppliers.map(async sup => {
+              try {
+                const otherData = await apiGet(`/api/state?supplierId=${encodeURIComponent(sup.id)}`);
+                if (otherData && otherData.chatThreads) {
+                  const hasNew = processIncomingMessagesTracking(sup.id, otherData.chatThreads);
+                  if (hasNew) playSoundNow = true;
+                }
+              } catch (_) {}
+            })
+          );
+        }
+
+        if (playSoundNow) {
+          playNotificationSound();
         }
 
         const badge = document.getElementById('db-sync-badge');
@@ -1906,6 +2082,8 @@
     async function selectSupplierAccount(supplierId) {
       state.activeSupplierId = supplierId;
       state.cart = {};
+      unreadByClientForSupplier = {};
+      state.unreadForSupplier = 0;
       document.getElementById('account-picker-screen').classList.add('hidden');
       document.getElementById('top-nav-bar').classList.remove('hidden');
       switchRole('supplier');
@@ -1922,6 +2100,7 @@
       state.buyerViewMode = openDirectChat ? 'chat' : 'directory';
       state.buyerSelectedArea = 'Todas';
       state.buyerSearchQuery = '';
+      unreadBySupplierForBuyer = {};
       const searchEl = document.getElementById('buyer-supplier-search');
       if (searchEl) searchEl.value = '';
 
@@ -1942,6 +2121,11 @@
 
     function returnToRoleGate() {
       state.role = null;
+      seenMessageIds.clear();
+      initializedContexts.clear();
+      unreadByClientForSupplier = {};
+      unreadBySupplierForBuyer = {};
+      state.unreadForSupplier = 0;
       closeOrderDrawer();
       closeAutoDispatchPreview();
       closeProviderSessionModal();
@@ -2414,11 +2598,30 @@
 
     function updateTopBadges() {
       const supChatBadge = document.getElementById('badge-supplier-chat');
-      if (state.unreadForSupplier > 0) {
-        supChatBadge.textContent = state.unreadForSupplier;
+      const totalUnread = getTotalUnreadForSupplier();
+      state.unreadForSupplier = totalUnread;
+
+      if (totalUnread > 0) {
+        supChatBadge.textContent = totalUnread;
         supChatBadge.classList.remove('hidden');
+        supChatBadge.classList.add('inline-flex');
       } else {
         supChatBadge.classList.add('hidden');
+        supChatBadge.classList.remove('inline-flex');
+      }
+    }
+
+    function updateBuyerBackBadge() {
+      const backBadge = document.getElementById('badge-buyer-back-unread');
+      if (!backBadge) return;
+      const totalOtherUnread = getTotalUnreadOtherSuppliersForBuyer();
+      if (totalOtherUnread > 0) {
+        backBadge.textContent = totalOtherUnread;
+        backBadge.classList.remove('hidden');
+        backBadge.classList.add('inline-flex');
+      } else {
+        backBadge.classList.add('hidden');
+        backBadge.classList.remove('inline-flex');
       }
     }
 
@@ -2500,9 +2703,14 @@
           <div class="divide-y divide-slate-100">
             ${group.suppliers.map(sup => {
               const initials = getInitials(sup.name);
+              const unreadCount = unreadBySupplierForBuyer[sup.id] || 0;
               const avatar = sup.logoUrl
                 ? `<img src="${sup.logoUrl}" alt="${sup.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-12 h-12 rounded-2xl object-cover border border-slate-200 shrink-0" /><div style="display:none" class="w-12 h-12 rounded-2xl bg-[#132D46] text-[#01C38E] items-center justify-center font-extrabold text-sm shrink-0">${initials}</div>`
                 : `<div class="w-12 h-12 rounded-2xl bg-[#132D46] text-[#01C38E] flex items-center justify-center font-extrabold text-sm shrink-0">${initials}</div>`;
+
+              const statusOrUnreadDot = unreadCount > 0
+                ? `<span class="min-w-[20px] h-5 px-1.5 rounded-full bg-[#01C38E] text-espresso text-[11px] font-extrabold inline-flex items-center justify-center shadow-sm shrink-0" title="${unreadCount} mensajes no leídos">${unreadCount}</span>`
+                : `<span class="w-2 h-2 rounded-full bg-[#01C38E] shrink-0"></span>`;
 
               return `
                 <button
@@ -2517,7 +2725,7 @@
                         <h3 class="text-sm sm:text-base font-extrabold text-espresso group-hover:text-[#132D46] truncate">
                           ${sup.name}
                         </h3>
-                        <span class="w-2 h-2 rounded-full bg-[#01C38E] shrink-0"></span>
+                        ${statusOrUnreadDot}
                       </div>
                       <p class="text-xs text-slate-500 truncate mt-0.5">
                         ${sup.address ? `${sup.address}${sup.commune ? `, ${sup.commune}` : ''}` : group.area}
@@ -2541,6 +2749,8 @@
       state.activeSupplierId = supplierId;
       state.buyerViewMode = 'chat';
       state.cart = {};
+      unreadBySupplierForBuyer[supplierId] = 0;
+      updateBuyerBackBadge();
       renderBuyerView();
       await syncFromCloudflareD1(true);
       const sup = getActiveSupplier();
@@ -2561,6 +2771,9 @@
       const sup = getActiveSupplier();
       if (!client || !sup) return;
 
+      unreadBySupplierForBuyer[sup.id] = 0;
+      updateBuyerBackBadge();
+
       const dynamicLink = `takeorder.cl/${sup.slug}/${client.id}`;
       document.getElementById('exclusive-link-display').textContent = dynamicLink;
       document.getElementById('buyer-supplier-name').textContent = sup.name;
@@ -2577,9 +2790,10 @@
       const groupedForSelect = getSuppliersGroupedByArea();
       supSelector.innerHTML = groupedForSelect.map(group => `
         <optgroup label="${group.area}">
-          ${group.suppliers.map(s =>
-            `<option value="${s.id}" ${s.id === sup.id ? 'selected' : ''}>${s.name}</option>`
-          ).join('')}
+          ${group.suppliers.map(s => {
+            const uCount = unreadBySupplierForBuyer[s.id] || 0;
+            return `<option value="${s.id}" ${s.id === sup.id ? 'selected' : ''}>${s.name}${uCount > 0 ? ` (${uCount})` : ''}</option>`;
+          }).join('')}
         </optgroup>
       `).join('');
 
@@ -2985,7 +3199,7 @@
     function switchSupplierTab(tab) {
       state.supplierTab = tab;
       if (tab === 'chat') {
-        state.unreadForSupplier = 0;
+        unreadByClientForSupplier[state.supplierChatClientId] = 0;
         updateTopBadges();
       }
       ['orders', 'spreadsheet', 'chat'].forEach(t => {
@@ -3389,7 +3603,7 @@ ${summaryLines || 'Sin movimientos registrados hoy.'}
 
     function selectSupplierChatClient(clientId) {
       state.supplierChatClientId = clientId;
-      state.unreadForSupplier = 0;
+      unreadByClientForSupplier[clientId] = 0;
       updateTopBadges();
       renderSupplierChatTab();
     }
@@ -3397,6 +3611,12 @@ ${summaryLines || 'Sin movimientos registrados hoy.'}
     function renderSupplierChatTab() {
       const sup = getActiveSupplier();
       const activeId = state.supplierChatClientId;
+
+      if (state.role === 'supplier' && state.supplierTab === 'chat' && activeId && !document.hidden) {
+        unreadByClientForSupplier[activeId] = 0;
+        updateTopBadges();
+      }
+
       const clientListEl = document.getElementById('supplier-chat-client-list');
 
       clientListEl.innerHTML = Object.values(CLIENTS).map(c => {
@@ -3406,6 +3626,7 @@ ${summaryLines || 'Sin movimientos registrados hoy.'}
           ? (lastMsg.type === 'order' ? `📦 Envió pedido ${lastMsg.orderId}` : lastMsg.text)
           : 'Sin mensajes aún con este proveedor';
         const isSelected = c.id === activeId;
+        const unreadCount = unreadByClientForSupplier[c.id] || 0;
 
         return `
           <button
@@ -3414,14 +3635,19 @@ ${summaryLines || 'Sin movimientos registrados hoy.'}
               isSelected ? 'bg-[#01C38E]/10 border-l-4 border-[#01C38E]' : 'hover:bg-white'
             }"
           >
-            <div class="min-w-0">
+            <div class="min-w-0 flex-1">
               <div class="flex items-center gap-1.5">
                 <span class="text-xs sm:text-sm font-extrabold text-espresso truncate">${c.name}</span>
-                <span class="text-[10px] font-bold px-1.5 py-0.2 rounded bg-slate-200 text-slate-700">${c.priceListLabel}</span>
+                <span class="text-[10px] font-bold px-1.5 py-0.2 rounded bg-slate-200 text-slate-700 shrink-0">${c.priceListLabel}</span>
               </div>
-              <p class="text-xs text-slate-500 truncate mt-1">${lastPreview}</p>
+              <p class="text-xs ${unreadCount > 0 ? 'font-bold text-espresso' : 'text-slate-500'} truncate mt-1">${lastPreview}</p>
             </div>
-            <span class="text-[10px] text-slate-400 shrink-0">${lastMsg ? lastMsg.time : ''}</span>
+            <div class="flex flex-col items-end gap-1 shrink-0">
+              <span class="text-[10px] ${unreadCount > 0 ? 'font-bold text-[#01966d]' : 'text-slate-400'}">${lastMsg ? lastMsg.time : ''}</span>
+              ${unreadCount > 0
+                ? `<span class="min-w-[20px] h-5 px-1.5 rounded-full bg-[#01C38E] text-espresso text-[11px] font-extrabold inline-flex items-center justify-center shadow-sm" title="${unreadCount} mensajes no leídos">${unreadCount}</span>`
+                : ''}
+            </div>
           </button>
         `;
       }).join('');
@@ -3812,6 +4038,19 @@ ${summaryLines || 'Sin movimientos registrados hoy.'}
         `;
       }).join('');
     }
+
+    // Limpiar no leídos si la ventana vuelve a estar activa sobre el chat abierto
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) return;
+      if (state.role === 'supplier' && state.supplierTab === 'chat' && state.supplierChatClientId) {
+        unreadByClientForSupplier[state.supplierChatClientId] = 0;
+        updateTopBadges();
+        renderSupplierChatTab();
+      } else if (state.role === 'buyer' && state.buyerViewMode === 'chat' && state.activeSupplierId) {
+        unreadBySupplierForBuyer[state.activeSupplierId] = 0;
+        updateBuyerBackBadge();
+      }
+    });
 
     // INICIALIZACIÓN Y SINCRONIZACIÓN AUTOMÁTICA CADA 6 SEGUNDOS
     window.addEventListener('DOMContentLoaded', () => {
