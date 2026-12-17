@@ -1575,6 +1575,19 @@
     let unreadBySupplierForBuyer = {}; // { [supplierId]: count }
     let lastMessageMetaBySupplier = {}; // { [supplierId]: { time, text } }
 
+    function isMessageReadByOther(supplierId, clientId, msg, msgIdx, thread) {
+      if (!msg || !Array.isArray(thread)) return false;
+      const otherSender = msg.sender === 'buyer' ? 'supplier' : 'buyer';
+      // Si la otra parte respondió después de este mensaje, ya lo leyó
+      for (let i = msgIdx + 1; i < thread.length; i++) {
+        if (thread[i].sender === otherSender) return true;
+      }
+      // Si el registro de lectura local (cuando la otra parte abre el chat) lo contiene
+      const readerRolePrefix = msg.sender === 'buyer' ? 'sup' : 'buy';
+      const readKey = `${readerRolePrefix}::${supplierId}::${clientId}::${msg.id}`;
+      return readMessageKeys.has(readKey);
+    }
+
     function markThreadAsReadForSupplier(supplierId, clientId, msgs) {
       if (!supplierId || !clientId || !Array.isArray(msgs)) return;
       let changed = false;
@@ -2901,8 +2914,7 @@
           </p>
         </div>
       `;
-
-      const bubbles = thread.map(msg => {
+      const bubbles = thread.map((msg, msgIdx) => {
         if (msg.type === 'order') {
           const order = orders.find(o => o.id === msg.orderId);
           if (!order) return '';
@@ -2948,6 +2960,7 @@
         }
 
         const isBuyer = msg.sender === 'buyer';
+        const isRead = isBuyer ? isMessageReadByOther(sup.id, client.id, msg, msgIdx, thread) : false;
         return `
           <div class="flex ${isBuyer ? 'justify-end' : 'justify-start'}">
             <div class="max-w-[82%] px-3.5 py-2.5 rounded-2xl shadow-sm text-xs sm:text-sm leading-relaxed ${
@@ -2957,7 +2970,7 @@
             }">
               ${!isBuyer ? `<span class="block text-[10px] font-extrabold text-[#01966d] mb-0.5">${sup.name}</span>` : ''}
               <p>${msg.text}</p>
-              <span class="block text-[10px] mt-1 text-right ${isBuyer ? 'text-slate-300' : 'text-slate-400'}">${msg.time}</span>
+              <span class="block text-[10px] mt-1 text-right ${isBuyer ? 'text-slate-300' : 'text-slate-400'}">${msg.time}${isBuyer ? ` · <span class="${isRead ? 'text-[#01C38E] font-bold' : 'text-slate-300'}">${isRead ? 'Leído' : 'Enviado'}</span>` : ''}</span>
             </div>
           </div>
         `;
@@ -3778,7 +3791,7 @@ ${summaryLines || 'Sin movimientos registrados hoy.'}
 
       const thread = chatThreads[activeId] || [];
       const msgsEl = document.getElementById('supplier-chat-messages');
-      msgsEl.innerHTML = thread.map(msg => {
+      msgsEl.innerHTML = thread.map((msg, msgIdx) => {
         if (msg.type === 'order') {
           const order = orders.find(o => o.id === msg.orderId);
           if (!order) return '';
@@ -3796,6 +3809,7 @@ ${summaryLines || 'Sin movimientos registrados hoy.'}
         }
 
         const isSupplier = msg.sender === 'supplier';
+        const isRead = isSupplier ? isMessageReadByOther(state.activeSupplierId, activeId, msg, msgIdx, thread) : false;
         return `
           <div class="flex ${isSupplier ? 'justify-end' : 'justify-start'}">
             <div class="max-w-[80%] px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm shadow-sm ${
@@ -3804,7 +3818,7 @@ ${summaryLines || 'Sin movimientos registrados hoy.'}
                 : 'bg-white text-espresso border border-slate-200 rounded-tl-sm'
             }">
               <p>${msg.text}</p>
-              <span class="block text-[10px] ${isSupplier ? 'text-slate-300' : 'text-slate-400'} text-right mt-1">${msg.time}</span>
+              <span class="block text-[10px] ${isSupplier ? 'text-slate-300' : 'text-slate-400'} text-right mt-1">${msg.time}${isSupplier ? ` · <span class="${isRead ? 'text-[#01C38E] font-bold' : 'text-slate-300'}">${isRead ? 'Leído' : 'Enviado'}</span>` : ''}</span>
             </div>
           </div>
         `;
